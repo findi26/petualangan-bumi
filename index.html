@@ -65,7 +65,7 @@
   .game-title span{font-size:.72em;color:#FFE066;text-shadow:0 3px 0 #A26B00,0 8px 16px rgba(0,0,0,.2);}
   .tagline{margin:10px 0 0;font-size:1.02rem;color:#3C2A12;font-weight:500;max-width:420px;}
   .menu-actions{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%;}
-  .menu-actions .row{display:flex;gap:12px;}
+  .menu-actions .row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;}
   .date-line{font-size:.9rem;color:#3C2A12;opacity:.75;font-weight:500;margin-top:6px;}
 
   /* MOLIE */
@@ -329,6 +329,14 @@
   .ch-result{font-size:1.1rem;font-weight:700;text-align:center;padding:12px;border-radius:12px;margin-top:12px;}
   .ch-result.ok{background:#C8F5D8;color:#1F5A32;}
   .ch-result.fail{background:#FFD9D6;color:#922018;}
+  .ch-fb-ok{animation:chOk .6s ease;}
+  .ch-fb-fail{animation:chFail .45s ease;}
+  @keyframes chOk{0%{box-shadow:0 0 0 0 rgba(76,195,138,.65);}100%{box-shadow:0 0 0 10px rgba(76,195,138,0);}}
+  @keyframes chFail{0%,100%{transform:translateX(0);}25%{transform:translateX(-6px);}50%{transform:translateX(6px);}75%{transform:translateX(-3px);}}
+  .guide-list{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:10px;}
+  .guide-list li{display:flex;gap:10px;align-items:flex-start;font-size:.92rem;line-height:1.45;}
+  .guide-num{flex:0 0 26px;height:26px;border-radius:50%;background:var(--purple);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.8rem;}
+  .guide-note{background:#FFF8ED;border-radius:12px;padding:10px 12px;font-size:.85rem;line-height:1.45;margin-bottom:14px;}
   .ch-btn{margin-top:10px;}
   .progress{display:flex;gap:8px;justify-content:center;flex:0 0 auto;}
   .dot-progress{width:12px;height:12px;border-radius:50%;background:#fff;opacity:.45;transition:.3s;}
@@ -421,6 +429,7 @@
     <div class="menu-actions">
       <button class="btn btn-primary btn-big" id="btnStart">▶ MULAI</button>
       <div class="row">
+        <button class="btn btn-ghost" id="btnGuide">Petunjuk</button>
         <button class="btn btn-ghost" id="btnProfile">🏅 Profil</button>
         <button class="btn btn-ghost" id="btnSettings">⚙️ Atur</button>
       </div>
@@ -567,12 +576,13 @@
     <header class="topbar">
       <button class="icon-btn" data-nav="menu">←</button>
       <h2 id="challengeTitle">Tantangan</h2>
-      <div style="width:48px"></div>
+      <button class="icon-btn" id="btnChallengeGuide" aria-label="Petunjuk penggunaan">?</button>
     </header>
     <div class="challenge-tabs">
-      <button class="tab active" data-ctab="urut">Mengurutkan</button>
+      <button class="tab active" data-ctab="drag">Drag & Drop</button>
+      <button class="tab" data-ctab="urut">Mengurutkan</button>
+      <button class="tab" data-ctab="kelompok">Mengelompokkan</button>
       <button class="tab" data-ctab="cocok">Mencocokkan</button>
-      <button class="tab" data-ctab="drag">Drag & Drop</button>
     </div>
     <div id="challengeContent" style="flex:1;overflow-y:auto;"></div>
   </section>
@@ -738,8 +748,12 @@ function showConfirm(msg, onYes){
       </div>
     </div>`;
   document.body.appendChild(modal);
-  document.getElementById('mcNo').onclick = ()=>modal.remove();
-  document.getElementById('mcYes').onclick = ()=>{ modal.remove(); if(onYes) onYes(); };
+  const close = ()=>{ document.removeEventListener('keydown', onKey); modal.remove(); };
+  const onKey = e=>{ if(e.key==='Escape') close(); };
+  modal.addEventListener('click', e=>{ if(e.target===modal) close(); });
+  document.addEventListener('keydown', onKey);
+  document.getElementById('mcNo').onclick = close;
+  document.getElementById('mcYes').onclick = ()=>{ close(); if(onYes) onYes(); };
 }
 
 /* ============================================================
@@ -952,6 +966,8 @@ function renderMenuStars(){
 document.getElementById('btnStart').addEventListener('click',()=>startPoster('menu'));
 document.getElementById('btnProfile').addEventListener('click',()=>go('profile'));
 document.getElementById('btnSettings').addEventListener('click',()=>go('settings'));
+document.getElementById('btnGuide').addEventListener('click',showGuide);
+document.getElementById('btnChallengeGuide').addEventListener('click',showGuide);
 
 (function(){
   const bulan=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
@@ -1362,10 +1378,10 @@ function nextQuestion(){
 }
 
 const LEVEL_CHALLENGES = {
-  0: ['urut'],
-  1: ['cocok'],
-  2: ['drag'],
-  3: ['urut','cocok']
+  0: ['drag'],
+  1: ['urut'],
+  2: ['kelompok'],
+  3: ['drag','urut','kelompok']
 };
 
 function finishLevel(){
@@ -1506,8 +1522,21 @@ document.addEventListener('click',()=>{ AC(); startMusic(); }, {once:true});
 /* ============================================================
    13. TANTANGAN (CHALLENGES)
    ============================================================ */
-let challengeTab = 'urut';
+let challengeTab = 'drag';
 let chState = {};
+
+/* Umpan balik visual dan suara untuk setiap aktivitas tantangan */
+function chFeedback(el, ok, msg, resultEl){
+  if(el){
+    el.classList.remove('ch-fb-ok','ch-fb-fail');
+    void el.offsetWidth;
+    el.classList.add(ok ? 'ch-fb-ok' : 'ch-fb-fail');
+  }
+  if(resultEl) resultEl.innerHTML = `<div class="ch-result ${ok?'ok':'fail'}">${msg}</div>`;
+  if(ok){ sfx.ding(); setTimeout(()=>sfx.twinkle(),110); }
+  else { sfx.boing(); }
+  speak(msg);
+}
 
 function renderChallenge(){
   const c = document.getElementById('challengeContent');
@@ -1527,7 +1556,7 @@ function renderChallenge(){
   if(inLevelFlow){
     const queue = game.challengeQueue;
     const idx = game.challengeIndex || 0;
-    challengeTab = queue[idx] || 'urut';
+    challengeTab = queue[idx] || 'drag';
     if(tabs) tabs.style.display = 'none';
   } else {
     // Free play: show tabs
@@ -1536,6 +1565,7 @@ function renderChallenge(){
   c.innerHTML = '';
   if(challengeTab === 'urut') renderChUrut(c);
   else if(challengeTab === 'cocok') renderChCocok(c);
+  else if(challengeTab === 'kelompok') renderChKelompok(c);
   else renderChDrag(c);
   // Wire tabs in free play
   if(!inLevelFlow){
@@ -1588,7 +1618,14 @@ function renderUrutUI(){
     const d = document.createElement('div');
     d.className = 'ch-slot' + (v ? ' filled' : '') + (st.selectedSlot===i ? ' selected' : '');
     d.innerHTML = v ? `<span>${v}</span>` : `<span style="opacity:.5;">Slot ${i+1}</span>`;
-    d.onclick = ()=>{ if(st.selected){ st.placed[i]=st.selected; st.selected=null; renderUrutUI(); } else if(v){ st.placed[i]=null; renderUrutUI(); } };
+    d.onclick = ()=>{
+      if(st.selected){
+        const ok = st.selected === ['Kerak Bumi','Mantel','Inti Luar','Inti Dalam'][i];
+        st.placed[i]=st.selected; st.selected=null; renderUrutUI();
+        chFeedback(document.querySelectorAll('#urutSlots .ch-slot')[i], ok,
+          ok ? 'Benar, lapisan ini tepat!' : 'Belum tepat, coba lagi!', document.getElementById('urutResult'));
+      } else if(v){ st.placed[i]=null; renderUrutUI(); }
+    };
     slotsEl.appendChild(d);
   });
   poolEl.innerHTML = '';
@@ -1597,7 +1634,7 @@ function renderUrutUI(){
     const chip = document.createElement('span');
     chip.className = 'ch-chip' + (st.selected===it ? ' selected' : '');
     chip.textContent = it;
-    chip.onclick = ()=>{ st.selected = (st.selected===it ? null : it); renderUrutUI(); };
+    chip.onclick = ()=>{ st.selected = (st.selected===it ? null : it); sfx.pop(); renderUrutUI(); };
     poolEl.appendChild(chip);
   });
 }
@@ -1607,7 +1644,7 @@ function checkUrut(){
   const correct = ['Kerak Bumi','Mantel','Inti Luar','Inti Dalam'];
   const ok = st.placed.every((v,i)=>v===correct[i]);
   const res = document.getElementById('urutResult');
-  res.innerHTML = `<div class="ch-result ${ok?'ok':'fail'}">${ok ? 'Benar! Urutan sudah tepat.' : 'Belum tepat. Coba lagi!'}</div>`;
+  chFeedback(res, ok, ok ? 'Benar! Urutan sudah tepat.' : 'Belum tepat. Coba lagi!', res);
   if(ok) onChallengeComplete();
 }
 
@@ -1655,7 +1692,14 @@ function renderCocokUI(){
     const chip = document.createElement('div');
     chip.className = 'ch-chip' + (st.selectedLayer===l ? ' selected' : '') + (matched ? ' placed' : '');
     chip.textContent = l;
-    chip.onclick = ()=>{ if(matched) return; st.selectedLayer = (st.selectedLayer===l ? null : l); tryMatch(); renderCocokUI(); };
+    chip.onclick = ()=>{
+      if(matched){
+        const key = Object.keys(st.matches).find(k=>st.matches[k]===l);
+        if(key) delete st.matches[key];
+        st.selectedLayer=null; st.selectedDesc=null; renderCocokUI(); return;
+      }
+      st.selectedLayer = (st.selectedLayer===l ? null : l); sfx.pop(); tryMatch(); renderCocokUI();
+    };
     L.appendChild(chip);
   });
   st.descs.forEach(d=>{
@@ -1663,7 +1707,13 @@ function renderCocokUI(){
     const chip = document.createElement('div');
     chip.className = 'ch-chip' + (st.selectedDesc===d ? ' selected' : '') + (matched ? ' placed' : '');
     chip.textContent = d;
-    chip.onclick = ()=>{ if(matched) return; st.selectedDesc = (st.selectedDesc===d ? null : d); tryMatch(); renderCocokUI(); };
+    chip.onclick = ()=>{
+      if(matched){
+        delete st.matches[d];
+        st.selectedLayer=null; st.selectedDesc=null; renderCocokUI(); return;
+      }
+      st.selectedDesc = (st.selectedDesc===d ? null : d); sfx.pop(); tryMatch(); renderCocokUI();
+    };
     D.appendChild(chip);
   });
 }
@@ -1671,9 +1721,11 @@ function renderCocokUI(){
 function tryMatch(){
   const st = chState.cocok;
   if(st.selectedLayer && st.selectedDesc){
+    const ok = st.pairs.some(p=>p.layer===st.selectedLayer && p.desc===st.selectedDesc);
     st.matches[st.selectedDesc] = st.selectedLayer;
     st.selectedLayer = null;
     st.selectedDesc = null;
+    chFeedback(null, ok, ok ? 'Tepat! Pas.' : 'Belum pas, coba lagi.', document.getElementById('cocokResult'));
   }
 }
 
@@ -1687,7 +1739,7 @@ function checkCocok(){
   });
   if(Object.keys(st.matches).length !== st.descs.length) ok = false;
   const res = document.getElementById('cocokResult');
-  res.innerHTML = `<div class="ch-result ${ok?'ok':'fail'}">${ok ? 'Benar! Semua cocok.' : 'Ada yang belum cocok. Coba lagi!'}</div>`;
+  chFeedback(res, ok, ok ? 'Benar! Semua cocok.' : 'Ada yang belum cocok. Coba lagi!', res);
   if(ok) onChallengeComplete();
 }
 
@@ -1726,7 +1778,14 @@ function renderDragUI(){
     const d = document.createElement('div');
     d.className = 'ch-zone' + (placed ? ' filled' : '') + (st.selectedZone===z.id ? ' selected' : '');
     d.innerHTML = `<div class="zlabel">${z.label}</div><div>${placed ? placed : '<span style="opacity:.5;">ketuk untuk tempatkan</span>'}</div>`;
-    d.onclick = ()=>{ if(st.selected){ st.placed[st.selected]=z.id; st.selected=null; renderDragUI(); } else if(placed){ delete st.placed[placed]; renderDragUI(); } };
+    d.onclick = ()=>{
+      if(st.selected){
+        const ok = st.selected === z.answer;
+        st.placed[st.selected]=z.id; st.selected=null; renderDragUI();
+        chFeedback(document.querySelectorAll('#dragZones .ch-zone')[st.zones.indexOf(z)], ok,
+          ok ? 'Tepat, tempatnya benar!' : 'Belum tepat, coba lagi!', document.getElementById('dragResult'));
+      } else if(placed){ delete st.placed[placed]; renderDragUI(); }
+    };
     zonesEl.appendChild(d);
   });
   itemsEl.innerHTML = '';
@@ -1735,7 +1794,7 @@ function renderDragUI(){
     const chip = document.createElement('span');
     chip.className = 'ch-chip' + (st.selected===it ? ' selected' : '');
     chip.textContent = it;
-    chip.onclick = ()=>{ st.selected = (st.selected===it ? null : it); renderDragUI(); };
+    chip.onclick = ()=>{ st.selected = (st.selected===it ? null : it); sfx.pop(); renderDragUI(); };
     itemsEl.appendChild(chip);
   });
 }
@@ -1749,8 +1808,101 @@ function checkDrag(){
   });
   if(Object.keys(st.placed).length !== st.zones.length) ok = false;
   const res = document.getElementById('dragResult');
-  res.innerHTML = `<div class="ch-result ${ok?'ok':'fail'}">${ok ? 'Benar! Semua tepat.' : 'Ada yang belum tepat. Coba lagi!'}</div>`;
+  chFeedback(res, ok, ok ? 'Benar! Semua tepat.' : 'Ada yang belum tepat. Coba lagi!', res);
   if(ok) onChallengeComplete();
+}
+
+/* --- Mengelompokkan --- */
+function renderChKelompok(c){
+  const groups = [
+    { id:'batuan', label:'Batuan', answer:['Kerak Bumi','Mantel'] },
+    { id:'logam', label:'Logam', answer:['Inti Luar','Inti Dalam'] }
+  ];
+  const items = ['Kerak Bumi','Mantel','Inti Luar','Inti Dalam'].sort(()=>Math.random()-.5);
+  chState.kelompok = { selected:null, placed:{}, groups, items };
+  c.innerHTML = `
+    <div class="ch-card">
+      <h3 class="ch-title">Kelompokkan Bahan Lapisan Bumi</h3>
+      <p class="ch-desc">Ingat, ada lapisan berupa batuan dan ada yang berupa logam. Ketuk nama lapisan, lalu ketuk kelompoknya.</p>
+      <div id="kelompokZones"></div>
+      <div id="kelompokItems" style="margin-top:10px;"></div>
+      <div id="kelompokResult"></div>
+      <button class="btn btn-green ch-btn" id="kelompokCheck">Cek Jawaban</button>
+      <button class="btn btn-ghost ch-btn" id="kelompokReset" style="margin-left:8px;">Ulang</button>
+    </div>`;
+  renderKelompokUI();
+  document.getElementById('kelompokCheck').onclick = checkKelompok;
+  document.getElementById('kelompokReset').onclick = ()=>renderChKelompok(c);
+}
+
+function renderKelompokUI(){
+  const st = chState.kelompok;
+  const zonesEl = document.getElementById('kelompokZones');
+  const itemsEl = document.getElementById('kelompokItems');
+  zonesEl.innerHTML = '';
+  st.groups.forEach(g=>{
+    const members = Object.keys(st.placed).filter(k=>st.placed[k]===g.id);
+    const d = document.createElement('div');
+    d.className = 'ch-zone' + (members.length ? ' filled' : '');
+    d.innerHTML = `<div class="zlabel">${g.label}</div><div>${members.length ? members.join(', ') : '<span style="opacity:.5;">ketuk untuk mengelompokkan</span>'}</div>`;
+    d.onclick = ()=>{
+      if(st.selected){
+        const ok = g.answer.includes(st.selected);
+        st.placed[st.selected]=g.id; st.selected=null; renderKelompokUI();
+        chFeedback(document.querySelectorAll('#kelompokZones .ch-zone')[st.groups.indexOf(g)], ok,
+          ok ? 'Tepat! Kelompoknya benar.' : 'Belum tepat, coba lagi!', document.getElementById('kelompokResult'));
+      } else if(members.length){
+        members.forEach(m=>delete st.placed[m]); renderKelompokUI();
+      }
+    };
+    zonesEl.appendChild(d);
+  });
+  itemsEl.innerHTML = '';
+  st.items.forEach(it=>{
+    if(Object.prototype.hasOwnProperty.call(st.placed, it)) return;
+    const chip = document.createElement('span');
+    chip.className = 'ch-chip' + (st.selected===it ? ' selected' : '');
+    chip.textContent = it;
+    chip.onclick = ()=>{ st.selected = (st.selected===it ? null : it); sfx.pop(); renderKelompokUI(); };
+    itemsEl.appendChild(chip);
+  });
+}
+
+function checkKelompok(){
+  const st = chState.kelompok;
+  let ok = Object.keys(st.placed).length === st.items.length;
+  st.groups.forEach(g=>{ g.answer.forEach(a=>{ if(st.placed[a]!==g.id) ok = false; }); });
+  chFeedback(document.getElementById('kelompokResult'), ok,
+    ok ? 'Benar! Semua sudah dikelompokkan.' : 'Ada yang belum tepat. Coba lagi!',
+    document.getElementById('kelompokResult'));
+  if(ok) onChallengeComplete();
+}
+
+/* ============================================================
+   PETUNJUK PENGGUNAAN
+   ============================================================ */
+function showGuide(){
+  const modal = document.createElement('div');
+  modal.className = 'modal-back';
+  modal.innerHTML = `
+    <div class="modal" role="dialog" aria-modal="true" aria-label="Petunjuk penggunaan" style="max-width:480px;max-height:85dvh;overflow-y:auto;">
+      <h3 style="margin:0 0 12px;font-size:1.15rem;color:var(--purple);">Petunjuk Penggunaan</h3>
+      <ol class="guide-list">
+        <li><span class="guide-num">1</span><span><strong>Jelajahi poster.</strong> Ketuk empat titik di poster untuk membaca materi lapisan bumi. Tombol lanjut aktif setelah semua titik dikunjungi.</span></li>
+        <li><span class="guide-num">2</span><span><strong>Jawab kuis.</strong> Pilih satu jawaban paling tepat. Molie memberi tahu lewat warna dan suara saat jawaban benar atau salah.</span></li>
+        <li><span class="guide-num">3</span><span><strong>Kerjakan tantangan.</strong> Level 1 menempatkan lapisan ke tempatnya, level 2 mengurutkan lapisan, level 3 mengelompokkan batuan dan logam. Level 4 menggabungkan ketiganya.</span></li>
+        <li><span class="guide-num">4</span><span><strong>Kumpulkan bintang.</strong> Setiap tantangan memberi umpan balik berupa warna, suara, dan narasi. Bintang serta lencana tersimpan di profil.</span></li>
+      </ol>
+      <div class="guide-note">Suara, musik, dan narasi bisa diatur di halaman Pengaturan.</div>
+      <button class="btn btn-primary" id="guideClose" style="width:100%;">Mengerti</button>
+    </div>`;
+  document.body.appendChild(modal);
+  const close = ()=>{ document.removeEventListener('keydown', onKey); modal.remove(); };
+  const onKey = e=>{ if(e.key==='Escape') close(); };
+  modal.addEventListener('click', e=>{ if(e.target===modal) close(); });
+  document.addEventListener('keydown', onKey);
+  document.getElementById('guideClose').onclick = close;
+  document.getElementById('guideClose').focus();
 }
 
 /* Hook go() to render challenge screen */
