@@ -21,7 +21,6 @@
     background:linear-gradient(180deg,#B8E6FF 0%, #87CEEB 45%, #9BE0A8 100%);
     overflow:hidden;
   }
-
   .sky{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none;}
   .cloud{position:absolute;background:#fff;border-radius:100px;opacity:.85;box-shadow:0 8px 0 rgba(255,255,255,.35);animation:drift linear infinite;}
   .cloud::before,.cloud::after{content:'';position:absolute;background:#fff;border-radius:50%;}
@@ -51,12 +50,10 @@
   .icon-btn.off{opacity:.4;}
   .chip{background:#fff;border-radius:999px;padding:10px 18px;font-weight:600;font-size:1.05rem;box-shadow:0 4px 0 #D9C8B0;display:flex;align-items:center;gap:6px;}
 
-  /* MODAL */
   .modal-back{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;z-index:200;padding:16px;animation:fadeIn .2s;}
   .modal{background:#fff;border-radius:20px;padding:20px;max-width:460px;width:100%;box-shadow:0 8px 0 #D9C8B0,0 14px 22px rgba(0,0,0,.18);}
   @keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
 
-  /* MENU / HALAMAN NAMA */
   #screen-menu{justify-content:flex-start;align-items:center;text-align:center;gap:14px;overflow-y:auto;}
   .menu-top{display:flex;gap:10px;width:100%;align-items:center;flex:0 0 auto;}
   .menu-top .spacer{flex:1;}
@@ -86,7 +83,6 @@
   .map-greet strong{color:var(--purple);}
   .date-line{font-size:.9rem;color:#3C2A12;opacity:.75;font-weight:500;margin-top:6px;}
 
-  /* MOLIE */
   .molie-wrap{display:inline-block;animation:bob 2.8s ease-in-out infinite;filter:drop-shadow(0 12px 14px rgba(0,0,0,.18));}
   .molie{display:block;}
   .molie.jump{animation:jump .55s cubic-bezier(.3,1.6,.5,1);}
@@ -99,7 +95,6 @@
   .topbar h2{margin:0;font-size:1.15rem;flex:1;text-align:center;color:#3C2A12;}
   .topbar .chip{font-size:.95rem;padding:8px 14px;}
 
-  /* MAP */
   .map-list{display:flex;flex-direction:column;gap:14px;padding-bottom:30px;}
   .level-card{position:relative;display:flex;align-items:center;gap:16px;border-radius:24px;padding:18px 20px;cursor:pointer;border:none;font-family:inherit;text-align:left;color:#fff;box-shadow:0 8px 0 rgba(0,0,0,.18), 0 14px 22px rgba(0,0,0,.14);transition:transform .15s;animation:cardIn .5s backwards cubic-bezier(.2,1.3,.4,1);}
   .level-card:active:not(.locked){transform:translateY(6px);box-shadow:0 2px 0 rgba(0,0,0,.18);}
@@ -116,11 +111,9 @@
 
   .map-review-btn{text-align:center;margin-bottom:10px;}
 
-  /* ============ POSTER ============ */
   #screen-poster{padding-bottom:16px;}
   .poster-scroll{flex:1;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;gap:12px;align-items:center;min-height:0;padding-bottom:6px;}
 
-  /* BANNER PETUNJUK */
   .poster-instruction{
     background:linear-gradient(135deg,#FFF3B0,#FFD93D);
     border-radius:16px;padding:10px 16px;
@@ -131,15 +124,9 @@
     max-width:520px;width:100%;
     animation:instrPulse 2s ease-in-out infinite;
   }
-  @keyframes instrPulse{
-    0%,100%{transform:scale(1);}
-    50%{transform:scale(1.02);}
-  }
+  @keyframes instrPulse{0%,100%{transform:scale(1);}50%{transform:scale(1.02);}}
   .instr-icon{font-size:1.2rem;animation:handPoint 1s ease-in-out infinite;display:inline-block;}
-  @keyframes handPoint{
-    0%,100%{transform:translateY(0) rotate(-10deg);}
-    50%{transform:translateY(-4px) rotate(0deg);}
-  }
+  @keyframes handPoint{0%,100%{transform:translateY(0) rotate(-10deg);}50%{transform:translateY(-4px) rotate(0deg);}}
 
   .poster-depthbar{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;flex:0 0 auto;}
   .depth-pill{font-size:.7rem;font-weight:700;padding:5px 10px;border-radius:999px;background:#fff;opacity:.5;letter-spacing:.4px;transition:.25s;box-shadow:0 3px 0 #D9C8B0;color:#7A5A30;}
@@ -149,12 +136,10 @@
 
   .poster-frame{width:100%;display:flex;justify-content:center;padding:4px 0;}
   .poster-wrap{position:relative;display:inline-block;max-width:100%;}
-  
   #posterImg{display:none;max-width:100%;max-height:min(48vh,430px);border-radius:20px;box-shadow:0 8px 0 #D9C8B0, 0 14px 22px rgba(0,0,0,.14);}
   #posterFallback{display:block;max-width:100%;max-height:min(48vh,430px);}
   #posterFallback svg{display:block;width:100%;height:auto;max-height:min(48vh,430px);border-radius:20px;box-shadow:0 8px 0 #D9C8B0, 0 14px 22px rgba(0,0,0,.14);}
 
-  /* ============ HOTSPOT (Dot + Label) ============ */
   .hotspot{
     position:absolute;
     transform:translate(-50%,-50%);
@@ -178,15 +163,11 @@
     animation:hotspotRing 1.8s ease-out infinite;
     pointer-events:none;
   }
-  @keyframes hotspotRing{
-    0%{transform:scale(1);opacity:1;}
-    100%{transform:scale(1.9);opacity:0;}
-  }
+  @keyframes hotspotRing{0%{transform:scale(1);opacity:1;}100%{transform:scale(1.9);opacity:0;}}
   .hotspot:hover .dot{transform:translate(-50%,-50%) scale(1.15);}
   .hotspot .label:hover{transform:translateY(-50%) scale(1.06);box-shadow:0 4px 12px rgba(0,0,0,.25);}
   .hotspot:active .dot{transform:translate(-50%,-50%) scale(.95);}
 
-  /* LABEL (keterangan) */
   .hotspot .label{
     position:absolute;
     top:50%;
@@ -207,11 +188,7 @@
     transition:background .3s, color .3s, transform .15s;
     animation:labelFloat 2.4s ease-in-out infinite;
   }
-  @keyframes labelFloat{
-    0%,100%{transform:translateY(-50%);}
-    50%{transform:translateY(calc(-50% - 2px));}
-  }
-  /* Garis penghubung (line) antara label dan titik */
+  @keyframes labelFloat{0%,100%{transform:translateY(-50%);}50%{transform:translateY(calc(-50% - 2px));}}
   .hotspot .line{
     position:absolute;
     top:50%;
@@ -222,19 +199,8 @@
     opacity:.85;
     border-radius:2px;
   }
-  /* Default: label di kanan titik -> line di kanan titik */
-  .hotspot .line{
-    left:calc(50% + 11px);
-    width:8px;
-  }
-  /* side left: label di kiri titik -> line di kiri titik, lebih panjang */
-  .hotspot[data-side="left"] .line{
-    left:auto;
-    right:calc(50% + 11px);
-    width:60px;
-  }
-
-  /* Panah kecil di label */
+  .hotspot .line{left:calc(50% + 11px);width:8px;}
+  .hotspot[data-side="left"] .line{left:auto;right:calc(50% + 11px);width:60px;}
   .hotspot .label::before{
     content:'';position:absolute;
     left:-5px;top:50%;transform:translateY(-50%);
@@ -244,12 +210,7 @@
     border-left:0;
     transition:border-right-color .3s;
   }
-
-  /* Label di sisi KIRI (untuk inti dalam) - lebih jauh agar tidak menutupi gambar */
-  .hotspot[data-side="left"] .label{
-    left:auto;
-    right:calc(50% + 78px);
-  }
+  .hotspot[data-side="left"] .label{left:auto;right:calc(50% + 78px);}
   .hotspot[data-side="left"] .label::before{
     left:auto;right:-5px;
     border-right-color:transparent;
@@ -258,8 +219,6 @@
     border-left:5px solid #fff;
     transition:border-left-color .3s;
   }
-
-  /* State sudah dikunjungi */
   .hotspot.visited .dot{
     background:#4CC38A;
     border-color:#fff;
@@ -273,25 +232,11 @@
     display:flex;align-items:center;justify-content:center;
     color:#fff;font-weight:900;font-size:.9rem;
   }
-  @keyframes popCheck{
-    0%{transform:translate(-50%,-50%) scale(1);}
-    50%{transform:translate(-50%,-50%) scale(1.3);}
-    100%{transform:translate(-50%,-50%) scale(1);}
-  }
-  .hotspot.visited .label{
-    background:#C8F5D8;
-    color:#1F5A32;
-    animation:none;
-    transform:translateY(-50%);
-  }
-  .hotspot.visited .line{
-    background:#4CC38A;
-  }
+  @keyframes popCheck{0%{transform:translate(-50%,-50%) scale(1);}50%{transform:translate(-50%,-50%) scale(1.3);}100%{transform:translate(-50%,-50%) scale(1);}}
+  .hotspot.visited .label{background:#C8F5D8;color:#1F5A32;animation:none;transform:translateY(-50%);}
+  .hotspot.visited .line{background:#4CC38A;}
   .hotspot.visited .label::before{border-right-color:#C8F5D8;}
-  .hotspot[data-side="left"].visited .label::before{
-    border-left-color:#C8F5D8;
-    border-right-color:transparent;
-  }
+  .hotspot[data-side="left"].visited .label::before{border-left-color:#C8F5D8;border-right-color:transparent;}
 
   .poster-progress{display:flex;align-items:center;gap:10px;width:100%;max-width:420px;font-size:.82rem;font-weight:700;color:#3C2A12;}
   .pp-bar{flex:1;height:10px;background:#E4D5C0;border-radius:999px;overflow:hidden;box-shadow:inset 0 2px 3px rgba(0,0,0,.1);}
@@ -314,7 +259,6 @@
   .poster-actions{margin-top:10px;display:flex;gap:12px;flex:0 0 auto;}
   .poster-actions .btn{width:100%;}
 
-  /* GAME */
   .game-body{flex:1;display:flex;flex-direction:column;gap:14px;min-height:0;}
   .layer-indicator{display:flex;flex-direction:column;align-items:center;gap:8px;background:#fff;border-radius:16px;padding:10px 12px;box-shadow:0 4px 0 #D9C8B0;flex:0 0 auto;}
   .layer-indicator .li-img{width:100%;max-width:180px;height:auto;border-radius:16px;object-fit:contain;border:3px solid #E4D5C0;flex:0 0 auto;}
@@ -329,7 +273,6 @@
   .layer-indicator .li-bubble::after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);border:5px solid transparent;border-top-color:#fff;border-bottom:0;}
   @keyframes molieBounce{0%,100%{transform:translate(-50%,-100%) translateY(0);}50%{transform:translate(-50%,-100%) translateY(-4px);}}
 
-  /* CHALLENGE */
   .challenge-tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;}
   .challenge-tabs .tab{padding:8px 14px;border-radius:999px;border:none;cursor:pointer;font-family:inherit;font-weight:600;font-size:.85rem;background:#fff;color:var(--ink);box-shadow:0 3px 0 #D9C8B0;}
   .challenge-tabs .tab.active{background:var(--purple);color:#fff;}
@@ -341,7 +284,7 @@
   .ch-title{font-size:1.1rem;font-weight:700;color:var(--purple);margin:0;}
   .ch-desc{font-size:.9rem;opacity:.8;margin:4px 0 0;line-height:1.4;}
   .ch-board-desc{font-size:.88rem;opacity:.8;margin:0 0 12px;}
-  .ch-result{display:flex;align-items:center;justify-content:center;gap:10px;}
+  .ch-result{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;}
   .ch-result .fb-ico{flex:0 0 auto;width:30px;height:30px;}
   .ch-result .fb-ico svg{width:100%;height:100%;display:block;}
   .level-card .emoji-badge svg{width:44px;height:44px;display:block;}
@@ -462,16 +405,9 @@
   @media (prefers-reduced-motion: reduce){
     *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;}
   }
-
-  /* Handle label overflow on very small screens */
   @media (max-width:400px){
-    .hotspot .label{
-      font-size:.6rem;
-      padding:3px 8px;
-    }
+    .hotspot .label{font-size:.6rem;padding:3px 8px;}
   }
-
-  /* Layar pendek: rapatkan hero agar tombol Mulai terlihat */
   @media (max-height:700px){
     #screen-menu{gap:10px;}
     .welcome-art .molie{width:104px;height:auto;}
@@ -494,7 +430,6 @@
 
 <div class="app">
 
-  <!-- MENU / FORM NAMA -->
   <section class="screen active" id="screen-menu">
     <div class="menu-top">
       <div class="chip" id="menuStars">⭐ <span>0</span></div>
@@ -549,16 +484,13 @@
     </div>
   </section>
 
-  <!-- POSTER TEORI -->
   <section class="screen" id="screen-poster">
     <header class="topbar">
       <button class="icon-btn" id="btnPosterBack">←</button>
       <h2 id="posterTitle">Kenali Lapisan Bumi</h2>
       <div class="chip" id="posterChip">⭐ <span>0</span></div>
     </header>
-
     <div class="poster-depthbar" id="posterDepthbar"></div>
-
     <div class="poster-scroll">
       <div class="poster-frame">
         <div class="poster-wrap" id="posterWrap">
@@ -566,17 +498,14 @@
           <div id="posterFallback"></div>
         </div>
       </div>
-
       <div class="poster-progress">
         <div class="pp-bar"><div class="pp-fill" id="ppFill"></div></div>
         <span id="ppText">0 / 4</span>
       </div>
-
       <div class="poster-instruction">
         <span class="instr-icon">👆</span>
         <span>Ketuk tiap titik berwarna pada poster untuk mengenal lapisan bumi!</span>
       </div>
-
       <div class="poster-info-wrap">
         <div class="molie-wrap" data-molie="85"></div>
         <div class="poster-info" id="posterInfo">
@@ -592,7 +521,6 @@
         </div>
       </div>
     </div>
-
     <div class="poster-actions">
       <button class="btn btn-primary" id="btnStartFromPoster" disabled>
         Jelajahi dulu (0/4)
@@ -600,7 +528,6 @@
     </div>
   </section>
 
-  <!-- MAP -->
   <section class="screen" id="screen-map">
     <header class="topbar">
       <button class="icon-btn" data-nav="menu">←</button>
@@ -613,7 +540,6 @@
     <div class="map-list" id="mapList"></div>
   </section>
 
-  <!-- GAME -->
   <section class="screen" id="screen-game">
     <header class="topbar">
       <button class="icon-btn" id="btnBackGame">←</button>
@@ -631,7 +557,6 @@
     </div>
   </section>
 
-  <!-- REWARD -->
   <section class="screen" id="screen-reward">
     <div class="molie-wrap" data-molie="150"></div>
     <h2 class="reward-title" id="rewardTitle">HEBAT!</h2>
@@ -648,7 +573,6 @@
     </div>
   </section>
 
-  <!-- PROFILE -->
   <section class="screen" id="screen-profile">
     <header class="topbar">
       <button class="icon-btn" data-nav="menu">←</button>
@@ -665,7 +589,6 @@
     </div>
   </section>
 
-  <!-- SETTINGS -->
   <section class="screen" id="screen-settings">
     <header class="topbar">
       <button class="icon-btn" data-nav="menu">←</button>
@@ -692,7 +615,6 @@
     </div>
   </section>
 
-  <!-- CHALLENGE -->
   <section class="screen" id="screen-challenge">
     <header class="topbar">
       <button class="icon-btn" data-nav="menu">←</button>
@@ -716,11 +638,7 @@
 
 <script>
 /* ============================================================
-   POSTER CONFIG - dengan LABEL & SIDE
-   ============================================================
-   - label : teks yang muncul di dekat titik (bisa diubah)
-   - side  : 'right' (label di kanan titik) atau 'left' (label di kiri)
-   - color : warna titik (sesuai warna lapisan)
+   POSTER CONFIG
    ============================================================ */
 const POSTER_CONFIG = {
   image: 'poster-bumi.png',
@@ -774,7 +692,6 @@ document.querySelectorAll('[data-molie]').forEach(el=>{
   el.innerHTML = molieSVG(parseInt(el.dataset.molie,10)||140);
 });
 
-/* Ikon aktivitas dan umpan balik (SVG, tanpa aset luar) */
 function activityIcon(mode, size){
   const s = size || 44;
   const open = `<svg viewBox="0 0 64 64" width="${s}" height="${s}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">`;
@@ -867,7 +784,6 @@ if(typeof speechSynthesis !== 'undefined'){
 
 function pickIndonesianVoice(){
   if(!cachedVoices.length) loadVoices();
-  // Prefer id-ID voices
   let v = cachedVoices.find(v=>v.lang === 'id-ID');
   if(!v) v = cachedVoices.find(v=>v.lang && v.lang.toLowerCase().startsWith('id'));
   if(!v) v = cachedVoices.find(v=>v.name && /indonesia|bahasa/i.test(v.name));
@@ -980,9 +896,6 @@ function exportRecords(){
   sfx.ding();
 }
 
-/* ============================================================
-   MODAL KONFIRMASI (pengganti confirm native)
-   ============================================================ */
 function showConfirm(msg, onYes){
   const modal = document.createElement('div');
   modal.className = 'modal-back';
@@ -991,7 +904,7 @@ function showConfirm(msg, onYes){
       <p style="font-size:1.05rem;font-weight:600;margin:0 0 16px;">${msg}</p>
       <div class="row" style="justify-content:center;">
         <button class="btn btn-ghost" id="mcNo">Batal</button>
-        <button class="btn btn-red" id="mcYes">Ya</button>
+        <button class="btn btn-primary" id="mcYes">Ya</button>
       </div>
     </div>`;
   document.body.appendChild(modal);
@@ -1008,7 +921,6 @@ function showConfirm(msg, onYes){
    ============================================================ */
 const LAYER_COLORS = ['🟫','🟧','🟥','🟡'];
 
-/* Ilustrasi SVG per lapisan (pengganti emoji) */
 const LAYER_SVG = {
   '🟫': '<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7BC96F"/><stop offset="40%" stop-color="#C68642"/><stop offset="100%" stop-color="#8B5E34"/></linearGradient></defs><rect width="80" height="80" rx="12" fill="url(#g1)"/><path d="M0 28 Q20 22 40 28 T80 28 L80 80 L0 80Z" fill="#A0522D" opacity=".6"/><circle cx="20" cy="50" r="6" fill="#6B4226"/><circle cx="55" cy="62" r="8" fill="#6B4226"/><path d="M30 30 Q32 38 28 42" stroke="#8B5E34" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="15" cy="18" r="3" fill="#FF9EB5"/><circle cx="60" cy="15" r="2" fill="#FFF3B0"/></svg>',
   '🟧': '<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="g2" cx="50%" cy="60%" r="60%"><stop offset="0%" stop-color="#FFD93D"/><stop offset="60%" stop-color="#FF8C42"/><stop offset="100%" stop-color="#C68642"/></radialGradient></defs><rect width="80" height="80" rx="12" fill="#C68642"/><circle cx="40" cy="46" r="26" fill="url(#g2)"/><path d="M20 60 Q40 50 60 60" stroke="#FF4E3A" stroke-width="3" fill="none"/><path d="M25 40 Q40 30 55 40" stroke="#FFAE73" stroke-width="2" fill="none"/><circle cx="40" cy="18" r="6" fill="#FF4E3A"/><path d="M40 12 L40 4" stroke="#FFD93D" stroke-width="2"/></svg>',
@@ -1108,9 +1020,6 @@ const LAYERS = [
   }
 ];
 
-/* ============================================================
-   4b. LEVELS (3 aktivitas: drag, urut, kelompok)
-   ============================================================ */
 const LEVELS = [
   {
     id:0, name:'Level 1: Drag and Drop', short:'Seret Lapisan', sub:'Seret nama lapisan ke petunjuk yang tepat',
@@ -1129,79 +1038,24 @@ const LEVELS = [
   }
 ];
 
-/* Data kuis lama tetap disimpan untuk pengembangan berikutnya. */
 const QUIZ_LEVELS = [
-  {
-    id:0, name:'Level 1: Mudah', sub:'Pengenalan Lapisan', color:'#9B5DE5', color2:'#B388EB',
-    emoji:'🌍', badge:'Penjelajah Pemula',
+  { id:0, name:'Level 1: Mudah', sub:'Pengenalan Lapisan', color:'#9B5DE5', color2:'#B388EB', emoji:'🌍', badge:'Penjelajah Pemula',
     questions:[
-      { layer:0, q:'Lapisan paling luar bumi, tempat kita tinggal, disebut…',
-        opts:[{e:'🟫',t:'Kerak Bumi'},{e:'🟧',t:'Mantel'},{e:'🟥',t:'Inti Luar'},{e:'🟡',t:'Inti Dalam'}], a:0 },
-      { layer:0, q:'Kerak bumi dibagi menjadi dua jenis. Yang membentuk daratan adalah…',
-        opts:[{e:'🟫',t:'Kerak Benua'},{e:'🟧',t:'Kerak Samudra'}], a:0 },
-      { layer:1, q:'Lapisan yang ada tepat di bawah kerak bumi disebut…',
-        opts:[{e:'🟧',t:'Mantel'},{e:'🟥',t:'Inti Luar'},{e:'🟡',t:'Inti Dalam'}], a:0 },
-      { layer:2, q:'Inti luar bumi berwujud…',
-        opts:[{e:'🟥',t:'Cair'},{e:'🟡',t:'Padat'},{e:'🟧',t:'Gas'}], a:0 },
-      { layer:3, q:'Lapisan paling dalam bumi adalah…',
-        opts:[{e:'🟡',t:'Inti Dalam'},{e:'🟥',t:'Inti Luar'},{e:'🟧',t:'Mantel'}], a:0 }
+      { layer:0, q:'Lapisan paling luar bumi, tempat kita tinggal, disebut…', opts:[{e:'🟫',t:'Kerak Bumi'},{e:'🟧',t:'Mantel'},{e:'🟥',t:'Inti Luar'},{e:'🟡',t:'Inti Dalam'}], a:0 },
+      { layer:0, q:'Kerak bumi dibagi menjadi dua jenis. Yang membentuk daratan adalah…', opts:[{e:'🟫',t:'Kerak Benua'},{e:'🟧',t:'Kerak Samudra'}], a:0 },
+      { layer:1, q:'Lapisan yang ada tepat di bawah kerak bumi disebut…', opts:[{e:'🟧',t:'Mantel'},{e:'🟥',t:'Inti Luar'},{e:'🟡',t:'Inti Dalam'}], a:0 },
+      { layer:2, q:'Inti luar bumi berwujud…', opts:[{e:'🟥',t:'Cair'},{e:'🟡',t:'Padat'},{e:'🟧',t:'Gas'}], a:0 },
+      { layer:3, q:'Lapisan paling dalam bumi adalah…', opts:[{e:'🟡',t:'Inti Dalam'},{e:'🟥',t:'Inti Luar'},{e:'🟧',t:'Mantel'}], a:0 }
     ]
   },
-  {
-    id:1, name:'Level 2: Sedang', sub:'Memahami Lapisan', color:'#FF8C42', color2:'#FFAE73',
-    emoji:'🌍', badge:'Sahabat Magma',
+  { id:1, name:'Level 2: Sedang', sub:'Memahami Lapisan', color:'#FF8C42', color2:'#FFAE73', emoji:'🌍', badge:'Sahabat Magma',
     questions:[
-      { layer:0, q:'Ketebalan kerak benua sekitar…',
-        opts:[{e:'🟫',t:'10 - 20 km'},{e:'🟧',t:'30 - 70 km'},{e:'🟥',t:'100 - 200 km'},{e:'🟡',t:'500 km'}], a:1 },
-      { layer:0, q:'Kerak benua tersusun dari batuan…',
-        opts:[{e:'🟫',t:'Granit'},{e:'🟧',t:'Magma'},{e:'🟥',t:'Logam cair'},{e:'🟡',t:'Es'}], a:0 },
-      { layer:1, q:'Ketebalan mantel bumi sekitar…',
-        opts:[{e:'🟧',t:'100 km'},{e:'🟥',t:'1.000 km'},{e:'🟡',t:'2.900 km'},{e:'🟫',t:'5.000 km'}], a:2 },
-      { layer:1, q:'Suhu di mantel bumi bisa mencapai…',
-        opts:[{e:'🟧',t:'1.000°C'},{e:'🟥',t:'4.000°C'},{e:'🟡',t:'6.000°C'},{e:'🟫',t:'10.000°C'}], a:1 },
-      { layer:2, q:'Inti luar tersusun terutama dari…',
-        opts:[{e:'🟥',t:'Besi dan nikel'},{e:'🟫',t:'Granit'},{e:'🟡',t:'Pasir'},{e:'🟧',t:'Air'}], a:0 },
-      { layer:3, q:'Suhu inti dalam sekitar…',
-        opts:[{e:'🟡',t:'5.000 - 6.000°C'},{e:'🟥',t:'1.000°C'},{e:'🟧',t:'3.000°C'},{e:'🟫',t:'10.000°C'}], a:0 }
-    ]
-  },
-  {
-    id:2, name:'Level 3: Sulit', sub:'Menguasai Lapisan', color:'#FF4E3A', color2:'#FF7F70',
-    emoji:'🌍', badge:'Ahli Magnet',
-    questions:[
-      { layer:1, q:'Apa yang menyebabkan lempeng tektonik bergerak?',
-        opts:[{e:'🟧',t:'Arus konveksi'},{e:'🟥',t:'Angin'},{e:'🟡',t:'Hujan'},{e:'🟫',t:'Gravitasi'}], a:0 },
-      { layer:1, q:'Mantel bumi tersusun dari batuan kaya…',
-        opts:[{e:'🟧',t:'Magnesium dan besi'},{e:'🟥',t:'Granit'},{e:'🟡',t:'Es'},{e:'🟫',t:'Pasir'}], a:0 },
-      { layer:2, q:'Medan magnet bumi terbentuk karena…',
-        opts:[{e:'🟥',t:'Pergerakan logam cair di inti luar'},{e:'🟫',t:'Angin di permukaan'},{e:'🟡',t:'Hujan'},{e:'🟧',t:'Rotasi bumi saja'}], a:0 },
-      { layer:2, q:'Medan magnet bumi berfungsi untuk…',
-        opts:[{e:'🟥',t:'Melindungi dari partikel Matahari'},{e:'🟫',t:'Membuat cuaca'},{e:'🟡',t:'Menumbuhkan tanaman'},{e:'🟧',t:'Mengatur pasang surut'}], a:0 },
-      { layer:3, q:'Mengapa inti dalam tetap padat meskipun sangat panas?',
-        opts:[{e:'🟡',t:'Karena tekanan sangat besar'},{e:'🟥',t:'Karena suhu rendah'},{e:'🟧',t:'Karena terbuat dari es'},{e:'🟫',t:'Karena dingin'}], a:0 },
-      { layer:3, q:'Inti dalam tersusun terutama dari…',
-        opts:[{e:'🟡',t:'Besi dan nikel'},{e:'🟥',t:'Granit'},{e:'🟧',t:'Pasir'},{e:'🟫',t:'Air'}], a:0 }
-    ]
-  },
-  {
-    id:3, name:'Level 4: Ahli', sub:'Master Bumi', color:'#E8B21E', color2:'#FFD93D',
-    emoji:'🌍', badge:'Master Bumi',
-    questions:[
-      { layer:0, q:'Kerak samudra berada di bawah…',
-        opts:[{e:'🟫',t:'Lautan dan samudra'},{e:'🟧',t:'Pegunungan'},{e:'🟥',t:'Dataran tinggi'},{e:'🟡',t:'Hutan'}], a:0 },
-      { layer:1, q:'Mantel adalah lapisan paling…',
-        opts:[{e:'🟧',t:'Tebal'},{e:'🟥',t:'Tipis'},{e:'🟡',t:'Dalam'},{e:'🟫',t:'Dingin'}], a:0 },
-      { layer:2, q:'Inti luar berwujud…',
-        opts:[{e:'🟥',t:'Cair'},{e:'🟡',t:'Padat'},{e:'🟧',t:'Gas'},{e:'🟫',t:'Plasma'}], a:0 },
-      { layer:3, q:'Inti dalam berwujud…',
-        opts:[{e:'🟡',t:'Padat'},{e:'🟥',t:'Cair'},{e:'🟧',t:'Gas'},{e:'🟫',t:'Plasma'}], a:0 },
-      { layer:0, q:'Bumi tersusun dari berapa lapisan utama?',
-        opts:[{e:'🟡',t:'4 lapisan'},{e:'🟥',t:'2 lapisan'},{e:'🟧',t:'3 lapisan'},{e:'🟫',t:'5 lapisan'}], a:0 },
-      { layer:0, q:'Urutan lapisan bumi dari luar ke dalam adalah…',
-        opts:[{e:'🟡',t:'Kerak → Mantel → Inti Luar → Inti Dalam'},
-              {e:'🟥',t:'Mantel → Kerak → Inti Dalam → Inti Luar'},
-              {e:'🟧',t:'Inti Dalam → Inti Luar → Mantel → Kerak'},
-              {e:'🟫',t:'Kerak → Inti Luar → Mantel → Inti Dalam'}], a:0 }
+      { layer:0, q:'Ketebalan kerak benua sekitar…', opts:[{e:'🟫',t:'10 - 20 km'},{e:'🟧',t:'30 - 70 km'},{e:'🟥',t:'100 - 200 km'},{e:'🟡',t:'500 km'}], a:1 },
+      { layer:0, q:'Kerak benua tersusun dari batuan…', opts:[{e:'🟫',t:'Granit'},{e:'🟧',t:'Magma'},{e:'🟥',t:'Logam cair'},{e:'🟡',t:'Es'}], a:0 },
+      { layer:1, q:'Ketebalan mantel bumi sekitar…', opts:[{e:'🟧',t:'100 km'},{e:'🟥',t:'1.000 km'},{e:'🟡',t:'2.900 km'},{e:'🟫',t:'5.000 km'}], a:2 },
+      { layer:1, q:'Suhu di mantel bumi bisa mencapai…', opts:[{e:'🟧',t:'1.000°C'},{e:'🟥',t:'4.000°C'},{e:'🟡',t:'6.000°C'},{e:'🟫',t:'10.000°C'}], a:1 },
+      { layer:2, q:'Inti luar tersusun terutama dari…', opts:[{e:'🟥',t:'Besi dan nikel'},{e:'🟫',t:'Granit'},{e:'🟡',t:'Pasir'},{e:'🟧',t:'Air'}], a:0 },
+      { layer:3, q:'Suhu inti dalam sekitar…', opts:[{e:'🟡',t:'5.000 - 6.000°C'},{e:'🟥',t:'1.000°C'},{e:'🟧',t:'3.000°C'},{e:'🟫',t:'10.000°C'}], a:0 }
     ]
   }
 ];
@@ -1306,9 +1160,17 @@ function syncToggleUI(){
   document.getElementById('setVoice').classList.toggle('on',state.voice);
 }
 document.getElementById('btnSound').addEventListener('click',()=>{ state.sound=!state.sound; state.save(); syncToggleUI(); sfx.pop(); });
-document.getElementById('btnMusic').addEventListener('click',()=>{ state.music=!state.music; state.save(); syncToggleUI(); sfx.pop(); });
+document.getElementById('btnMusic').addEventListener('click',()=>{
+  state.music=!state.music; state.save(); syncToggleUI();
+  if(state.music) startMusic(); else stopMusic();
+  sfx.pop();
+});
 document.getElementById('setSound').addEventListener('click',()=>{ state.sound=!state.sound; state.save(); syncToggleUI(); sfx.pop(); });
-document.getElementById('setMusic').addEventListener('click',()=>{ state.music=!state.music; state.save(); syncToggleUI(); sfx.pop(); });
+document.getElementById('setMusic').addEventListener('click',()=>{
+  state.music=!state.music; state.save(); syncToggleUI();
+  if(state.music) startMusic(); else stopMusic();
+  sfx.pop();
+});
 document.getElementById('setVoice').addEventListener('click',()=>{ state.voice=!state.voice; state.save(); syncToggleUI(); sfx.pop(); });
 document.getElementById('btnReset').addEventListener('click',()=>{
   showConfirm('Reset semua progres (bintang, lencana, jelajah poster, dan nilai)?', ()=>{
@@ -1327,14 +1189,8 @@ syncToggleUI();
   const classEl=document.getElementById('studentClass');
   nameEl.value=state.studentName;
   classEl.value=state.studentClass;
-  nameEl.addEventListener('input',()=>{
-    state.studentName=cleanField(nameEl.value,40);
-    state.save();
-  });
-  classEl.addEventListener('input',()=>{
-    state.studentClass=cleanField(classEl.value,20);
-    state.save();
-  });
+  nameEl.addEventListener('input',()=>{ state.studentName=cleanField(nameEl.value,40); state.save(); });
+  classEl.addEventListener('input',()=>{ state.studentClass=cleanField(classEl.value,20); state.save(); });
   nameEl.addEventListener('blur',()=>{ nameEl.value=state.studentName; });
   classEl.addEventListener('blur',()=>{ classEl.value=state.studentClass; });
   document.getElementById('btnExport').addEventListener('click',exportRecords);
@@ -1349,7 +1205,6 @@ let posterSource = 'menu';
 function startPoster(source = 'menu'){
   posterSource = source;
   visitedLayers = new Set(state.visitedPoster);
-
   document.querySelector('#posterChip span').textContent = state.totalStars;
 
   const img = document.getElementById('posterImg');
@@ -1388,7 +1243,6 @@ function startPoster(source = 'menu'){
   document.getElementById('piFactCard').style.display = 'none';
 
   updatePosterProgress();
-
   go('poster');
 
   if(visitedLayers.size >= 4){
@@ -1434,7 +1288,6 @@ function renderFallbackPoster(){
 function renderHotspots(){
   document.querySelectorAll('.hotspot').forEach(h => h.remove());
   const wrap = document.getElementById('posterWrap');
-
   POSTER_CONFIG.hotspots.forEach((h, idx) => {
     const btn = document.createElement('button');
     btn.className = 'hotspot' + (visitedLayers.has(h.layer) ? ' visited' : '');
@@ -1445,14 +1298,11 @@ function renderHotspots(){
     btn.dataset.layer = h.layer;
     btn.dataset.side = h.side || 'right';
     btn.setAttribute('aria-label', LAYERS[h.layer].theory.title);
-    
-    // Struktur: dot + garis penghubung + label (keterangan)
     btn.innerHTML = `
       <span class="dot"></span>
       <span class="line"></span>
       <span class="label">${h.label || LAYERS[h.layer].name}</span>
     `;
-    
     btn.addEventListener('click', () => onHotspotClick(h.layer, btn));
     wrap.appendChild(btn);
   });
@@ -1463,16 +1313,13 @@ function onHotspotClick(layerIdx, btn){
   visitedLayers.add(layerIdx);
   state.visitedPoster = Array.from(visitedLayers);
   state.save();
-
   btn.classList.add('visited');
-
   if(isNew){
     sfx.ding();
     setTimeout(()=>sfx.twinkle(), 100);
     const r = btn.getBoundingClientRect();
     confettiBurstAt(r.left + r.width/2, r.top + r.height/2, 8);
   }
-
   showLayerInfo(layerIdx);
   updatePosterProgress();
 }
@@ -1484,12 +1331,10 @@ function showLayerInfo(layerIdx){
   document.getElementById('piDesc').textContent = lv.theory.desc;
   document.getElementById('piFact').textContent = lv.theory.fact;
   document.getElementById('piFactCard').style.display = 'flex';
-
   const info = document.getElementById('posterInfo');
   info.style.animation = 'none';
   void info.offsetWidth;
   info.style.animation = '';
-
   speak(lv.theory.desc + ' ' + lv.theory.fact);
 }
 
@@ -1497,12 +1342,10 @@ function updatePosterProgress(){
   const count = visitedLayers.size;
   document.getElementById('ppFill').style.width = (count/4*100)+'%';
   document.getElementById('ppText').textContent = `${count} / 4`;
-
   document.querySelectorAll('#posterDepthbar .depth-pill').forEach((p, idx)=>{
     if(visitedLayers.has(idx)) p.classList.add('done');
     else p.classList.remove('done');
   });
-
   const btn = document.getElementById('btnStartFromPoster');
   if(count >= 4){
     btn.disabled = false;
@@ -1573,1049 +1416,619 @@ document.getElementById('btnReviewPoster').addEventListener('click', ()=>{
 });
 
 /* ============================================================
-   9. GAMEPLAY
+   9. GAMEPLAY — CHALLENGE (drag, urut, kelompok, cocok)
    ============================================================ */
-let game = null;
-let chRun = null;
+const challengeState = { currentLevel: 0, mode: null };
 
 function startActivity(i){
   const lv = LEVELS[i];
   if(!lv) return;
-  game = { level:i, mode:lv.mode, activityFlow:true, rewardData:null, recordSaved:false };
-  chRun = {
-    lives:3, combo:0, bestCombo:0, score:0, correct:0, wrong:0,
-    step:0, stepTotal:4, mode:lv.mode, finished:false,
-    challengeNames:[lv.mode]
-  };
-  selectedItem = null;
-  document.getElementById('challengeTitle').textContent = lv.name;
-  updateMeta();
-  sfx.whoosh();
+  challengeState.currentLevel = i;
+  challengeState.mode = lv.mode;
+  selectChallengeTab(lv.mode);
   go('challenge');
+  speak('Ayo mulai ' + lv.short);
 }
 
-/* Alias lama supaya pemanggil lama tetap aman. */
-function startQuiz(i){ startActivity(i); }
-
-function updateGameStars(){
-  document.querySelector('#gameStars span').textContent = game.sessionStars;
+function selectChallengeTab(mode){
+  document.querySelectorAll('.challenge-tabs .tab').forEach(t =>
+    t.classList.toggle('active', t.dataset.ctab === mode));
+  challengeState.mode = mode;
+  renderChallenge(mode);
 }
 
-document.getElementById('btnBackGame').addEventListener('click',()=>{
-  showConfirm('Keluar dari kuis? Progres level ini tidak disimpan.', ()=>go('map'));
+document.querySelectorAll('.challenge-tabs .tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    const mode = tab.dataset.ctab;
+    const idx = LEVELS.findIndex(l => l.mode === mode);
+    if(idx >= 0 && !isUnlocked(idx)){
+      toast('Selesaikan aktivitas sebelumnya dulu!', 'fail');
+      sfx.boing();
+      return;
+    }
+    selectChallengeTab(mode);
+    sfx.pop();
+  });
 });
 
-function renderQuestion(){
-  const lv=LEVELS[game.level];
-  const q=lv.questions[game.qi];
-  game.locked=false;
+function renderChallenge(mode){
+  const content = document.getElementById('challengeContent');
+  const meta = document.getElementById('challengeMeta');
+  content.innerHTML = ''; meta.innerHTML = '';
 
-  const layerIdx = (typeof q.layer === 'number') ? q.layer : 0;
-  const layerColor = LAYERS[layerIdx].color;
-  const hp = POSTER_CONFIG.hotspots.find(h=>h.layer===layerIdx) || { x:50, y:50 };
+  const idx = LEVELS.findIndex(l => l.mode === mode);
+  const lv = idx >= 0 ? LEVELS[idx] : null;
+  document.getElementById('challengeTitle').textContent = lv ? lv.short : 'Bonus: Mencocokkan';
 
-  // Indikator lapisan saat ini (gambar bumi + titik penunjuk)
-  const li = document.getElementById('layerIndicator');
-  if(li){
-    li.innerHTML = `
-      <div class="li-imgwrap">
-        <img class="li-img" src="poster-bumi.png" alt="Lapisan ${layerIdx+1}" width="447" height="447">
-        <div class="li-molie" style="left:${hp.x}%;top:${hp.y}%;">
-          ${molieSVG(34)}
-          <span class="li-bubble">Kita ada di sini!</span>
-        </div>
-      </div>
-      <div class="li-text">
-        <div class="li-name" style="color:${layerColor};">● Lapisan ${layerIdx+1}</div>
-        <div class="li-sub">Level ${game.level+1} dari 4</div>
-      </div>
-    `;
+  if(lv){
+    const s = state.levelStars[idx];
+    meta.innerHTML = `<div class="meta-row">
+      <span class="meta-chip">⭐ ${'★'.repeat(s)}${'☆'.repeat(3-s)}</span>
+      <span class="meta-chip">🎯 ${lv.sub}</span></div>`;
+  } else {
+    meta.innerHTML = `<div class="meta-row"><span class="meta-chip">🎁 Aktivitas bonus</span></div>`;
   }
 
-  const prog=document.getElementById('progress');
-  prog.innerHTML='';
-  lv.questions.forEach((_,idx)=>{
-    const d=document.createElement('div');
-    d.className='dot-progress'+(idx<=game.qi?' on':'');
-    prog.appendChild(d);
+  if(mode === 'drag') buildDragChallenge(content);
+  else if(mode === 'urut') buildUrutChallenge(content);
+  else if(mode === 'kelompok') buildKelompokChallenge(content);
+  else if(mode === 'cocok') buildCocokChallenge(content);
+}
+
+function buildDragChallenge(container){
+  const items = [
+    {id:0, name:'Kerak Bumi', hint:'Lapisan paling luar tempat kita tinggal, tersusun dari batuan granit (benua) dan basalt (samudra).'},
+    {id:1, name:'Mantel', hint:'Lapisan paling tebal ±2.900 km, batuan panas yang mengalir seperti karamel.'},
+    {id:2, name:'Inti Luar', hint:'Logam cair besi dan nikel. Gerakannya menghasilkan medan magnet Bumi.'},
+    {id:3, name:'Inti Dalam', hint:'Bola padat besi dan nikel di pusat Bumi. Sangat panas, tapi padat karena tekanan besar.'}
+  ];
+  const st = { placed:{}, selected:null };
+  const chips = [...items].sort(()=>Math.random()-0.5);
+
+  container.innerHTML = `
+    <div class="ch-card">
+      <div class="ch-head">
+        <div class="ch-head-ico">${activityIcon('drag',46)}</div>
+        <div class="ch-head-text"><h3 class="ch-title">Seret Lapisan</h3>
+        <p class="ch-desc">Ketuk nama lapisan, lalu ketuk kotak petunjuk yang sesuai. Ketuk kotak terisi untuk mengembalikan.</p></div>
+      </div>
+      <div class="ch-board-desc">📌 Petunjuk lapisan:</div>
+      <div id="chZones"></div>
+      <div class="ch-board-desc" style="margin-top:14px;">🏷️ Nama lapisan:</div>
+      <div class="ch-tray" id="chTray"></div>
+      <div class="ch-actions">
+        <button class="btn btn-ghost" data-ch-reset>🔁 Ulangi</button>
+        <button class="btn btn-green" data-ch-check>✓ Periksa</button>
+      </div>
+      <div class="ch-result" id="chResult" style="display:none;"></div>
+    </div>`;
+
+  const zones = container.querySelector('#chZones');
+  items.forEach(it => {
+    const z = document.createElement('button');
+    z.type = 'button'; z.className = 'ch-zone'; z.dataset.zoneId = it.id;
+    z.innerHTML = `<span class="zlabel">${it.hint}</span>`;
+    z.addEventListener('click', () => {
+      if(st.selected === null){
+        if(st.placed[it.id] !== undefined){
+          const oldId = st.placed[it.id];
+          const oldChip = container.querySelector(`.ch-chip[data-chip-id="${oldId}"]`);
+          if(oldChip){ oldChip.classList.remove('placed'); oldChip.style.opacity=''; }
+          z.classList.remove('filled');
+          z.innerHTML = `<span class="zlabel">${it.hint}</span>`;
+          delete st.placed[it.id];
+          sfx.pop();
+        }
+        return;
+      }
+      if(st.placed[it.id] !== undefined){
+        const oldId = st.placed[it.id];
+        const old = container.querySelector(`.ch-chip[data-chip-id="${oldId}"]`);
+        if(old){ old.classList.remove('placed'); old.style.opacity=''; }
+      }
+      st.placed[it.id] = st.selected;
+      const chipEl = container.querySelector(`.ch-chip[data-chip-id="${st.selected}"]`);
+      z.classList.add('filled');
+      z.innerHTML = `<span class="zlabel">${chipEl.dataset.chipName}</span>`;
+      chipEl.classList.add('placed'); chipEl.classList.remove('selected');
+      chipEl.style.opacity = '.4';
+      st.selected = null; sfx.pop();
+    });
+    zones.appendChild(z);
   });
 
-  const qt=document.getElementById('questionText');
-  qt.textContent = q.q;
-  qt.style.animation='none'; void qt.offsetWidth; qt.style.animation='';
-  speak(q.q);
+  const tray = container.querySelector('#chTray');
+  chips.forEach(it => {
+    const c = document.createElement('button');
+    c.type = 'button'; c.className = 'ch-chip';
+    c.dataset.chipId = it.id; c.dataset.chipName = it.name;
+    c.textContent = it.name;
+    c.addEventListener('click', () => {
+      for(const [zid, cid] of Object.entries(st.placed)){
+        if(Number(cid) === it.id){
+          const zEl = container.querySelector(`.ch-zone[data-zone-id="${zid}"]`);
+          zEl.classList.remove('filled');
+          zEl.innerHTML = `<span class="zlabel">${items[Number(zid)].hint}</span>`;
+          delete st.placed[zid];
+        }
+      }
+      container.querySelectorAll('.ch-chip.selected').forEach(x=>x.classList.remove('selected'));
+      if(st.selected === it.id){ st.selected = null; c.classList.remove('selected'); }
+      else { st.selected = it.id; c.classList.add('selected'); sfx.pop(); }
+    });
+    tray.appendChild(c);
+  });
 
-  // Acak urutan opsi (randomize) agar jawaban tidak selalu di posisi sama
-  if(!q._shuffled){
-    const arr = q.opts.map((o,i)=>({o,i}));
-    for(let i=arr.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [arr[i],arr[j]]=[arr[j],arr[i]]; }
-    q._shuffled = arr;
-    q._correctShuffled = arr.findIndex(x=>x.i===q.a);
-  }
-  const shuffled = q._shuffled;
-  const correctIdx = q._correctShuffled;
+  container.querySelector('[data-ch-reset]').onclick = () => buildDragChallenge(container);
+  container.querySelector('[data-ch-check]').onclick = () => {
+    if(Object.keys(st.placed).length < 4) return showResult(container, false, 'Isi dulu semua kotak ya!');
+    let ok = 0;
+    for(const [zid, cid] of Object.entries(st.placed)) if(Number(zid)===Number(cid)) ok++;
+    finishChallenge(container, ok===4?3:ok>=3?2:ok>=2?1:0, ok, 4, 'drag');
+  };
+}
 
-  const opts=document.getElementById('options');
-  opts.innerHTML='';
-  shuffled.forEach((item,idx)=>{
-    const b=document.createElement('button');
-    b.className='option';
-    b.style.animationDelay=(idx*.06)+'s';
-    b.innerHTML = `<span>${item.o.t}</span>`;
-    b.addEventListener('click',()=>answerShuffled(idx, correctIdx, b));
-    opts.appendChild(b);
+function buildUrutChallenge(container){
+  const items = [
+    {id:0, name:'Kerak Bumi', color:'#C68642'},
+    {id:1, name:'Mantel', color:'#FF8C42'},
+    {id:2, name:'Inti Luar', color:'#FF4E3A'},
+    {id:3, name:'Inti Dalam', color:'#E8B21E'}
+  ];
+  const correctOrder = [0,1,2,3];
+  const st = { slots:{}, selected:null };
+  const shuffled = [...items].sort(()=>Math.random()-0.5);
+
+  container.innerHTML = `
+    <div class="ch-card">
+      <div class="ch-head">
+        <div class="ch-head-ico">${activityIcon('urut',46)}</div>
+        <div class="ch-head-text"><h3 class="ch-title">Urutkan Lapisan</h3>
+        <p class="ch-desc">Susun lapisan dari paling luar (slot 1) ke paling dalam (slot 4). Ketuk slot terisi untuk mengosongkan.</p></div>
+      </div>
+      <div class="ch-board-desc">📌 Slot urutan:</div>
+      <div id="chSlots"></div>
+      <div class="ch-board-desc" style="margin-top:14px;">🏷️ Pilih lapisan:</div>
+      <div class="ch-tray" id="chTray"></div>
+      <div class="ch-actions">
+        <button class="btn btn-ghost" data-ch-reset>🔁 Ulangi</button>
+        <button class="btn btn-green" data-ch-check>✓ Periksa</button>
+      </div>
+      <div class="ch-result" id="chResult" style="display:none;"></div>
+    </div>`;
+
+  const slots = container.querySelector('#chSlots');
+  [0,1,2,3].forEach(i => {
+    const s = document.createElement('button');
+    s.type = 'button'; s.className = 'ch-slot'; s.dataset.slotId = i;
+    s.innerHTML = `<span class="slot-num">${i+1}</span><span class="slot-value">Letakkan di sini</span>`;
+    s.addEventListener('click', () => {
+      if(st.selected === null){
+        if(st.slots[i] !== undefined){
+          const chipId = st.slots[i];
+          const chip = container.querySelector(`.ch-chip[data-chip-id="${chipId}"]`);
+          if(chip){ chip.classList.remove('placed'); chip.style.opacity=''; }
+          s.classList.remove('filled');
+          s.innerHTML = `<span class="slot-num">${i+1}</span><span class="slot-value">Letakkan di sini</span>`;
+          delete st.slots[i];
+          sfx.pop();
+        }
+        return;
+      }
+      if(st.slots[i] !== undefined){
+        const old = container.querySelector(`.ch-chip[data-chip-id="${st.slots[i]}"]`);
+        if(old){ old.classList.remove('placed'); old.style.opacity=''; }
+      }
+      st.slots[i] = st.selected;
+      const chipEl = container.querySelector(`.ch-chip[data-chip-id="${st.selected}"]`);
+      s.classList.add('filled');
+      s.innerHTML = `<span class="slot-num">${i+1}</span><span class="slot-value">${chipEl.dataset.chipName}</span>`;
+      chipEl.classList.add('placed'); chipEl.classList.remove('selected');
+      chipEl.style.opacity = '.4';
+      st.selected = null; sfx.pop();
+    });
+    slots.appendChild(s);
+  });
+
+  const tray = container.querySelector('#chTray');
+  shuffled.forEach(it => {
+    const c = document.createElement('button');
+    c.type = 'button'; c.className = 'ch-chip';
+    c.dataset.chipId = it.id; c.dataset.chipName = it.name;
+    c.textContent = it.name; c.style.background = it.color;
+    c.addEventListener('click', () => {
+      for(const [sid, cid] of Object.entries(st.slots)){
+        if(Number(cid) === it.id){
+          const sEl = container.querySelector(`.ch-slot[data-slot-id="${sid}"]`);
+          sEl.classList.remove('filled');
+          sEl.innerHTML = `<span class="slot-num">${Number(sid)+1}</span><span class="slot-value">Letakkan di sini</span>`;
+          delete st.slots[sid];
+        }
+      }
+      container.querySelectorAll('.ch-chip.selected').forEach(x=>x.classList.remove('selected'));
+      if(st.selected === it.id){ st.selected = null; c.classList.remove('selected'); }
+      else { st.selected = it.id; c.classList.add('selected'); sfx.pop(); }
+    });
+    tray.appendChild(c);
+  });
+
+  container.querySelector('[data-ch-reset]').onclick = () => buildUrutChallenge(container);
+  container.querySelector('[data-ch-check]').onclick = () => {
+    if(Object.keys(st.slots).length < 4) return showResult(container, false, 'Isi dulu semua slot ya!');
+    let ok = 0;
+    for(let i=0;i<4;i++) if(Number(st.slots[i]) === correctOrder[i]) ok++;
+    finishChallenge(container, ok===4?3:ok>=3?2:ok>=2?1:0, ok, 4, 'urut');
+  };
+}
+
+function buildKelompokChallenge(container){
+  const items = [
+    {id:0, name:'Kerak Bumi', group:'batuan'},
+    {id:1, name:'Mantel', group:'batuan'},
+    {id:2, name:'Inti Luar', group:'logam'},
+    {id:3, name:'Inti Dalam', group:'logam'}
+  ];
+  const st = { placed:{}, selected:null };
+  const shuffled = [...items].sort(()=>Math.random()-0.5);
+
+  container.innerHTML = `
+    <div class="ch-card">
+      <div class="ch-head">
+        <div class="ch-head-ico">${activityIcon('kelompok',46)}</div>
+        <div class="ch-head-text"><h3 class="ch-title">Kelompokkan Bahan</h3>
+        <p class="ch-desc">Pisahkan lapisan ke kelompok batuan atau logam. Ketuk nama, lalu ketuk kelompok.</p></div>
+      </div>
+      <div class="ch-board-desc">📌 Kelompok:</div>
+      <div class="ch-zone" data-group-drop="batuan" style="min-height:80px;margin-bottom:8px;">
+        <div style="font-weight:700;color:#7A5A30;margin-bottom:6px;">🪨 Batuan</div>
+        <div class="grp" style="min-height:40px;display:flex;flex-wrap:wrap;gap:6px;"></div>
+      </div>
+      <div class="ch-zone" data-group-drop="logam" style="min-height:80px;margin-bottom:8px;">
+        <div style="font-weight:700;color:#7A5A30;margin-bottom:6px;">⚙️ Logam</div>
+        <div class="grp" style="min-height:40px;display:flex;flex-wrap:wrap;gap:6px;"></div>
+      </div>
+      <div class="ch-board-desc" style="margin-top:10px;">🏷️ Pilih bahan:</div>
+      <div class="ch-tray" id="chTray"></div>
+      <div class="ch-actions">
+        <button class="btn btn-ghost" data-ch-reset>🔁 Ulangi</button>
+        <button class="btn btn-green" data-ch-check>✓ Periksa</button>
+      </div>
+      <div class="ch-result" id="chResult" style="display:none;"></div>
+    </div>`;
+
+  const tray = container.querySelector('#chTray');
+  shuffled.forEach(it => {
+    const c = document.createElement('button');
+    c.type = 'button'; c.className = 'ch-chip';
+    c.dataset.chipId = it.id; c.dataset.chipName = it.name;
+    c.textContent = it.name;
+    c.addEventListener('click', () => {
+      if(st.placed[it.id]){
+        const gEl = container.querySelector(`[data-group-drop="${st.placed[it.id]}"] .grp`);
+        const mini = gEl.querySelector(`[data-mini-id="${it.id}"]`);
+        if(mini) mini.remove();
+        delete st.placed[it.id];
+        c.style.opacity = '';
+      }
+      container.querySelectorAll('.ch-chip.selected').forEach(x=>x.classList.remove('selected'));
+      if(st.selected === it.id){ st.selected = null; c.classList.remove('selected'); }
+      else { st.selected = it.id; c.classList.add('selected'); sfx.pop(); }
+    });
+    tray.appendChild(c);
+  });
+
+  container.querySelectorAll('[data-group-drop]').forEach(drop => {
+    drop.querySelector('.grp').addEventListener('click', (e) => {
+      if(e.target.closest('[data-mini-id]')) return;
+      if(st.selected === null) return;
+      const chipEl = container.querySelector(`.ch-chip[data-chip-id="${st.selected}"]`);
+      const mini = document.createElement('div');
+      mini.className = 'ch-chip'; mini.style.fontSize = '.85rem';
+      mini.style.padding = '6px 10px'; mini.dataset.miniId = st.selected;
+      mini.textContent = chipEl.dataset.chipName;
+      drop.querySelector('.grp').appendChild(mini);
+      st.placed[st.selected] = drop.dataset.groupDrop;
+      chipEl.style.opacity = '.4'; chipEl.classList.remove('selected');
+      st.selected = null; sfx.pop();
+    });
+  });
+
+  container.querySelector('[data-ch-reset]').onclick = () => buildKelompokChallenge(container);
+  container.querySelector('[data-ch-check]').onclick = () => {
+    if(Object.keys(st.placed).length < 4) return showResult(container, false, 'Kelompokkan dulu semua bahannya!');
+    let ok = 0;
+    items.forEach(it => { if(st.placed[it.id] === it.group) ok++; });
+    finishChallenge(container, ok===4?3:ok>=3?2:ok>=2?1:0, ok, 4, 'kelompok');
+  };
+}
+
+function buildCocokChallenge(container){
+  const pairs = [
+    {id:0, left:'Kerak Bumi', right:'30-70 km, granit & basalt'},
+    {id:1, left:'Mantel', right:'2.900 km, batuan panas'},
+    {id:2, left:'Inti Luar', right:'Besi-nikel cair, medan magnet'},
+    {id:3, left:'Inti Dalam', right:'Besi-nikel padat, tekanan besar'}
+  ];
+  const st = { selected:null, matched:new Set() };
+  const right = [...pairs].sort(()=>Math.random()-0.5);
+
+  container.innerHTML = `
+    <div class="ch-card">
+      <div class="ch-head">
+        <div class="ch-head-ico">${activityIcon('drag',46)}</div>
+        <div class="ch-head-text"><h3 class="ch-title">Mencocokkan</h3>
+        <p class="ch-desc">Ketuk nama lapisan di kiri, lalu ketuk ciri utamanya di kanan.</p></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div id="leftCol"></div><div id="rightCol"></div>
+      </div>
+      <div class="ch-result" id="chResult" style="display:none;"></div>
+    </div>`;
+
+  const L = container.querySelector('#leftCol');
+  const R = container.querySelector('#rightCol');
+
+  pairs.forEach(p => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'ch-chip';
+    b.style.cssText = 'width:100%;margin:4px 0;';
+    b.dataset.matchId = p.id; b.dataset.side = 'left';
+    b.textContent = p.left;
+    b.addEventListener('click', () => {
+      if(st.matched.has(p.id)) return;
+      container.querySelectorAll('[data-side="left"].selected').forEach(x=>x.classList.remove('selected'));
+      st.selected = p.id; b.classList.add('selected'); sfx.pop();
+    });
+    L.appendChild(b);
+  });
+
+  right.forEach(p => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'ch-chip';
+    b.style.cssText = 'width:100%;margin:4px 0;background:#fff;color:var(--ink);border:2px solid #D9C8B0;';
+    b.dataset.matchId = p.id; b.dataset.side = 'right';
+    b.textContent = p.right;
+    b.addEventListener('click', () => {
+      if(st.selected === null || st.matched.has(p.id)) return;
+      if(st.selected === p.id){
+        st.matched.add(p.id);
+        const l = container.querySelector(`[data-side="left"][data-match-id="${p.id}"]`);
+        l.style.background = '#4CC38A'; l.style.color = '#fff';
+        b.style.background = '#4CC38A'; b.style.color = '#fff';
+        st.selected = null; sfx.ding();
+        if(st.matched.size >= 4){
+          setTimeout(()=>{ showResult(container, true, '🎉 Semua cocok! Hebat!'); confettiBurst(20); sfx.twinkle(); }, 250);
+        }
+      } else {
+        b.classList.add('ch-fb-fail'); setTimeout(()=>b.classList.remove('ch-fb-fail'), 500); sfx.boing();
+      }
+    });
+    R.appendChild(b);
   });
 }
 
-function answer(idx, btn){
-  if(game.locked) return;
-  game.locked=true;
-  const lv=LEVELS[game.level];
-  const q=lv.questions[game.qi];
-
-  if(idx===q.a){
-    btn.classList.add('correct');
-    game.sessionStars++;
-    updateGameStars();
-    sfx.ding();
-    setTimeout(()=>sfx.twinkle(),120);
-    floatStar(btn);
-    confettiBurst(14);
-    jumpMolie('jump');
-    const praise=['Hebat sekali!','Kamu pintar!','Wah, benar!','Molie bangga padamu!','Keren!'];
-    speak(praise[Math.floor(Math.random()*praise.length)]);
-    setTimeout(nextQuestion, 1050);
-  } else {
-    game.mistakes++;
-    btn.classList.add('wrong');
-    btn.disabled=true;
-    sfx.boing();
-    jumpMolie('headshake');
-    speak('Coba lagi ya!');
-    setTimeout(()=>{ game.locked=false; }, 620);
-  }
+function showResult(container, ok, msg){
+  const r = container.querySelector('#chResult');
+  if(!r) return;
+  r.style.display = 'block';
+  r.className = 'ch-result ' + (ok ? 'ok' : 'fail');
+  r.innerHTML = `${feedbackIcon(ok)} <span>${msg}</span>`;
+  if(ok) sfx.ding(); else sfx.boing();
 }
 
-function answerShuffled(idx, correctIdx, btn){
-  if(game.locked) return;
-  game.locked=true;
-  const lv=LEVELS[game.level];
-  const q=lv.questions[game.qi];
-
-  if(idx===correctIdx){
-    btn.classList.add('correct');
-    game.sessionStars++;
-    updateGameStars();
-    sfx.ding();
-    setTimeout(()=>sfx.twinkle(),120);
-    floatStar(btn);
-    confettiBurst(14);
-    jumpMolie('jump');
-    const praise=['Hebat sekali!','Kamu pintar!','Wah, benar!','Molie bangga padamu!','Keren!'];
-    speak(praise[Math.floor(Math.random()*praise.length)]);
-    setTimeout(nextQuestion, 1050);
-  } else {
-    game.mistakes++;
-    btn.classList.add('wrong');
-    btn.disabled=true;
-    sfx.boing();
-    jumpMolie('headshake');
-    speak('Coba lagi ya!');
-    setTimeout(()=>{ game.locked=false; }, 620);
+function finishChallenge(container, stars, correct, total, mode){
+  const idx = LEVELS.findIndex(l => l.mode === mode);
+  if(idx >= 0 && stars > 0){
+    state.levelStars[idx] = Math.max(state.levelStars[idx], stars);
+    state.save();
   }
-}
+  const ok = stars >= 1;
+  showResult(container, ok, ok
+    ? `Benar ${correct}/${total}! Kamu dapat ${stars} ⭐`
+    : `Baru benar ${correct}/${total}. Coba lagi ya!`);
 
-function nextQuestion(){
-  const lv=LEVELS[game.level];
-  game.qi++;
-  if(game.qi >= lv.questions.length){
-    finishLevel();
-  } else {
-    renderQuestion();
-  }
-}
+  if(stars > 0){
+    confettiBurst(15 + stars*5);
+    setTimeout(()=>sfx.twinkle(), 200);
+    if(idx >= 0){
+      state.records.push({
+        waktu:new Date().toISOString(), nama:state.studentName, kelas:state.studentClass,
+        level:idx+1, levelNama:LEVELS[idx].short, aktivitas:mode,
+        bintang:stars, salah:total-correct, nyawa:0, kombo:0, skor:stars*100, benar:correct
+      });
+      state.save();
+    }
 
-const LEVEL_CHALLENGES = {
-  0: ['drag'],
-  1: ['urut'],
-  2: ['kelompok'],
-  3: ['drag','urut','kelompok']
-};
+    setTimeout(()=>{
+      const r = container.querySelector('#chResult');
+      if(!r || r.querySelector('.back-nav')) return;
+      const wrap = document.createElement('div');
+      wrap.className = 'back-nav';
+      wrap.style.cssText = 'margin-top:12px;display:flex;flex-direction:column;gap:8px;width:100%;';
 
-function finishLevel(){
-  const lv=LEVELS[game.level];
-  let stars = game.mistakes===0 ? 3 : (game.mistakes===1 ? 2 : 1);
-  const prev = state.levelStars[game.level];
-  if(stars > prev) state.levelStars[game.level]=stars;
-  state.save();
+      const nextIdx = idx >= 0 ? idx + 1 : -1;
+      if(nextIdx > 0 && nextIdx < LEVELS.length && isUnlocked(nextIdx)){
+        const btnNext = document.createElement('button');
+        btnNext.className = 'btn btn-green';
+        btnNext.style.width = '100%';
+        btnNext.textContent = `➡️ ${LEVELS[nextIdx].short}`;
+        btnNext.onclick = () => startActivity(nextIdx);
+        wrap.appendChild(btnNext);
+      }
+      const btnMap = document.createElement('button');
+      btnMap.className = 'btn btn-ghost';
+      btnMap.style.width = '100%';
+      btnMap.textContent = '🗺️ Kembali ke Peta';
+      btnMap.onclick = () => go('map');
+      wrap.appendChild(btnMap);
 
-  // Simpan data reward untuk nanti
-  game.rewardData = { stars, prev, lv, isLast: game.level===LEVELS.length-1 };
-
-  // Mulai tantangan sesuai level
-  game.challengeQueue = LEVEL_CHALLENGES[game.level].slice();
-  game.challengeIndex = 0;
-  game.recordSaved = false;
-  chRun = {
-    lives:3, combo:0, bestCombo:0, score:0, correct:0,
-    step:0, stepTotal:4, mode:null, finished:false,
-    challengeNames:game.challengeQueue.slice()
-  };
-  go('challenge');
-  setTimeout(()=>renderChallenge(), 100);
-}
-
-function showReward(){
-  const run = chRun || {};
-  const lv = LEVELS[game.level];
-  const wrong = run.wrong || 0;
-  const stars = wrong===0 ? 3 : (wrong===1 ? 2 : 1);
-  const prev = state.levelStars[game.level] || 0;
-  const isLast = game.level === LEVELS.length-1;
-
-  if(stars > prev) state.levelStars[game.level] = stars;
-  state.save();
-
-  document.getElementById('rewardTitle').textContent = stars===3 ? 'LUAR BIASA!' : (stars===2 ? 'HEBAT!' : 'BAGUS!');
-  const rs=[document.getElementById('rs1'),document.getElementById('rs2'),document.getElementById('rs3')];
-  rs.forEach(r=>{ r.classList.remove('lit'); r.style.animation='none'; });
-  void rs[0].offsetWidth;
-  rs.forEach((r,i)=>{ if(i<stars){ setTimeout(()=>{ r.classList.add('lit'); sfx.twinkle(); }, 300+i*380); } });
-
-  document.getElementById('rewardMsg').textContent =
-    `Kamu menyelesaikan ${lv.short} dengan ${stars} bintang · +${stars*10} poin`;
-
-  const badgeEl=document.getElementById('rewardBadge');
-  if(prev===0){
-    badgeEl.style.display='block';
-    badgeEl.innerHTML=`Lencana baru: <strong>${lv.badge}</strong>`;
-  } else {
-    badgeEl.style.display='none';
+      r.appendChild(wrap);
+    }, 400);
   }
 
-  const nextBtn=document.getElementById('btnNext');
-  nextBtn.textContent = isLast ? 'Kembali ke Peta' : 'Aktivitas Berikutnya';
-  nextBtn.disabled = true;
-  nextBtn.style.opacity = '.5';
-  setTimeout(()=>{
-    nextBtn.disabled = false;
-    nextBtn.style.opacity = '1';
-  }, 1800);
-  nextBtn.onclick=()=>{
-    if(isLast){ go('map'); }
-    else { startActivity(game.level+1); }
-  };
-  document.getElementById('btnRetry').onclick=()=>startActivity(game.level);
-
-  go('reward');
-  setTimeout(()=>{ sfx.win(); confettiBurst(30); }, 200);
-  setTimeout(()=>{ speak(stars===3 ? 'Luar biasa! Kamu hebat sekali!' : (stars===2 ? 'Hebat! Kamu pintar!' : 'Bagus! Terus belajar ya!')); }, 1400);
+  const meta = document.getElementById('challengeMeta');
+  if(idx >= 0){
+    const s = state.levelStars[idx];
+    meta.innerHTML = `<div class="meta-row">
+      <span class="meta-chip">⭐ ${'★'.repeat(s)}${'☆'.repeat(3-s)}</span>
+      <span class="meta-chip">🎯 ${LEVELS[idx].sub}</span></div>`;
+  }
 }
 
 /* ============================================================
-   10. EFEK
+   10. REWARD (legacy quiz flow — kept for compatibility)
    ============================================================ */
-function jumpMolie(cls){
-  const m=document.querySelector('#screen-game .molie');
-  if(!m) return;
-  m.classList.remove('jump','headshake');
-  void m.offsetWidth;
-  m.classList.add(cls);
-  setTimeout(()=>m.classList.remove(cls), 700);
-}
-
-function floatStar(el){
-  const r=el.getBoundingClientRect();
-  const s=document.createElement('div');
-  s.className='float-star';
-  s.textContent='⭐';
-  s.style.left=(r.left+r.width/2-14)+'px';
-  s.style.top=(r.top+r.height/2-20)+'px';
-  document.body.appendChild(s);
-  setTimeout(()=>s.remove(),950);
-}
-
-function confettiBurst(n){
-  confettiBurstAt(Math.random()*window.innerWidth, 80, n);
-}
-
-function confettiBurstAt(x, y, n){
-  const layer=document.getElementById('confettiLayer');
-  const emojis=['⭐','✨','🌟','💫','🎉'];
-  for(let i=0;i<n;i++){
-    const c=document.createElement('div');
-    c.className='confetti';
-    c.textContent=emojis[Math.floor(Math.random()*emojis.length)];
-    c.style.left=(x + (Math.random()-.5)*160)+'px';
-    c.style.top=(y + (Math.random()-.5)*30)+'px';
-    c.style.animationDuration=(1.6+Math.random()*1.4)+'s';
-    c.style.animationDelay=(Math.random()*.3)+'s';
-    c.style.fontSize=(1.1+Math.random()*1.1)+'rem';
-    layer.appendChild(c);
-    setTimeout(()=>c.remove(),3200);
-  }
+function showReward(levelIdx, stars, correct, total){
+  const lv = QUIZ_LEVELS[levelIdx] || {badge:'Penjelajah'};
+  document.getElementById('rewardTitle').textContent =
+    stars===3?'LUAR BIASA!':stars===2?'HEBAT!':stars===1?'BAGUS!':'AYO COBA LAGI!';
+  document.getElementById('rewardMsg').textContent =
+    `Benar ${correct} dari ${total}. ${'⭐'.repeat(stars)}${'☆'.repeat(3-stars)}`;
+  const b = document.getElementById('rewardBadge');
+  if(stars >= 2){ b.style.display='block'; b.textContent = `🏅 Lencana: ${lv.badge}`; }
+  else b.style.display = 'none';
+  ['rs1','rs2','rs3'].forEach((id,i)=>{
+    const el = document.getElementById(id); el.classList.remove('lit');
+    if(i < stars) setTimeout(()=>{ el.classList.add('lit'); sfx.twinkle(); }, 300+i*250);
+  });
+  document.getElementById('btnRetry').onclick = () => go('map');
+  document.getElementById('btnNext').onclick = () => go('map');
+  go('reward');
+  if(stars >= 2){ confettiBurst(30); sfx.win(); }
 }
 
 /* ============================================================
    11. PROFIL
    ============================================================ */
+const BADGES = [
+  {id:'k0', icon:'🪱', name:'Penjelajah Pemula', req:'Selesaikan Aktivitas 1'},
+  {id:'k1', icon:'🌋', name:'Sahabat Magma', req:'Selesaikan Aktivitas 2'},
+  {id:'k2', icon:'🧲', name:'Ahli Magnet', req:'Selesaikan Aktivitas 3'},
+  {id:'k3', icon:'⚡', name:'Master Bumi', req:'Semua aktivitas 3 ⭐'},
+  {id:'k4', icon:'📖', name:'Kutu Buku', req:'Jelajahi semua titik poster'},
+  {id:'k5', icon:'🌟', name:'Kolektor Bintang', req:'Kumpulkan 9 bintang'}
+];
 function renderProfile(){
   document.getElementById('pStars').textContent = state.totalStars;
   document.getElementById('pPoints').textContent = state.points;
-  const grid=document.getElementById('badgeGrid');
-  grid.innerHTML='';
-  LEVELS.forEach((lv,i)=>{
-    const owned = state.levelStars[i]>=1;
-    const d=document.createElement('div');
-    d.className='badge'+(owned?'':' locked');
-    d.innerHTML=`<span class="b-ico">${owned?'🏅':'🔒'}</span>${lv.badge}`;
+  const grid = document.getElementById('badgeGrid'); grid.innerHTML = '';
+  const u = new Set();
+  if(state.levelStars[0] >= 1) u.add('k0');
+  if(state.levelStars[1] >= 1) u.add('k1');
+  if(state.levelStars[2] >= 1) u.add('k2');
+  if(state.levelStars.every(s=>s===3)) u.add('k3');
+  if((state.visitedPoster||[]).length >= 4) u.add('k4');
+  if(state.totalStars >= 9) u.add('k5');
+  BADGES.forEach(b=>{
+    const d = document.createElement('div');
+    d.className = 'badge' + (u.has(b.id) ? '' : ' locked');
+    d.innerHTML = `<span class="b-ico">${b.icon}</span>${b.name}`;
+    if(!u.has(b.id)) d.title = b.req;
     grid.appendChild(d);
   });
 }
 
 /* ============================================================
-   12. MUSIK LATAR
+   12. EFEK VISUAL
    ============================================================ */
-let musicTimer=null;
-function startMusic(){
-  if(musicTimer) return;
-  const notes=[659,784,880,784,659,523,587,659,784,659,523,392,523,587];
-  let i=0;
-  musicTimer=setInterval(()=>{
-    if(!state.music || !state.sound) return;
-    tone(notes[i%notes.length], .35, 'triangle', .06);
-    // harmoni ringan
-    if(i%2===0) tone(notes[i%notes.length]/2, .35, 'sine', .025);
-    i++;
-  }, 420);
-}
-document.addEventListener('click',()=>{ AC(); startMusic(); }, {once:true});
-
-/* ============================================================
-   13. TANTANGAN (CHALLENGES)
-   ============================================================ */
-let challengeTab = 'drag';
-let chState = {};
-let selectedItem = null;
-
-function shuffle(list){
-  const arr = list.slice();
-  for(let i=arr.length-1;i>0;i--){
-    const j = Math.floor(Math.random()*(i+1));
-    const tmp = arr[i];
-    arr[i] = arr[j];
-    arr[j] = tmp;
-  }
-  return arr;
-}
-
-function factFor(name){
-  const layer = LAYERS.find(item=>item.name===name);
-  return layer ? layer.theory.fact : 'Lapisan ini berperan penting di dalam bumi.';
-}
-
-function showFact(name){
-  const box = document.getElementById('chFact');
-  if(!box) return;
-  box.innerHTML = `<div class="fact-card ch-fact"><span class="fact-icon">Fakta</span><p><strong>${name}.</strong> ${factFor(name)}</p></div>`;
-}
-
-function renderMetaSkeleton(){
-  const wrap = document.getElementById('challengeMeta');
-  if(!wrap) return;
-  wrap.innerHTML = `
-    <div class="meta-row">
-      <span class="meta-chip" id="metaLevel">Level 1</span>
-      <span class="meta-chip" id="metaStep">Tantangan 1 / 1</span>
-      <span class="meta-chip" id="metaLives">Nyawa 3</span>
-      <span class="meta-chip" id="metaCombo">Kombo 0</span>
-      <span class="meta-chip" id="metaScore">Poin 0</span>
-    </div>
-    <div class="meta-bar"><div id="metaFill" style="width:0%;"></div></div>`;
-}
-
-function updateMeta(){
-  const setText = (id, text)=>{
-    const el = document.getElementById(id);
-    if(el) el.textContent = text;
-  };
-  const queue = game && game.challengeQueue ? game.challengeQueue : null;
-  setText('metaLevel', game ? LEVELS[game.level].name : 'Latihan');
-  setText('metaStep', game && game.activityFlow
-    ? 'Aktivitas'
-    : (queue
-      ? `Tantangan ${Math.min(game.challengeIndex+1, queue.length)} / ${queue.length}`
-      : 'Latihan Bebas'));
-  setText('metaLives', `Nyawa ${chRun ? chRun.lives : 3}`);
-  setText('metaCombo', `Kombo ${chRun ? chRun.combo : 0}`);
-  setText('metaScore', `Poin ${chRun ? chRun.score : 0}`);
-  const fill = document.getElementById('metaFill');
-  if(fill && chRun && chRun.stepTotal > 0){
-    const idx = queue ? game.challengeIndex : 0;
-    const total = queue ? queue.length : 1;
-    const local = Math.min(1, chRun.step / chRun.stepTotal);
-    fill.style.width = Math.round(((idx + local) / total) * 100) + '%';
+function confettiBurst(n){
+  n = n || 20;
+  const layer = document.getElementById('confettiLayer');
+  const emo = ['⭐','✨','🌟','💫','🎉','🎊','💛','🧡'];
+  for(let i=0;i<n;i++){
+    const c = document.createElement('div');
+    c.className = 'confetti';
+    c.textContent = emo[Math.floor(Math.random()*emo.length)];
+    c.style.left = (Math.random()*100)+'vw';
+    c.style.animationDuration = (1.5+Math.random()*1.5)+'s';
+    c.style.animationDelay = (Math.random()*0.5)+'s';
+    layer.appendChild(c);
+    setTimeout(()=>c.remove(), 4000);
   }
 }
-
-function toast(msg, kind){
-  const box = document.getElementById('toastBox');
-  if(!box) return;
-  clearTimeout(box._hideTimer);
-  box.textContent = msg;
-  box.className = 'toast show ' + (kind === 'fail' ? 'fail' : 'ok');
-  box._hideTimer = setTimeout(()=>box.classList.remove('show'), 1900);
-}
-
-let dragCtx = null;
-let hoverZone = null;
-let suppressClick = false;
-
-function zoneAt(x, y){
-  const el = document.elementFromPoint(x, y);
-  return el ? el.closest('[data-drop]') : null;
-}
-
-function setHover(zone){
-  if(hoverZone && hoverZone !== zone) hoverZone.classList.remove('ch-zone-hover');
-  hoverZone = zone;
-  if(hoverZone) hoverZone.classList.add('ch-zone-hover');
-}
-
-function clearDrag(){
-  if(dragCtx && dragCtx.el) dragCtx.el.classList.remove('is-dragging');
-  const ghost = document.getElementById('dragGhost');
-  if(ghost){
-    ghost.classList.remove('show');
-    ghost.textContent = '';
-  }
-  document.body.classList.remove('dragging');
-  setHover(null);
-  dragCtx = null;
-}
-
-function bindDrag(el, data, onActivate){
-  el.addEventListener('pointerdown', e=>{
-    if(e.pointerType === 'mouse' && e.button !== 0) return;
-    dragCtx = {
-      el, data, onActivate,
-      pointerId:e.pointerId,
-      startX:e.clientX, startY:e.clientY,
-      moved:false
-    };
-    try{ el.setPointerCapture(e.pointerId); }catch(err){}
-  });
-  el.addEventListener('pointermove', e=>{
-    if(!dragCtx || dragCtx.el !== el || e.pointerId !== dragCtx.pointerId) return;
-    if(!dragCtx.moved && Math.hypot(e.clientX-dragCtx.startX, e.clientY-dragCtx.startY) < 7) return;
-    dragCtx.moved = true;
-    document.body.classList.add('dragging');
-    el.classList.add('is-dragging');
-    const ghost = document.getElementById('dragGhost');
-    if(ghost){
-      ghost.textContent = String(data);
-      ghost.style.left = e.clientX + 'px';
-      ghost.style.top = e.clientY + 'px';
-      ghost.classList.add('show');
-    }
-    setHover(zoneAt(e.clientX, e.clientY));
-  });
-  el.addEventListener('pointerup', e=>{
-    if(!dragCtx || dragCtx.el !== el || e.pointerId !== dragCtx.pointerId) return;
-    const ctx = dragCtx;
-    if(!ctx.moved){
-      clearDrag();
-      return;
-    }
-    e.preventDefault();
-    suppressClick = true;
-    selectedItem = null;
-    setTimeout(()=>{ suppressClick = false; }, 60);
-    const zone = zoneAt(e.clientX, e.clientY);
-    clearDrag();
-    if(zone) ctx.onActivate(ctx.data, zone);
-  });
-  el.addEventListener('pointercancel', clearDrag);
-}
-
-function makeChip(label, onActivate){
-  const btn = document.createElement('button');
-  btn.type = 'button';
-  btn.className = 'ch-chip';
-  btn.textContent = label;
-  if(selectedItem === label) btn.classList.add('selected');
-  bindDrag(btn, label, onActivate);
-  btn.addEventListener('click', ()=>{
-    if(!suppressClick) onActivate(label, null);
-  });
-  return btn;
-}
-
-function bindZone(el, onActivate){
-  el.addEventListener('click', ()=>{
-    if(!suppressClick) onActivate(selectedItem, el);
-  });
-  return el;
-}
-
-function chFeedback(el, ok, msg, resultEl){
-  if(el){
-    el.classList.remove('ch-fb-ok','ch-fb-fail');
-    void el.offsetWidth;
-    el.classList.add(ok ? 'ch-fb-ok' : 'ch-fb-fail');
-  }
-  if(resultEl) resultEl.innerHTML = `<div class="ch-result ${ok?'ok':'fail'}">${feedbackIcon(ok)}<span>${msg}</span></div>`;
-  if(ok){
-    sfx.ding();
-    setTimeout(()=>sfx.twinkle(), 110);
-  } else {
-    sfx.boing();
-  }
-  toast(msg, ok ? 'ok' : 'fail');
-  speak(msg);
-}
-
-function ensureRun(){
-  if(!chRun){
-    chRun = {
-      lives:3, combo:0, bestCombo:0, score:0, correct:0, wrong:0,
-      step:0, stepTotal:4, mode:null, finished:false,
-      challengeNames:[]
-    };
-  }
-  return chRun;
-}
-
-function correctAnswer(el, msg, resultEl, layerName){
-  if(!ensureRun() || chRun.finished) return;
-  chRun.combo++;
-  chRun.bestCombo = Math.max(chRun.bestCombo, chRun.combo);
-  chRun.score += 10 + (chRun.combo - 1) * 5;
-  chRun.correct++;
-  chRun.step++;
-  updateMeta();
-  chFeedback(el, true, msg, resultEl);
-  if(layerName) showFact(layerName);
-}
-
-function wrongAnswer(el, msg, resultEl){
-  if(!ensureRun() || chRun.finished) return;
-  chRun.lives = Math.max(0, chRun.lives - 1);
-  chRun.combo = 0;
-  chRun.wrong = (chRun.wrong || 0) + 1;
-  updateMeta();
-  chFeedback(el, false, msg, resultEl);
-  if(chRun.lives === 0) setTimeout(failCurrent, 800);
-}
-
-function finishCurrent(msg, resultEl){
-  if(!ensureRun() || chRun.finished) return;
-  chRun.finished = true;
-  chFeedback(resultEl, true, msg, resultEl);
-  updateMeta();
-  setTimeout(onChallengeComplete, 900);
-}
-
-function failCurrent(){
-  const res = document.getElementById('chResult');
-  chFeedback(res, false, 'Nyawa habis. Molie bantu ulang.', res);
-  setTimeout(resetChallengeRun, 1200);
-}
-
-function resetChallengeRun(){
-  const run = ensureRun();
-  run.lives = 3;
-  run.combo = 0;
-  run.bestCombo = 0;
-  run.score = 0;
-  run.correct = 0;
-  run.wrong = 0;
-  run.step = 0;
-  run.finished = false;
-  selectedItem = null;
-  renderChallenge();
-}
-
-function startMode(mode){
-  const run = ensureRun();
-  if(run.mode !== mode){
-    run.mode = mode;
-    run.step = 0;
-    run.finished = false;
-    selectedItem = null;
-  }
-  run.stepTotal = 4;
-}
-
-function cardShell(container, title, desc, boardId){
-  const card = document.createElement('div');
-  card.className = 'ch-card';
-  const mode = (chRun && chRun.mode) || 'drag';
-  card.innerHTML = `
-    <div class="ch-head">
-      <div class="ch-head-ico">${activityIcon(mode,46)}</div>
-      <div class="ch-head-text">
-        <h3 class="ch-title">${title}</h3>
-        <p class="ch-desc">${desc}</p>
-      </div>
-    </div>
-    <div id="${boardId}"></div>
-    <div id="chResult"></div>
-    <div id="chFact"></div>
-    <div class="ch-actions" style="margin-top:10px;">
-      <button class="btn btn-ghost" id="chReset">Ulang Aktivitas</button>
-    </div>`;
-  container.appendChild(card);
-  document.getElementById('chReset').onclick = resetChallengeRun;
-  return document.getElementById(boardId);
-}
-
-function renderChallenge(){
-  const container = document.getElementById('challengeContent');
-  if(!container) return;
-  const titleEl = document.getElementById('challengeTitle');
-  if(titleEl){
-    titleEl.textContent = game
-      ? (game.activityFlow ? LEVELS[game.level].name : 'Tantangan · ' + LEVELS[game.level].name)
-      : 'Tantangan';
-  }
-  const tabs = document.querySelector('.challenge-tabs');
-  const inLevelFlow = !!(game && game.challengeQueue);
-  if(game && game.activityFlow){
-    challengeTab = game.mode;
-    if(tabs) tabs.style.display = 'none';
-  } else if(inLevelFlow){
-    challengeTab = game.challengeQueue[game.challengeIndex] || 'drag';
-    if(tabs) tabs.style.display = 'none';
-  } else if(tabs){
-    tabs.style.display = 'flex';
-    document.querySelectorAll('.challenge-tabs .tab').forEach(tab=>{
-      tab.classList.toggle('active', tab.dataset.ctab === challengeTab);
-      tab.onclick = ()=>{ challengeTab = tab.dataset.ctab; selectedItem = null; renderChallenge(); };
-    });
-  }
-  renderMetaSkeleton();
-  container.innerHTML = '';
-  if(challengeTab === 'urut'){
-    startMode('urut');
-    renderChUrut(container);
-  } else if(challengeTab === 'kelompok'){
-    startMode('kelompok');
-    renderChKelompok(container);
-  } else if(challengeTab === 'cocok'){
-    startMode('cocok');
-    renderChCocok(container);
-  } else {
-    startMode('drag');
-    renderChDrag(container);
-  }
-  updateMeta();
-}
-
-function saveChallengeRecord(){
-  if(!game || game.recordSaved) return;
-  game.recordSaved = true;
-  const run = chRun || {};
-  const lv = LEVELS[game.level];
-  const wrong = run.wrong || 0;
-  const stars = wrong===0 ? 3 : (wrong===1 ? 2 : 1);
-  const prev = state.levelStars[game.level] || 0;
-  if(stars > prev) state.levelStars[game.level] = stars;
-  state.records.push({
-    waktu:new Date().toISOString(),
-    nama:state.studentName || 'Siswa',
-    kelas:state.studentClass || '-',
-    level:game.level + 1,
-    levelNama:lv.name,
-    aktivitas:lv.short,
-    bintang:stars,
-    salah:wrong,
-    nyawa:run.lives || 0,
-    kombo:run.bestCombo || 0,
-    skor:run.score || 0,
-    benar:run.correct || 0
-  });
-  if(state.records.length > 100) state.records = state.records.slice(-100);
-  state.save();
-}
-
-function onChallengeComplete(){
-  if(game && game.activityFlow){
-    saveChallengeRecord();
-    setTimeout(showReward, 800);
-  } else if(game && game.challengeQueue){
-    game.challengeIndex++;
-    const queue = game.challengeQueue;
-    if(game.challengeIndex < queue.length){
-      setTimeout(()=>renderChallenge(), 450);
-    } else {
-      saveChallengeRecord();
-      setTimeout(showReward, 800);
-    }
-  } else {
-    const run = ensureRun();
-    run.finished = false;
-    toast('Latihan selesai!', 'ok');
+function confettiBurstAt(x, y, n){
+  n = n || 8;
+  const emo = ['⭐','✨','🌟','💫'];
+  for(let i=0;i<n;i++){
+    const s = document.createElement('div');
+    s.className = 'float-star';
+    s.textContent = emo[Math.floor(Math.random()*emo.length)];
+    s.style.left = x+'px'; s.style.top = y+'px';
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(), 1000);
   }
 }
-
-/* --- Menempatkan lapisan --- */
-function renderChDrag(container){
-  const board = cardShell(
-    container,
-    'Seret ke Tempat yang Tepat',
-    'Seret atau ketuk nama lapisan, lalu pilih petunjuk yang sesuai.',
-    'chBoard'
-  );
-  const st = chState.drag = {
-    zones:[
-      { id:'z0', label:'Lapisan paling luar', answer:'Kerak Bumi' },
-      { id:'z1', label:'Lapisan paling tebal', answer:'Mantel' },
-      { id:'z2', label:'Logam cair, pembentuk medan magnet', answer:'Inti Luar' },
-      { id:'z3', label:'Pusat bumi yang padat', answer:'Inti Dalam' }
-    ],
-    items:shuffle(['Kerak Bumi','Mantel','Inti Luar','Inti Dalam']),
-    placed:{}
-  };
-  st.zoneEl = document.createElement('div');
-  st.tray = document.createElement('div');
-  st.tray.className = 'ch-tray';
-  st.tray.style.marginTop = '10px';
-  st.zones.forEach(zone=>{
-    const el = document.createElement('button');
-    el.type = 'button';
-    el.className = 'ch-zone';
-    el.dataset.drop = zone.id;
-    el.innerHTML = `<div class="zlabel">${zone.label}</div><div data-value></div>`;
-    bindZone(el, (item, target)=>activateDrag(item, target, zone));
-    st.zoneEl.appendChild(el);
-  });
-  board.appendChild(st.zoneEl);
-  board.appendChild(st.tray);
-  renderDragUI();
-}
-
-function renderDragUI(){
-  const st = chState.drag;
-  Array.from(st.zoneEl.children).forEach((el, index)=>{
-    const zone = st.zones[index];
-    const owner = Object.keys(st.placed).find(key=>st.placed[key] === zone.id);
-    el.classList.toggle('filled', !!owner);
-    el.querySelector('[data-value]').textContent = owner || 'Seret atau ketuk di sini';
-  });
-  st.tray.innerHTML = '';
-  st.items.forEach(item=>{
-    if(Object.prototype.hasOwnProperty.call(st.placed, item)) return;
-    st.tray.appendChild(makeChip(item, (label, zone)=>activateDrag(label, zone)));
-  });
-}
-
-function activateDrag(item, zone, knownZone){
-  const st = chState.drag;
-  const result = document.getElementById('chResult');
-  if(!zone){
-    selectedItem = selectedItem === item ? null : item;
-    sfx.pop();
-    renderDragUI();
-    return;
-  }
-  if(!item || !ensureRun() || chRun.finished) return;
-  const target = knownZone || st.zones.find(z=>z.id === zone.dataset.drop);
-  if(!target || Object.prototype.hasOwnProperty.call(st.placed, item)) return;
-  const zoneEl = Array.from(st.zoneEl.children).find(el=>el.dataset.drop === target.id);
-  const ok = item === target.answer;
-  selectedItem = null;
-  if(ok){
-    const old = Object.keys(st.placed).find(key=>st.placed[key] === target.id);
-    if(old) delete st.placed[old];
-    st.placed[item] = target.id;
-    renderDragUI();
-    correctAnswer(zoneEl, 'Tepat, tempatnya benar!', result, item);
-    if(Object.keys(st.placed).length === st.zones.length){
-      finishCurrent('Benar! Semua tepat.', result);
-    }
-  } else {
-    renderDragUI();
-    wrongAnswer(zoneEl, 'Belum tepat, coba lagi!', result);
-  }
-}
-
-/* --- Mengurutkan --- */
-function renderChUrut(container){
-  const board = cardShell(
-    container,
-    'Urutkan Lapisan Bumi',
-    'Seret atau ketuk nama lapisan ke slot yang tepat, dari luar ke dalam.',
-    'chBoard'
-  );
-  const correct = ['Kerak Bumi','Mantel','Inti Luar','Inti Dalam'];
-  const st = chState.urut = { correct, placed:[null,null,null,null], items:shuffle(correct) };
-  st.slotEl = document.createElement('div');
-  st.tray = document.createElement('div');
-  st.tray.className = 'ch-tray';
-  st.tray.style.marginTop = '10px';
-  correct.forEach((name, index)=>{
-    const el = document.createElement('button');
-    el.type = 'button';
-    el.className = 'ch-slot';
-    el.dataset.drop = 'slot-' + index;
-    bindZone(el, item=>activateUrut(item, el));
-    st.slotEl.appendChild(el);
-  });
-  board.appendChild(st.slotEl);
-  board.appendChild(st.tray);
-  renderUrutUI();
-}
-
-function renderUrutUI(){
-  const st = chState.urut;
-  Array.from(st.slotEl.children).forEach((el, index)=>{
-    const value = st.placed[index];
-    el.classList.toggle('filled', !!value);
-    el.innerHTML = `<span class="slot-num">${index+1}</span><span class="slot-value">${value || 'Slot ' + (index+1)}</span>`;
-  });
-  st.tray.innerHTML = '';
-  st.items.forEach(item=>{
-    if(st.placed.includes(item)) return;
-    st.tray.appendChild(makeChip(item, (label, zone)=>activateUrut(label, zone)));
-  });
-}
-
-function activateUrut(item, zone){
-  const st = chState.urut;
-  const result = document.getElementById('chResult');
-  if(!zone){
-    selectedItem = selectedItem === item ? null : item;
-    sfx.pop();
-    renderUrutUI();
-    return;
-  }
-  if(!item || !ensureRun() || chRun.finished) return;
-  const index = Number(zone.dataset.drop.replace('slot-',''));
-  if(!Number.isInteger(index) || index < 0 || index > 3) return;
-  const el = st.slotEl.children[index];
-  const ok = item === st.correct[index];
-  selectedItem = null;
-  if(ok){
-    st.placed[index] = item;
-    renderUrutUI();
-    correctAnswer(el, 'Benar, lapisan ini tepat!', result, item);
-    if(st.placed.every(Boolean)) finishCurrent('Benar! Urutan sudah tepat.', result);
-  } else {
-    renderUrutUI();
-    wrongAnswer(el, 'Belum tepat, coba lagi!', result);
-  }
-}
-
-/* --- Mengelompokkan --- */
-function renderChKelompok(container){
-  const board = cardShell(
-    container,
-    'Kelompokkan Bahan Lapisan Bumi',
-    'Seret atau ketuk nama lapisan, lalu pilih kelompok batuan atau logam.',
-    'chBoard'
-  );
-  const st = chState.kelompok = {
-    groups:[
-      { id:'batuan', label:'Batuan', answer:['Kerak Bumi','Mantel'] },
-      { id:'logam', label:'Logam', answer:['Inti Luar','Inti Dalam'] }
-    ],
-    items:shuffle(['Kerak Bumi','Mantel','Inti Luar','Inti Dalam']),
-    placed:{}
-  };
-  st.zoneEl = document.createElement('div');
-  st.tray = document.createElement('div');
-  st.tray.className = 'ch-tray';
-  st.tray.style.marginTop = '10px';
-  st.groups.forEach(group=>{
-    const el = document.createElement('button');
-    el.type = 'button';
-    el.className = 'ch-zone';
-    el.dataset.drop = group.id;
-    el.innerHTML = `<div class="zlabel">${group.label}</div><div data-value></div>`;
-    bindZone(el, (item, target)=>activateKelompok(item, target, group));
-    st.zoneEl.appendChild(el);
-  });
-  board.appendChild(st.zoneEl);
-  board.appendChild(st.tray);
-  renderKelompokUI();
-}
-
-function renderKelompokUI(){
-  const st = chState.kelompok;
-  Array.from(st.zoneEl.children).forEach((el, index)=>{
-    const group = st.groups[index];
-    const members = Object.keys(st.placed).filter(key=>st.placed[key] === group.id);
-    el.classList.toggle('filled', members.length > 0);
-    el.querySelector('[data-value]').textContent = members.length ? members.join(', ') : 'Seret atau ketuk di sini';
-  });
-  st.tray.innerHTML = '';
-  st.items.forEach(item=>{
-    if(Object.prototype.hasOwnProperty.call(st.placed, item)) return;
-    st.tray.appendChild(makeChip(item, (label, zone)=>activateKelompok(label, zone)));
-  });
-}
-
-function activateKelompok(item, zone, knownGroup){
-  const st = chState.kelompok;
-  const result = document.getElementById('chResult');
-  if(!zone){
-    selectedItem = selectedItem === item ? null : item;
-    sfx.pop();
-    renderKelompokUI();
-    return;
-  }
-  if(!item || !ensureRun() || chRun.finished) return;
-  const group = knownGroup || st.groups.find(g=>g.id === zone.dataset.drop);
-  if(!group || Object.prototype.hasOwnProperty.call(st.placed, item)) return;
-  const zoneEl = Array.from(st.zoneEl.children).find(el=>el.dataset.drop === group.id);
-  const ok = group.answer.includes(item);
-  selectedItem = null;
-  if(ok){
-    st.placed[item] = group.id;
-    renderKelompokUI();
-    correctAnswer(zoneEl, 'Tepat! Kelompoknya benar.', result, item);
-    if(Object.keys(st.placed).length === st.items.length){
-      finishCurrent('Benar! Semua sudah dikelompokkan.', result);
-    }
-  } else {
-    renderKelompokUI();
-    wrongAnswer(zoneEl, 'Belum tepat, coba lagi!', result);
-  }
-}
-
-/* --- Mencocokkan --- */
-function renderChCocok(container){
-  const board = cardShell(
-    container,
-    'Cocokkan Lapisan dengan Ciri-cirinya',
-    'Seret atau ketuk ciri lapisan, lalu pilih lapisan yang sesuai.',
-    'chBoard'
-  );
-  const pairs = [
-    { layer:'Kerak Bumi', desc:'Lapisan paling luar, tempat kehidupan' },
-    { layer:'Mantel', desc:'Lapisan paling tebal, batuan panas' },
-    { layer:'Inti Luar', desc:'Logam cair, pembentuk medan magnet' },
-    { layer:'Inti Dalam', desc:'Besi dan nikel padat, suhu 5000-6000°C' }
-  ];
-  const st = chState.cocok = {
-    pairs,
-    layers:shuffle(pairs.map(p=>p.layer)),
-    descs:shuffle(pairs.map(p=>p.desc)),
-    matches:{}
-  };
-  board.innerHTML = `
-    <div class="grid2">
-      <div><h4 style="margin:0 0 6px;">Lapisan</h4><div id="cocokLayers"></div></div>
-      <div><h4 style="margin:0 0 6px;">Ciri-ciri</h4><div id="cocokDescs" class="ch-tray"></div></div>
-    </div>`;
-  st.layerEl = document.getElementById('cocokLayers');
-  st.descEl = document.getElementById('cocokDescs');
-  st.layers.forEach(name=>{
-    const el = document.createElement('button');
-    el.type = 'button';
-    el.className = 'ch-zone';
-    el.dataset.drop = 'layer:' + name;
-    bindZone(el, (desc, target)=>activateCocok(desc, target, name));
-    st.layerEl.appendChild(el);
-  });
-  renderCocokUI();
-}
-
-function renderCocokUI(){
-  const st = chState.cocok;
-  Array.from(st.layerEl.children).forEach(el=>{
-    const name = el.dataset.drop.slice(6);
-    const desc = Object.keys(st.matches).find(key=>st.matches[key] === name);
-    el.classList.toggle('filled', !!desc);
-    el.innerHTML = `<div class="zlabel">${name}</div><div>${desc || 'Pilih ciri yang sesuai'}</div>`;
-  });
-  st.descEl.innerHTML = '';
-  st.descs.forEach(desc=>{
-    if(Object.prototype.hasOwnProperty.call(st.matches, desc)) return;
-    st.descEl.appendChild(makeChip(desc, (label, zone)=>activateCocok(label, zone)));
-  });
-}
-
-function activateCocok(desc, zone, knownLayer){
-  const st = chState.cocok;
-  const result = document.getElementById('chResult');
-  if(!zone){
-    selectedItem = selectedItem === desc ? null : desc;
-    sfx.pop();
-    renderCocokUI();
-    return;
-  }
-  if(!ensureRun() || chRun.finished) return;
-  const layer = knownLayer || zone.dataset.drop.slice(6);
-  if(!desc){
-    const oldDesc = Object.keys(st.matches).find(key=>st.matches[key] === layer);
-    if(oldDesc){
-      delete st.matches[oldDesc];
-      sfx.pop();
-      renderCocokUI();
-    }
-    return;
-  }
-  if(Object.prototype.hasOwnProperty.call(st.matches, desc)) return;
-  const zoneEl = Array.from(st.layerEl.children).find(el=>el.dataset.drop === 'layer:' + layer);
-  const ok = st.pairs.some(p=>p.layer === layer && p.desc === desc);
-  selectedItem = null;
-  if(ok){
-    st.matches[desc] = layer;
-    renderCocokUI();
-    correctAnswer(zoneEl, 'Tepat! Pas.', result, layer);
-    if(Object.keys(st.matches).length === st.descs.length) finishCurrent('Benar! Semua cocok.', result);
-  } else {
-    renderCocokUI();
-    wrongAnswer(zoneEl, 'Belum pas, coba lagi.', result);
-  }
+let toastTimer = null;
+function toast(msg, type){
+  const t = document.getElementById('toastBox');
+  t.textContent = msg;
+  t.className = 'toast show ' + (type||'ok');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>{ t.className = 'toast ' + (type||'ok'); }, 2200);
 }
 
 /* ============================================================
-   PETUNJUK PENGGUNAAN
+   13. GUIDE
    ============================================================ */
-function showGuide(after){
-  const modal = document.createElement('div');
-  modal.className = 'modal-back';
-  modal.innerHTML = `
-    <div class="modal" role="dialog" aria-modal="true" aria-label="Petunjuk penggunaan" style="max-width:480px;max-height:85dvh;overflow-y:auto;">
-      <h3 style="margin:0 0 10px;font-size:1.15rem;color:var(--purple);">Petunjuk Penggunaan</h3>
-      <div class="guide-art" aria-hidden="true">
+function showGuide(onClose){
+  const m = document.createElement('div');
+  m.className = 'modal-back';
+  m.innerHTML = `
+    <div class="modal">
+      <div class="guide-art">
         <div>${activityIcon('drag',46)}</div>
         <div>${activityIcon('urut',46)}</div>
         <div>${activityIcon('kelompok',46)}</div>
       </div>
+      <h3 style="margin:0 0 10px;color:var(--purple);">Cara Bermain</h3>
       <ol class="guide-list">
-        <li><span class="guide-num">1</span><span><strong>Isi nama dulu.</strong> Tulis namamu pada halaman awal. Tombol Mulai baru aktif setelah nama terisi minimal dua huruf. Kelas boleh dikosongkan.</span></li>
-        <li><span class="guide-num">2</span><span><strong>Baca poster.</strong> Ketuk empat titik berwarna pada poster untuk mengenal kerak, mantel, inti luar, dan inti dalam. Tombol lanjut aktif setelah semuanya dikunjungi.</span></li>
-        <li><span class="guide-num">3</span><span><strong>Kerjakan tiga aktivitas.</strong> Level 1 seret nama lapisan ke petunjuk yang tepat. Level 2 urutkan lapisan dari luar ke dalam. Level 3 kelompokkan bahan menjadi batuan atau logam.</span></li>
-        <li><span class="guide-num">4</span><span><strong>Perhatikan umpan balik.</strong> Setiap jawaban diberi tanda visual dan suara. Nyawa, kombo, poin, dan kartu fakta muncul selama bermain. Nilai dapat diekspor sebagai CSV di halaman Pengaturan.</span></li>
+        <li><span class="guide-num">1</span> Ketuk titik berwarna di poster untuk mengenal tiap lapisan bumi.</li>
+        <li><span class="guide-num">2</span> Selesaikan 3 aktivitas: seret, urutkan, kelompokkan.</li>
+        <li><span class="guide-num">3</span> Kumpulkan bintang untuk membuka aktivitas berikutnya.</li>
       </ol>
-      <div class="guide-note">Suara, musik, dan narasi bisa diatur di halaman Pengaturan.</div>
-      <button class="btn btn-primary" id="guideClose" style="width:100%;">Mengerti</button>
+      <div class="guide-note">💡 <strong>Tips:</strong> Kamu bisa mengulang aktivitas untuk memperbaiki bintang.</div>
+      <div style="text-align:center;"><button class="btn btn-primary" id="guideOk">Mengerti!</button></div>
     </div>`;
-  document.body.appendChild(modal);
-  const close = ()=>{
-    document.removeEventListener('keydown', onKey);
-    modal.remove();
-    if(typeof after === 'function') after();
-  };
-  const onKey = e=>{ if(e.key==='Escape') close(); };
-  modal.addEventListener('click', e=>{ if(e.target===modal) close(); });
-  document.addEventListener('keydown', onKey);
-  document.getElementById('guideClose').onclick = close;
-  document.getElementById('guideClose').focus();
+  document.body.appendChild(m);
+  const close = () => { m.remove(); if(onClose) onClose(); };
+  m.querySelector('#guideOk').onclick = close;
+  m.addEventListener('click', e => { if(e.target === m) close(); });
 }
 
-/* Hook go() to render challenge screen */
-const _goOrig = go;
-go = function(name){ _goOrig(name); if(name === 'challenge') setTimeout(renderChallenge, 50); };
-
 /* ============================================================
-   13. INIT
+   14. MUSIK LATAR
    ============================================================ */
-renderMenuStars();
+let musicCtx = null, musicTimer = null;
+const MELODY = [261.63, 329.63, 392.00, 329.63, 261.63, 392.00, 329.63, 293.66];
+function startMusic(){
+  if(musicCtx || !state.music) return;
+  try{
+    musicCtx = new (window.AudioContext||window.webkitAudioContext)();
+    let i = 0;
+    const play = () => {
+      if(!state.music || !musicCtx) return;
+      const t = musicCtx.currentTime;
+      const o = musicCtx.createOscillator(), g = musicCtx.createGain();
+      o.type = 'sine'; o.frequency.value = MELODY[i % MELODY.length];
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(0.03, t+0.05);
+      g.gain.exponentialRampToValueAtTime(0.0001, t+1.2);
+      o.connect(g); g.connect(musicCtx.destination);
+      o.start(t); o.stop(t+1.3); i++;
+      musicTimer = setTimeout(play, 1400);
+    };
+    play();
+  }catch(e){}
+}
+function stopMusic(){
+  if(musicTimer){ clearTimeout(musicTimer); musicTimer = null; }
+  if(musicCtx){ try{ musicCtx.close(); }catch(e){} musicCtx = null; }
+}
+document.body.addEventListener('click', () => {
+  if(state.music && !musicCtx) startMusic();
+});
+
+console.log('✅ Molie Bumi siap dimainkan!');
 </script>
 </body>
 </html>
