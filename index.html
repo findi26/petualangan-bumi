@@ -2128,8 +2128,8 @@ document.body.addEventListener('click', () => {
 
 console.log('✅ Molie Bumi siap dimainkan!');
 </script>
-  <!-- ===== TAMBAHAN: TAMPILAN BARU + SUARA BARU =====
-     Tempel SELURUH isi file ini tepat sebelum </body> di index.html (sesudah </script> terakhir). -->
+  <!-- ===== TAMBAHAN: TAMPILAN BARU + SUARA BARU + SERET (mulai) =====
+     Tempel SELURUH isi file ini tepat sebelum </body> di index.html. -->
 <style>
 /* ===== TAMPILAN BARU - menimpa gaya bawaan. Pasang SETELAH <style> lama ===== */
 :root{
@@ -2252,6 +2252,18 @@ body::after{
 .modal{border-radius:28px;box-shadow:0 22px 50px rgba(0,0,0,.28);}
 .modal .row{display:flex;gap:10px;}
 .toast{border-radius:18px;}
+
+/* Seret & lepas */
+.ch-chip{touch-action:none;cursor:grab;}
+.ch-chip.seret-asal{opacity:.35;transform:scale(.95);}
+body.seret-aktif{cursor:grabbing;user-select:none;-webkit-user-select:none;}
+.seret-ghost{
+  position:fixed;left:0;top:0;transform:translate(-50%,-50%) rotate(-3deg);z-index:300;
+  pointer-events:none;display:none;max-width:min(280px,80vw);
+  background:#fff;color:var(--ink);font-family:inherit;font-weight:700;font-size:.95rem;
+  border:3px solid var(--gold);border-radius:16px;padding:10px 16px;
+  box-shadow:0 12px 26px rgba(0,0,0,.28);
+}
 
 </style>
 <script>
@@ -2414,6 +2426,94 @@ body::after{
 })();
 
 </script>
+<script>
+/* ===== SERET (DRAG & DROP) untuk Seret / Urutkan / Kelompokkan / Cocokkan =====
+   Tidak mengubah logika game: seretan hanya "menekan" nama lalu "menekan" tujuan,
+   sama seperti ketukan, jadi nilai dan bintang tetap dihitung oleh kode lama. */
+(function(){
+  const root = document.getElementById('challengeContent');
+  if(!root) return;
+  let drag = null, ghost = null, hover = null, suppress = false, own = false;
+
+  function ghostEl(){
+    if(!ghost){
+      ghost = document.createElement('div');
+      ghost.className = 'seret-ghost';
+      document.body.appendChild(ghost);
+    }
+    return ghost;
+  }
+
+  function targetAt(x, y, chip){
+    const el = document.elementFromPoint(x, y);
+    if(!el) return null;
+    if(chip.dataset.side === 'left') return el.closest('[data-side="right"]');   // Mencocokkan
+    return el.closest('.ch-zone, .ch-slot');                                      // Seret / Urut / Kelompok
+  }
+
+  function setHover(t){
+    if(hover && hover !== t) hover.classList.remove('ch-zone-hover');
+    hover = t;
+    if(hover) hover.classList.add('ch-zone-hover');
+  }
+
+  root.addEventListener('pointerdown', e => {
+    const chip = e.target.closest('button.ch-chip');
+    if(!chip) return;
+    if(e.pointerType === 'mouse' && e.button !== 0) return;
+    if(chip.dataset.side === 'right') return;                       // sisi kanan hanya tujuan
+    if(chip.classList.contains('placed') || chip.style.opacity === '0.4') return; // sudah dipasang
+    if(chip.dataset.side === 'left' && chip.style.color) return;    // sudah dicocokkan
+    drag = { chip, x:e.clientX, y:e.clientY, id:e.pointerId, moved:false };
+    try{ chip.setPointerCapture(e.pointerId); }catch(_){}
+  });
+
+  root.addEventListener('pointermove', e => {
+    if(!drag || e.pointerId !== drag.id) return;
+    if(!drag.moved){
+      if(Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 8) return;   // masih ketukan
+      drag.moved = true;
+      drag.chip.classList.add('seret-asal');
+      document.body.classList.add('seret-aktif');
+      const g = ghostEl();
+      g.textContent = drag.chip.textContent;
+      g.style.display = 'block';
+    }
+    const g = ghostEl();
+    g.style.left = e.clientX + 'px';
+    g.style.top = e.clientY + 'px';
+    setHover(targetAt(e.clientX, e.clientY, drag.chip));
+  });
+
+  function finish(e, cancelled){
+    if(!drag || e.pointerId !== drag.id) return;
+    const d = drag; drag = null;
+    d.chip.classList.remove('seret-asal');
+    document.body.classList.remove('seret-aktif');
+    if(ghost) ghost.style.display = 'none';
+    setHover(null);
+    if(!d.moved) return;                         // ketukan biasa: biarkan logika klik lama bekerja
+    if(!cancelled){
+      const t = targetAt(e.clientX, e.clientY, d.chip);
+      if(t){
+        own = true;                                                  // klik buatan jangan diblokir
+        if(!d.chip.classList.contains('selected')) d.chip.click();   // pilih nama
+        (t.querySelector(':scope > .grp') || t).click();             // letakkan di tujuan
+        own = false;
+      }
+    }
+    suppress = true;                              // cegah klik hantu setelah seretan
+    setTimeout(() => { suppress = false; }, 80);
+  }
+  root.addEventListener('pointerup', e => finish(e, false));
+  root.addEventListener('pointercancel', e => finish(e, true));
+  root.addEventListener('click', e => {
+    if(suppress && !own){ e.stopPropagation(); e.preventDefault(); }
+  }, true);
+})();
+
+</script>
+<!-- ===== TAMBAHAN (selesai) ===== -->
 
 </body>
 </html>
