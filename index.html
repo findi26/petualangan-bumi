@@ -1733,7 +1733,7 @@ function buildUrutChallenge(container){
     const c = document.createElement('button');
     c.type = 'button'; c.className = 'ch-chip';
     c.dataset.chipId = it.id; c.dataset.chipName = it.name;
-    c.textContent = it.name; c.style.background = it.color;
+    c.textContent = it.name; c.style.borderBottom = `4px solid ${it.color}`;
     c.addEventListener('click', () => {
       for(const [sid, cid] of Object.entries(st.slots)){
         if(Number(cid) === it.id){
@@ -1816,17 +1816,27 @@ function buildKelompokChallenge(container){
   });
 
   container.querySelectorAll('[data-group-drop]').forEach(drop => {
-    drop.querySelector('.grp').addEventListener('click', (e) => {
-      if(e.target.closest('[data-mini-id]')) return;
+    drop.addEventListener('click', (e) => {
+      const miniHit = e.target.closest('[data-mini-id]');
+      if(miniHit){
+        const mid = Number(miniHit.dataset.miniId);
+        delete st.placed[mid];
+        miniHit.remove();
+        const orig = container.querySelector(`.ch-chip[data-chip-id="${mid}"]`);
+        if(orig){ orig.style.opacity = ''; orig.classList.remove('placed'); }
+        sfx.pop();
+        return;
+      }
       if(st.selected === null) return;
       const chipEl = container.querySelector(`.ch-chip[data-chip-id="${st.selected}"]`);
       const mini = document.createElement('div');
       mini.className = 'ch-chip'; mini.style.fontSize = '.85rem';
       mini.style.padding = '6px 10px'; mini.dataset.miniId = st.selected;
-      mini.textContent = chipEl.dataset.chipName;
+      mini.title = 'Ketuk untuk mengembalikan';
+      mini.textContent = chipEl.dataset.chipName + ' ✕';
       drop.querySelector('.grp').appendChild(mini);
       st.placed[st.selected] = drop.dataset.groupDrop;
-      chipEl.style.opacity = '.4'; chipEl.classList.remove('selected');
+      chipEl.style.opacity = '.4'; chipEl.classList.add('placed'); chipEl.classList.remove('selected');
       st.selected = null; sfx.pop();
     });
   });
@@ -1847,7 +1857,7 @@ function buildCocokChallenge(container){
     {id:2, left:'Inti Luar', right:'Besi-nikel cair, medan magnet'},
     {id:3, left:'Inti Dalam', right:'Besi-nikel padat, tekanan besar'}
   ];
-  const st = { selected:null, matched:new Set() };
+  const st = { selected:null, selectedSide:null, matched:new Set() };
   const right = [...pairs].sort(()=>Math.random()-0.5);
 
   container.innerHTML = `
@@ -1855,10 +1865,14 @@ function buildCocokChallenge(container){
       <div class="ch-head">
         <div class="ch-head-ico">${activityIcon('drag',46)}</div>
         <div class="ch-head-text"><h3 class="ch-title">Mencocokkan</h3>
-        <p class="ch-desc">Ketuk nama lapisan di kiri, lalu ketuk ciri utamanya di kanan.</p></div>
+        <p class="ch-desc">Seret atau ketuk nama lapisan di kiri ke ciri utamanya di kanan (atau sebaliknya).</p></div>
       </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-        <div id="leftCol"></div><div id="rightCol"></div>
+      <div class="match-grid">
+        <div class="match-col" id="leftCol"></div>
+        <div class="match-col" id="rightCol"></div>
+      </div>
+      <div class="ch-actions" style="margin-top:12px;">
+        <button class="btn btn-ghost" data-ch-reset>🔁 Ulangi</button>
       </div>
       <div class="ch-result" id="chResult" style="display:none;"></div>
     </div>`;
@@ -1866,43 +1880,91 @@ function buildCocokChallenge(container){
   const L = container.querySelector('#leftCol');
   const R = container.querySelector('#rightCol');
 
+  function clearSel(){
+    container.querySelectorAll('.ch-chip.selected').forEach(x=>x.classList.remove('selected'));
+    st.selected = null;
+    st.selectedSide = null;
+  }
+
+  function tryPair(leftId, rightId){
+    const l = container.querySelector(`[data-side="left"][data-match-id="${leftId}"]`);
+    const r = container.querySelector(`[data-side="right"][data-match-id="${rightId}"]`);
+    clearSel();
+    if(leftId === rightId){
+      st.matched.add(leftId);
+      l.classList.add('match-done');
+      r.classList.add('match-done');
+      l.disabled = true;
+      r.disabled = true;
+      sfx.ding();
+      if(st.matched.size >= pairs.length){
+        setTimeout(()=>{
+          showResult(container, true, '🎉 Semua cocok! Hebat!');
+          confettiBurst(20);
+          sfx.twinkle();
+          const res = container.querySelector('#chResult');
+          if(res && !res.querySelector('.back-nav')){
+            const nav = document.createElement('div');
+            nav.className = 'back-nav';
+            nav.style.cssText = 'margin-top:12px;display:flex;gap:8px;justify-content:center;';
+            const btnMap = document.createElement('button');
+            btnMap.className = 'btn btn-ghost';
+            btnMap.textContent = '🗺️ Kembali ke Peta';
+            btnMap.onclick = () => go('map');
+            nav.appendChild(btnMap);
+            res.appendChild(nav);
+          }
+        }, 220);
+      }
+    } else {
+      l.classList.add('ch-fb-fail', 'match-wrong');
+      r.classList.add('ch-fb-fail', 'match-wrong');
+      setTimeout(()=>{
+        l.classList.remove('ch-fb-fail', 'match-wrong');
+        r.classList.remove('ch-fb-fail', 'match-wrong');
+      }, 480);
+      sfx.boing();
+    }
+  }
+
+  function onCardClick(side, id, btn){
+    if(st.matched.has(id)) return;
+    if(st.selected === null || st.selectedSide === side){
+      if(st.selected === id && st.selectedSide === side){
+        clearSel();
+        return;
+      }
+      clearSel();
+      st.selected = id;
+      st.selectedSide = side;
+      btn.classList.add('selected');
+      sfx.pop();
+    } else {
+      const leftId = side === 'left' ? id : st.selected;
+      const rightId = side === 'right' ? id : st.selected;
+      tryPair(leftId, rightId);
+    }
+  }
+
   pairs.forEach(p => {
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'ch-chip';
-    b.style.cssText = 'width:100%;margin:4px 0;';
+    b.type = 'button'; b.className = 'ch-chip match-card match-left';
     b.dataset.matchId = p.id; b.dataset.side = 'left';
     b.textContent = p.left;
-    b.addEventListener('click', () => {
-      if(st.matched.has(p.id)) return;
-      container.querySelectorAll('[data-side="left"].selected').forEach(x=>x.classList.remove('selected'));
-      st.selected = p.id; b.classList.add('selected'); sfx.pop();
-    });
+    b.addEventListener('click', () => onCardClick('left', p.id, b));
     L.appendChild(b);
   });
 
   right.forEach(p => {
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'ch-chip';
-    b.style.cssText = 'width:100%;margin:4px 0;background:#fff;color:var(--ink);border:2px solid #D9C8B0;';
+    b.type = 'button'; b.className = 'ch-chip match-card match-right';
     b.dataset.matchId = p.id; b.dataset.side = 'right';
     b.textContent = p.right;
-    b.addEventListener('click', () => {
-      if(st.selected === null || st.matched.has(p.id)) return;
-      if(st.selected === p.id){
-        st.matched.add(p.id);
-        const l = container.querySelector(`[data-side="left"][data-match-id="${p.id}"]`);
-        l.style.background = '#4CC38A'; l.style.color = '#fff';
-        b.style.background = '#4CC38A'; b.style.color = '#fff';
-        st.selected = null; sfx.ding();
-        if(st.matched.size >= 4){
-          setTimeout(()=>{ showResult(container, true, '🎉 Semua cocok! Hebat!'); confettiBurst(20); sfx.twinkle(); }, 250);
-        }
-      } else {
-        b.classList.add('ch-fb-fail'); setTimeout(()=>b.classList.remove('ch-fb-fail'), 500); sfx.boing();
-      }
-    });
+    b.addEventListener('click', () => onCardClick('right', p.id, b));
     R.appendChild(b);
   });
+
+  container.querySelector('[data-ch-reset]').onclick = () => buildCocokChallenge(container);
 }
 
 function showResult(container, ok, msg){
@@ -2253,8 +2315,9 @@ body::after{
 .modal .row{display:flex;gap:10px;}
 .toast{border-radius:18px;}
 
-/* Seret & lepas */
-.ch-chip{touch-action:none;cursor:grab;}
+/* Seret & lepas + Mencocokkan */
+.ch-chip{touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;}
+.ch-chip.placed{cursor:default;}
 .ch-chip.seret-asal{opacity:.35;transform:scale(.95);}
 body.seret-aktif{cursor:grabbing;user-select:none;-webkit-user-select:none;}
 .seret-ghost{
@@ -2264,6 +2327,14 @@ body.seret-aktif{cursor:grabbing;user-select:none;-webkit-user-select:none;}
   border:3px solid var(--gold);border-radius:16px;padding:10px 16px;
   box-shadow:0 12px 26px rgba(0,0,0,.28);
 }
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch;}
+.match-col{display:grid;grid-template-rows:repeat(4,1fr);gap:8px;}
+.match-card{width:100%;height:100%;min-height:62px;margin:0;padding:10px 12px;text-align:center;line-height:1.25;white-space:normal;word-break:break-word;}
+.match-right{background:#fff;color:var(--ink);border:2px solid #D9C8B0;box-shadow:0 4px 0 #E2D4BE,0 6px 12px rgba(0,0,0,.06);}
+.match-right.selected{background:linear-gradient(180deg,#FFE066,#FFC400);color:var(--ink);border-color:#E8B21E;box-shadow:0 4px 0 #C99A00;}
+.match-card.match-done{background:linear-gradient(180deg,#5FD9A0,#35B27A);color:#fff;border-color:#2A8F63;box-shadow:0 4px 0 #2A8F63;cursor:default;}
+.match-card.match-wrong{background:#FFD9D6 !important;color:#922018 !important;border-color:#FF6B5E !important;}
+.ch-zone-hover{transform:scale(1.03) translateY(-2px) !important;box-shadow:0 0 0 4px var(--gold),0 10px 20px rgba(0,0,0,.2) !important;border-color:var(--gold) !important;background:#FFF3B0 !important;color:var(--ink) !important;}
 
 </style>
 <script>
@@ -2427,9 +2498,7 @@ body.seret-aktif{cursor:grabbing;user-select:none;-webkit-user-select:none;}
 
 </script>
 <script>
-/* ===== SERET (DRAG & DROP) untuk Seret / Urutkan / Kelompokkan / Cocokkan =====
-   Tidak mengubah logika game: seretan hanya "menekan" nama lalu "menekan" tujuan,
-   sama seperti ketukan, jadi nilai dan bintang tetap dihitung oleh kode lama. */
+/* ===== SERET (DRAG & DROP) untuk Seret / Urutkan / Kelompokkan / Cocokkan ===== */
 (function(){
   const root = document.getElementById('challengeContent');
   if(!root) return;
@@ -2447,8 +2516,9 @@ body.seret-aktif{cursor:grabbing;user-select:none;-webkit-user-select:none;}
   function targetAt(x, y, chip){
     const el = document.elementFromPoint(x, y);
     if(!el) return null;
-    if(chip.dataset.side === 'left') return el.closest('[data-side="right"]');   // Mencocokkan
-    return el.closest('.ch-zone, .ch-slot');                                      // Seret / Urut / Kelompok
+    if(chip.dataset.side === 'left') return el.closest('[data-side="right"]:not(.match-done)');
+    if(chip.dataset.side === 'right') return el.closest('[data-side="left"]:not(.match-done)');
+    return el.closest('.ch-zone, .ch-slot');
   }
 
   function setHover(t){
@@ -2457,21 +2527,20 @@ body.seret-aktif{cursor:grabbing;user-select:none;-webkit-user-select:none;}
     if(hover) hover.classList.add('ch-zone-hover');
   }
 
+  root.addEventListener('dragstart', e => e.preventDefault());
+
   root.addEventListener('pointerdown', e => {
     const chip = e.target.closest('button.ch-chip');
-    if(!chip) return;
+    if(!chip || chip.disabled) return;
     if(e.pointerType === 'mouse' && e.button !== 0) return;
-    if(chip.dataset.side === 'right') return;                       // sisi kanan hanya tujuan
-    if(chip.classList.contains('placed') || chip.style.opacity === '0.4') return; // sudah dipasang
-    if(chip.dataset.side === 'left' && chip.style.color) return;    // sudah dicocokkan
+    if(chip.classList.contains('placed') || chip.classList.contains('match-done') || chip.style.opacity === '0.4') return;
     drag = { chip, x:e.clientX, y:e.clientY, id:e.pointerId, moved:false };
-    try{ chip.setPointerCapture(e.pointerId); }catch(_){}
   });
 
-  root.addEventListener('pointermove', e => {
+  window.addEventListener('pointermove', e => {
     if(!drag || e.pointerId !== drag.id) return;
     if(!drag.moved){
-      if(Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 8) return;   // masih ketukan
+      if(Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 8) return;
       drag.moved = true;
       drag.chip.classList.add('seret-asal');
       document.body.classList.add('seret-aktif');
@@ -2492,21 +2561,21 @@ body.seret-aktif{cursor:grabbing;user-select:none;-webkit-user-select:none;}
     document.body.classList.remove('seret-aktif');
     if(ghost) ghost.style.display = 'none';
     setHover(null);
-    if(!d.moved) return;                         // ketukan biasa: biarkan logika klik lama bekerja
+    if(!d.moved) return;
     if(!cancelled){
       const t = targetAt(e.clientX, e.clientY, d.chip);
-      if(t){
-        own = true;                                                  // klik buatan jangan diblokir
-        if(!d.chip.classList.contains('selected')) d.chip.click();   // pilih nama
-        (t.querySelector(':scope > .grp') || t).click();             // letakkan di tujuan
+      if(t && t !== d.chip){
+        own = true;
+        if(!d.chip.classList.contains('selected')) d.chip.click();
+        t.click();
         own = false;
       }
     }
-    suppress = true;                              // cegah klik hantu setelah seretan
-    setTimeout(() => { suppress = false; }, 80);
+    suppress = true;
+    setTimeout(() => { suppress = false; }, 120);
   }
-  root.addEventListener('pointerup', e => finish(e, false));
-  root.addEventListener('pointercancel', e => finish(e, true));
+  window.addEventListener('pointerup', e => finish(e, false));
+  window.addEventListener('pointercancel', e => finish(e, true));
   root.addEventListener('click', e => {
     if(suppress && !own){ e.stopPropagation(); e.preventDefault(); }
   }, true);
