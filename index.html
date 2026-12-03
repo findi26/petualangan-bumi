@@ -21,6 +21,7 @@
     background:linear-gradient(180deg,#B8E6FF 0%, #87CEEB 45%, #9BE0A8 100%);
     overflow:hidden;
   }
+
   .sky{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none;}
   .cloud{position:absolute;background:#fff;border-radius:100px;opacity:.85;box-shadow:0 8px 0 rgba(255,255,255,.35);animation:drift linear infinite;}
   .cloud::before,.cloud::after{content:'';position:absolute;background:#fff;border-radius:50%;}
@@ -50,10 +51,12 @@
   .icon-btn.off{opacity:.4;}
   .chip{background:#fff;border-radius:999px;padding:10px 18px;font-weight:600;font-size:1.05rem;box-shadow:0 4px 0 #D9C8B0;display:flex;align-items:center;gap:6px;}
 
+  /* MODAL */
   .modal-back{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;z-index:200;padding:16px;animation:fadeIn .2s;}
   .modal{background:#fff;border-radius:20px;padding:20px;max-width:460px;width:100%;box-shadow:0 8px 0 #D9C8B0,0 14px 22px rgba(0,0,0,.18);}
   @keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
 
+  /* MENU / HALAMAN NAMA */
   #screen-menu{justify-content:flex-start;align-items:center;text-align:center;gap:14px;overflow-y:auto;}
   .menu-top{display:flex;gap:10px;width:100%;align-items:center;flex:0 0 auto;}
   .menu-top .spacer{flex:1;}
@@ -83,6 +86,7 @@
   .map-greet strong{color:var(--purple);}
   .date-line{font-size:.9rem;color:#3C2A12;opacity:.75;font-weight:500;margin-top:6px;}
 
+  /* MOLIE */
   .molie-wrap{display:inline-block;animation:bob 2.8s ease-in-out infinite;filter:drop-shadow(0 12px 14px rgba(0,0,0,.18));}
   .molie{display:block;}
   .molie.jump{animation:jump .55s cubic-bezier(.3,1.6,.5,1);}
@@ -95,6 +99,7 @@
   .topbar h2{margin:0;font-size:1.15rem;flex:1;text-align:center;color:#3C2A12;}
   .topbar .chip{font-size:.95rem;padding:8px 14px;}
 
+  /* MAP */
   .map-list{display:flex;flex-direction:column;gap:14px;padding-bottom:30px;}
   .level-card{position:relative;display:flex;align-items:center;gap:16px;border-radius:24px;padding:18px 20px;cursor:pointer;border:none;font-family:inherit;text-align:left;color:#fff;box-shadow:0 8px 0 rgba(0,0,0,.18), 0 14px 22px rgba(0,0,0,.14);transition:transform .15s;animation:cardIn .5s backwards cubic-bezier(.2,1.3,.4,1);}
   .level-card:active:not(.locked){transform:translateY(6px);box-shadow:0 2px 0 rgba(0,0,0,.18);}
@@ -111,6 +116,7 @@
 
   .map-review-btn{text-align:center;margin-bottom:10px;}
 
+  /* ============ POSTER (SUDAH DIPERBAIKI) ============ */
   #screen-poster{padding-bottom:16px;}
   .poster-scroll{flex:1;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;gap:12px;align-items:center;min-height:0;padding-bottom:6px;}
 
@@ -124,9 +130,15 @@
     max-width:520px;width:100%;
     animation:instrPulse 2s ease-in-out infinite;
   }
-  @keyframes instrPulse{0%,100%{transform:scale(1);}50%{transform:scale(1.02);}}
+  @keyframes instrPulse{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.02);}
+  }
   .instr-icon{font-size:1.2rem;animation:handPoint 1s ease-in-out infinite;display:inline-block;}
-  @keyframes handPoint{0%,100%{transform:translateY(0) rotate(-10deg);}50%{transform:translateY(-4px) rotate(0deg);}}
+  @keyframes handPoint{
+    0%,100%{transform:translateY(0) rotate(-10deg);}
+    50%{transform:translateY(-4px) rotate(0deg);}
+  }
 
   .poster-depthbar{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;flex:0 0 auto;}
   .depth-pill{font-size:.7rem;font-weight:700;padding:5px 10px;border-radius:999px;background:#fff;opacity:.5;letter-spacing:.4px;transition:.25s;box-shadow:0 3px 0 #D9C8B0;color:#7A5A30;}
@@ -135,11 +147,40 @@
   .depth-pill.done::before{content:'✓ ';font-weight:800;}
 
   .poster-frame{width:100%;display:flex;justify-content:center;padding:4px 0;}
-  .poster-wrap{position:relative;display:inline-block;max-width:100%;}
-  #posterImg{display:none;max-width:100%;max-height:min(48vh,430px);border-radius:20px;box-shadow:0 8px 0 #D9C8B0, 0 14px 22px rgba(0,0,0,.14);}
-  #posterFallback{display:block;max-width:100%;max-height:min(48vh,430px);}
-  #posterFallback svg{display:block;width:100%;height:auto;max-height:min(48vh,430px);border-radius:20px;box-shadow:0 8px 0 #D9C8B0, 0 14px 22px rgba(0,0,0,.14);}
+  .poster-wrap{
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    width:min(100%, 430px);
+    aspect-ratio: 1 / 1; /* Mengunci bentuk agar selalu kotak */
+    max-height:48vh; /* Menjaga agar tidak terlalu tinggi di layar kecil */
+    margin:0 auto;
+  }
+  #posterImg{
+    display:none;
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    border-radius:20px;
+    box-shadow:0 8px 0 #D9C8B0, 0 14px 22px rgba(0,0,0,.14);
+  }
+  #posterFallback{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    width:100%;
+    height:100%;
+  }
+  #posterFallback svg{
+    display:block;
+    width:100%;
+    height:100%;
+    border-radius:20px;
+    box-shadow:0 8px 0 #D9C8B0, 0 14px 22px rgba(0,0,0,.14);
+  }
 
+  /* ============ HOTSPOT (Dot + Label) ============ */
   .hotspot{
     position:absolute;
     transform:translate(-50%,-50%);
@@ -163,11 +204,15 @@
     animation:hotspotRing 1.8s ease-out infinite;
     pointer-events:none;
   }
-  @keyframes hotspotRing{0%{transform:scale(1);opacity:1;}100%{transform:scale(1.9);opacity:0;}}
+  @keyframes hotspotRing{
+    0%{transform:scale(1);opacity:1;}
+    100%{transform:scale(1.9);opacity:0;}
+  }
   .hotspot:hover .dot{transform:translate(-50%,-50%) scale(1.15);}
   .hotspot .label:hover{transform:translateY(-50%) scale(1.06);box-shadow:0 4px 12px rgba(0,0,0,.25);}
   .hotspot:active .dot{transform:translate(-50%,-50%) scale(.95);}
 
+  /* LABEL (keterangan) */
   .hotspot .label{
     position:absolute;
     top:50%;
@@ -188,7 +233,11 @@
     transition:background .3s, color .3s, transform .15s;
     animation:labelFloat 2.4s ease-in-out infinite;
   }
-  @keyframes labelFloat{0%,100%{transform:translateY(-50%);}50%{transform:translateY(calc(-50% - 2px));}}
+  @keyframes labelFloat{
+    0%,100%{transform:translateY(-50%);}
+    50%{transform:translateY(calc(-50% - 2px));}
+  }
+  /* Garis penghubung (line) antara label dan titik */
   .hotspot .line{
     position:absolute;
     top:50%;
@@ -199,8 +248,19 @@
     opacity:.85;
     border-radius:2px;
   }
-  .hotspot .line{left:calc(50% + 11px);width:8px;}
-  .hotspot[data-side="left"] .line{left:auto;right:calc(50% + 11px);width:60px;}
+  /* Default: label di kanan titik -> line di kanan titik */
+  .hotspot .line{
+    left:calc(50% + 11px);
+    width:8px;
+  }
+  /* side left: label di kiri titik -> line di kiri titik, lebih panjang */
+  .hotspot[data-side="left"] .line{
+    left:auto;
+    right:calc(50% + 11px);
+    width:60px;
+  }
+
+  /* Panah kecil di label */
   .hotspot .label::before{
     content:'';position:absolute;
     left:-5px;top:50%;transform:translateY(-50%);
@@ -210,7 +270,12 @@
     border-left:0;
     transition:border-right-color .3s;
   }
-  .hotspot[data-side="left"] .label{left:auto;right:calc(50% + 78px);}
+
+  /* Label di sisi KIRI (untuk inti dalam) - lebih jauh agar tidak menutupi gambar */
+  .hotspot[data-side="left"] .label{
+    left:auto;
+    right:calc(50% + 78px);
+  }
   .hotspot[data-side="left"] .label::before{
     left:auto;right:-5px;
     border-right-color:transparent;
@@ -219,6 +284,8 @@
     border-left:5px solid #fff;
     transition:border-left-color .3s;
   }
+
+  /* State sudah dikunjungi */
   .hotspot.visited .dot{
     background:#4CC38A;
     border-color:#fff;
@@ -232,11 +299,25 @@
     display:flex;align-items:center;justify-content:center;
     color:#fff;font-weight:900;font-size:.9rem;
   }
-  @keyframes popCheck{0%{transform:translate(-50%,-50%) scale(1);}50%{transform:translate(-50%,-50%) scale(1.3);}100%{transform:translate(-50%,-50%) scale(1);}}
-  .hotspot.visited .label{background:#C8F5D8;color:#1F5A32;animation:none;transform:translateY(-50%);}
-  .hotspot.visited .line{background:#4CC38A;}
+  @keyframes popCheck{
+    0%{transform:translate(-50%,-50%) scale(1);}
+    50%{transform:translate(-50%,-50%) scale(1.3);}
+    100%{transform:translate(-50%,-50%) scale(1);}
+  }
+  .hotspot.visited .label{
+    background:#C8F5D8;
+    color:#1F5A32;
+    animation:none;
+    transform:translateY(-50%);
+  }
+  .hotspot.visited .line{
+    background:#4CC38A;
+  }
   .hotspot.visited .label::before{border-right-color:#C8F5D8;}
-  .hotspot[data-side="left"].visited .label::before{border-left-color:#C8F5D8;border-right-color:transparent;}
+  .hotspot[data-side="left"].visited .label::before{
+    border-left-color:#C8F5D8;
+    border-right-color:transparent;
+  }
 
   .poster-progress{display:flex;align-items:center;gap:10px;width:100%;max-width:420px;font-size:.82rem;font-weight:700;color:#3C2A12;}
   .pp-bar{flex:1;height:10px;background:#E4D5C0;border-radius:999px;overflow:hidden;box-shadow:inset 0 2px 3px rgba(0,0,0,.1);}
@@ -259,6 +340,7 @@
   .poster-actions{margin-top:10px;display:flex;gap:12px;flex:0 0 auto;}
   .poster-actions .btn{width:100%;}
 
+  /* GAME */
   .game-body{flex:1;display:flex;flex-direction:column;gap:14px;min-height:0;}
   .layer-indicator{display:flex;flex-direction:column;align-items:center;gap:8px;background:#fff;border-radius:16px;padding:10px 12px;box-shadow:0 4px 0 #D9C8B0;flex:0 0 auto;}
   .layer-indicator .li-img{width:100%;max-width:180px;height:auto;border-radius:16px;object-fit:contain;border:3px solid #E4D5C0;flex:0 0 auto;}
@@ -273,6 +355,7 @@
   .layer-indicator .li-bubble::after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);border:5px solid transparent;border-top-color:#fff;border-bottom:0;}
   @keyframes molieBounce{0%,100%{transform:translate(-50%,-100%) translateY(0);}50%{transform:translate(-50%,-100%) translateY(-4px);}}
 
+  /* CHALLENGE */
   .challenge-tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;}
   .challenge-tabs .tab{padding:8px 14px;border-radius:999px;border:none;cursor:pointer;font-family:inherit;font-weight:600;font-size:.85rem;background:#fff;color:var(--ink);box-shadow:0 3px 0 #D9C8B0;}
   .challenge-tabs .tab.active{background:var(--purple);color:#fff;}
@@ -284,7 +367,7 @@
   .ch-title{font-size:1.1rem;font-weight:700;color:var(--purple);margin:0;}
   .ch-desc{font-size:.9rem;opacity:.8;margin:4px 0 0;line-height:1.4;}
   .ch-board-desc{font-size:.88rem;opacity:.8;margin:0 0 12px;}
-  .ch-result{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;}
+  .ch-result{display:flex;align-items:center;justify-content:center;gap:10px;}
   .ch-result .fb-ico{flex:0 0 auto;width:30px;height:30px;}
   .ch-result .fb-ico svg{width:100%;height:100%;display:block;}
   .level-card .emoji-badge svg{width:44px;height:44px;display:block;}
@@ -405,9 +488,16 @@
   @media (prefers-reduced-motion: reduce){
     *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;}
   }
+
+  /* Handle label overflow on very small screens */
   @media (max-width:400px){
-    .hotspot .label{font-size:.6rem;padding:3px 8px;}
+    .hotspot .label{
+      font-size:.6rem;
+      padding:3px 8px;
+    }
   }
+
+  /* Layar pendek: rapatkan hero agar tombol Mulai terlihat */
   @media (max-height:700px){
     #screen-menu{gap:10px;}
     .welcome-art .molie{width:104px;height:auto;}
@@ -430,6 +520,7 @@
 
 <div class="app">
 
+  <!-- MENU / FORM NAMA -->
   <section class="screen active" id="screen-menu">
     <div class="menu-top">
       <div class="chip" id="menuStars">⭐ <span>0</span></div>
@@ -484,13 +575,16 @@
     </div>
   </section>
 
+  <!-- POSTER TEORI -->
   <section class="screen" id="screen-poster">
     <header class="topbar">
       <button class="icon-btn" id="btnPosterBack">←</button>
       <h2 id="posterTitle">Kenali Lapisan Bumi</h2>
       <div class="chip" id="posterChip">⭐ <span>0</span></div>
     </header>
+
     <div class="poster-depthbar" id="posterDepthbar"></div>
+
     <div class="poster-scroll">
       <div class="poster-frame">
         <div class="poster-wrap" id="posterWrap">
@@ -498,14 +592,17 @@
           <div id="posterFallback"></div>
         </div>
       </div>
+
       <div class="poster-progress">
         <div class="pp-bar"><div class="pp-fill" id="ppFill"></div></div>
         <span id="ppText">0 / 4</span>
       </div>
+
       <div class="poster-instruction">
         <span class="instr-icon">👆</span>
         <span>Ketuk tiap titik berwarna pada poster untuk mengenal lapisan bumi!</span>
       </div>
+
       <div class="poster-info-wrap">
         <div class="molie-wrap" data-molie="85"></div>
         <div class="poster-info" id="posterInfo">
@@ -521,6 +618,7 @@
         </div>
       </div>
     </div>
+
     <div class="poster-actions">
       <button class="btn btn-primary" id="btnStartFromPoster" disabled>
         Jelajahi dulu (0/4)
@@ -528,6 +626,7 @@
     </div>
   </section>
 
+  <!-- MAP -->
   <section class="screen" id="screen-map">
     <header class="topbar">
       <button class="icon-btn" data-nav="menu">←</button>
@@ -540,6 +639,7 @@
     <div class="map-list" id="mapList"></div>
   </section>
 
+  <!-- GAME (Legacy layout, dipakai kuis lama) -->
   <section class="screen" id="screen-game">
     <header class="topbar">
       <button class="icon-btn" id="btnBackGame">←</button>
@@ -557,6 +657,7 @@
     </div>
   </section>
 
+  <!-- REWARD -->
   <section class="screen" id="screen-reward">
     <div class="molie-wrap" data-molie="150"></div>
     <h2 class="reward-title" id="rewardTitle">HEBAT!</h2>
@@ -573,6 +674,7 @@
     </div>
   </section>
 
+  <!-- PROFILE -->
   <section class="screen" id="screen-profile">
     <header class="topbar">
       <button class="icon-btn" data-nav="menu">←</button>
@@ -589,6 +691,7 @@
     </div>
   </section>
 
+  <!-- SETTINGS -->
   <section class="screen" id="screen-settings">
     <header class="topbar">
       <button class="icon-btn" data-nav="menu">←</button>
@@ -615,6 +718,7 @@
     </div>
   </section>
 
+  <!-- CHALLENGE -->
   <section class="screen" id="screen-challenge">
     <header class="topbar">
       <button class="icon-btn" data-nav="menu">←</button>
@@ -638,7 +742,7 @@
 
 <script>
 /* ============================================================
-   POSTER CONFIG
+   POSTER CONFIG - dengan LABEL & SIDE
    ============================================================ */
 const POSTER_CONFIG = {
   image: 'poster-bumi.png',
@@ -692,6 +796,7 @@ document.querySelectorAll('[data-molie]').forEach(el=>{
   el.innerHTML = molieSVG(parseInt(el.dataset.molie,10)||140);
 });
 
+/* Ikon aktivitas dan umpan balik (SVG, tanpa aset luar) */
 function activityIcon(mode, size){
   const s = size || 44;
   const open = `<svg viewBox="0 0 64 64" width="${s}" height="${s}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">`;
@@ -896,6 +1001,9 @@ function exportRecords(){
   sfx.ding();
 }
 
+/* ============================================================
+   MODAL KONFIRMASI
+   ============================================================ */
 function showConfirm(msg, onYes){
   const modal = document.createElement('div');
   modal.className = 'modal-back';
@@ -1046,16 +1154,6 @@ const QUIZ_LEVELS = [
       { layer:1, q:'Lapisan yang ada tepat di bawah kerak bumi disebut…', opts:[{e:'🟧',t:'Mantel'},{e:'🟥',t:'Inti Luar'},{e:'🟡',t:'Inti Dalam'}], a:0 },
       { layer:2, q:'Inti luar bumi berwujud…', opts:[{e:'🟥',t:'Cair'},{e:'🟡',t:'Padat'},{e:'🟧',t:'Gas'}], a:0 },
       { layer:3, q:'Lapisan paling dalam bumi adalah…', opts:[{e:'🟡',t:'Inti Dalam'},{e:'🟥',t:'Inti Luar'},{e:'🟧',t:'Mantel'}], a:0 }
-    ]
-  },
-  { id:1, name:'Level 2: Sedang', sub:'Memahami Lapisan', color:'#FF8C42', color2:'#FFAE73', emoji:'🌍', badge:'Sahabat Magma',
-    questions:[
-      { layer:0, q:'Ketebalan kerak benua sekitar…', opts:[{e:'🟫',t:'10 - 20 km'},{e:'🟧',t:'30 - 70 km'},{e:'🟥',t:'100 - 200 km'},{e:'🟡',t:'500 km'}], a:1 },
-      { layer:0, q:'Kerak benua tersusun dari batuan…', opts:[{e:'🟫',t:'Granit'},{e:'🟧',t:'Magma'},{e:'🟥',t:'Logam cair'},{e:'🟡',t:'Es'}], a:0 },
-      { layer:1, q:'Ketebalan mantel bumi sekitar…', opts:[{e:'🟧',t:'100 km'},{e:'🟥',t:'1.000 km'},{e:'🟡',t:'2.900 km'},{e:'🟫',t:'5.000 km'}], a:2 },
-      { layer:1, q:'Suhu di mantel bumi bisa mencapai…', opts:[{e:'🟧',t:'1.000°C'},{e:'🟥',t:'4.000°C'},{e:'🟡',t:'6.000°C'},{e:'🟫',t:'10.000°C'}], a:1 },
-      { layer:2, q:'Inti luar tersusun terutama dari…', opts:[{e:'🟥',t:'Besi dan nikel'},{e:'🟫',t:'Granit'},{e:'🟡',t:'Pasir'},{e:'🟧',t:'Air'}], a:0 },
-      { layer:3, q:'Suhu inti dalam sekitar…', opts:[{e:'🟡',t:'5.000 - 6.000°C'},{e:'🟥',t:'1.000°C'},{e:'🟧',t:'3.000°C'},{e:'🟫',t:'10.000°C'}], a:0 }
     ]
   }
 ];
@@ -1876,7 +1974,7 @@ function finishChallenge(container, stars, correct, total, mode){
 }
 
 /* ============================================================
-   10. REWARD (legacy quiz flow — kept for compatibility)
+   10. REWARD
    ============================================================ */
 function showReward(levelIdx, stars, correct, total){
   const lv = QUIZ_LEVELS[levelIdx] || {badge:'Penjelajah'};
