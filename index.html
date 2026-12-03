@@ -2128,5 +2128,292 @@ document.body.addEventListener('click', () => {
 
 console.log('✅ Molie Bumi siap dimainkan!');
 </script>
+  <!-- ===== TAMBAHAN: TAMPILAN BARU + SUARA BARU =====
+     Tempel SELURUH isi file ini tepat sebelum </body> di index.html (sesudah </script> terakhir). -->
+<style>
+/* ===== TAMPILAN BARU - menimpa gaya bawaan. Pasang SETELAH <style> lama ===== */
+:root{
+  --purple:#8B5CF6; --purple-dark:#6D3FD1;
+  --soft:0 14px 34px rgba(70,45,120,.16);
+}
+
+/* Latar: langit senja cerah + matahari + bukit */
+body{
+  background:
+    radial-gradient(circle at 82% 9%, #FFF8D0 0, #FFE88A 5%, rgba(255,232,138,0) 17%),
+    linear-gradient(180deg,#7CCBFF 0%,#BFE8FF 40%,#D8F3C8 74%,#93D68E 100%);
+}
+body::after{
+  content:'';position:fixed;left:0;right:0;bottom:0;height:22vh;z-index:0;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 200' preserveAspectRatio='none'%3E%3Cpath d='M0 120 Q200 40 420 100 T800 90 T1200 70 V200 H0Z' fill='%2378C46D' opacity='.55'/%3E%3Cpath d='M0 160 Q250 100 520 150 T1200 130 V200 H0Z' fill='%2362B05C'/%3E%3C/svg%3E") bottom/100% 100% no-repeat;
+}
+.cloud{opacity:.9;filter:blur(.3px);}
+
+/* Tombol */
+.btn{
+  background:linear-gradient(180deg,#A47BFA,#7C4BE0);
+  box-shadow:0 5px 0 var(--purple-dark),0 14px 24px rgba(109,63,209,.32);
+  border-radius:20px;letter-spacing:.2px;
+  transition:transform .15s,box-shadow .15s,filter .15s;
+}
+.btn:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.07);}
+.btn:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 var(--purple-dark);}
+.btn-ghost{background:#fff;color:var(--ink);box-shadow:0 4px 0 #E2D4BE,0 10px 18px rgba(0,0,0,.08);}
+.btn-ghost:active:not(:disabled){box-shadow:0 1px 0 #E2D4BE;}
+.btn-green{background:linear-gradient(180deg,#5FD9A0,#35B27A);box-shadow:0 5px 0 #2A8F63,0 14px 24px rgba(42,143,99,.3);}
+.btn-red{background:linear-gradient(180deg,#FF8A7C,#E8503F);box-shadow:0 5px 0 #B93A2C,0 12px 20px rgba(185,58,44,.28);}
+.btn:disabled{background:linear-gradient(180deg,#C9BCE6,#B0A0D0);box-shadow:0 5px 0 #8F80B5;filter:none;}
+.icon-btn{border-radius:18px;box-shadow:0 4px 0 #E2D4BE,0 8px 14px rgba(0,0,0,.08);}
+.icon-btn:hover{transform:translateY(-2px);}
+.chip{background:rgba(255,255,255,.9);box-shadow:0 4px 0 #E2D4BE,0 8px 14px rgba(0,0,0,.06);}
+
+/* Judul & kartu nama */
+.game-title{letter-spacing:.3px;text-shadow:0 4px 0 #5B3A99,0 12px 24px rgba(60,30,120,.35);}
+.tagline{background:rgba(255,255,255,.6);padding:8px 14px;border-radius:16px;backdrop-filter:blur(6px);}
+.name-card,.panel{
+  background:rgba(255,255,255,.9);
+  border:1px solid rgba(255,255,255,.95);
+  border-radius:28px;
+  box-shadow:var(--soft);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+}
+.input{border-radius:16px;border:2px solid #EADFCB;background:#FFFBF4;transition:border-color .15s,box-shadow .15s;}
+.input:focus{outline:none;border-color:var(--purple);box-shadow:0 0 0 4px rgba(139,92,246,.18);}
+
+/* Bilah atas kaca */
+.topbar{
+  background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.85);
+  border-radius:24px;padding:8px 10px;
+  box-shadow:0 8px 22px rgba(70,45,120,.12);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+
+/* Peta aktivitas */
+.map-list{position:relative;}
+.map-list::before{
+  content:'';position:absolute;left:49px;top:80px;bottom:40px;
+  border-left:5px dotted rgba(255,255,255,.9);z-index:0;
+}
+.level-card{
+  z-index:1;overflow:hidden;border-radius:28px;
+  box-shadow:0 9px 0 rgba(0,0,0,.14),0 18px 30px rgba(0,0,0,.14);
+}
+.level-card::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(120deg,rgba(255,255,255,.3),rgba(255,255,255,0) 48%);
+}
+.level-card:hover:not(.locked){transform:translateY(-4px);}
+.level-card .emoji-badge{border-radius:22px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5);}
+.level-card .lc-go{background:#fff;color:var(--ink);box-shadow:0 3px 0 rgba(0,0,0,.15);}
+
+/* Poster */
+/* Poster: ukuran sudah diatur HTML (kotak 1:1 + object-fit). Di sini hanya bingkai,
+   memakai ring luar supaya posisi titik hotspot tetap tepat. */
+#posterImg,#posterFallback svg{
+  border-radius:28px;
+  box-shadow:0 0 0 6px #fff,0 16px 36px rgba(70,45,120,.24);
+}
+.poster-instruction{border-radius:999px;background:linear-gradient(135deg,#FFF6C2,#FFE066);box-shadow:0 4px 0 #E8B21E,0 10px 18px rgba(232,178,30,.25);}
+.poster-info{border-radius:24px;box-shadow:var(--soft);}
+.hotspot .dot{width:24px;height:24px;}
+.depth-pill{box-shadow:0 3px 0 #E2D4BE;}
+
+/* Kartu tantangan & kuis */
+.ch-card{border-radius:28px;box-shadow:var(--soft);padding:18px;}
+.ch-zone,.ch-slot{border-radius:18px;border-width:2px;background:#FFFBF4;}
+.ch-zone:hover,.ch-slot:hover{border-color:var(--purple);background:#F7F1FF;}
+.ch-zone.filled,.ch-slot.filled{background:#D9F7E4;border-color:#4CC38A;}
+.ch-chip{
+  background:linear-gradient(180deg,#A47BFA,#7C4BE0);
+  border-radius:16px;padding:8px 16px;
+  box-shadow:0 4px 0 var(--purple-dark),0 8px 14px rgba(109,63,209,.25);
+  transition:transform .12s,filter .12s;
+}
+.ch-chip:hover{transform:translateY(-2px);filter:brightness(1.07);}
+.ch-chip.selected{background:linear-gradient(180deg,#FFE066,#FFC400);color:var(--ink);box-shadow:0 4px 0 #C99A00;}
+.challenge-tabs .tab{box-shadow:0 3px 0 #E2D4BE;}
+.meta-chip{box-shadow:0 3px 0 #E2D4BE;}
+.meta-bar{height:12px;box-shadow:inset 0 2px 3px rgba(0,0,0,.1);}
+.option{border-radius:26px;border-width:3px;}
+.option:hover:not(:disabled){transform:translateY(-3px);}
+.fact-card{border-radius:16px;background:#FFF4D6;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+@media (max-width:480px){.grid2{grid-template-columns:1fr;}}
+
+/* Hadiah */
+#screen-reward{background:radial-gradient(circle at 50% 32%,rgba(255,255,255,.8),rgba(255,255,255,0) 62%);}
+.rstar.lit{filter:drop-shadow(0 6px 10px rgba(255,170,0,.55));}
+.badge-new{border-radius:20px;box-shadow:var(--soft);}
+.badge{border-radius:20px;box-shadow:0 4px 0 #EAD9A8;}
+.stat{border-radius:22px;box-shadow:var(--soft);}
+
+/* Modal */
+.modal-back{backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);background:rgba(40,25,70,.45);}
+.modal{border-radius:28px;box-shadow:0 22px 50px rgba(0,0,0,.28);}
+.modal .row{display:flex;gap:10px;}
+.toast{border-radius:18px;}
+
+</style>
+<script>
+/* ===== SUARA BARU: bunyi marimba/lonceng lembut + musik latar santai =====
+   Pasang SETELAH skrip utama (sebelum </body>). Menimpa AC, tone, speak, startMusic dan isi sfx. */
+(function(){
+  let ctx=null, master, fx, musicGain, noiseBuf, timer=null, nextT=0, bar=0, last=2;
+
+  function setup(){
+    const c=ctx;
+    const comp=c.createDynamicsCompressor();
+    comp.threshold.value=-20; comp.ratio.value=5;
+    master=c.createGain(); master.gain.value=.9;
+    master.connect(comp); comp.connect(c.destination);
+    // gema lembut (delay + lowpass) supaya bunyi terasa luas
+    fx=c.createGain();
+    const dl=c.createDelay(1), fb=c.createGain(), lp=c.createBiquadFilter(), wet=c.createGain();
+    dl.delayTime.value=.27; fb.gain.value=.32; lp.type='lowpass'; lp.frequency.value=2400; wet.gain.value=.8;
+    fx.connect(dl); dl.connect(lp); lp.connect(fb); fb.connect(dl); lp.connect(wet); wet.connect(master);
+    musicGain=c.createGain(); musicGain.gain.value=.55;
+    musicGain.connect(master); musicGain.connect(fx);
+    const n=Math.floor(c.sampleRate*.8);
+    noiseBuf=c.createBuffer(1,n,c.sampleRate);
+    const d=noiseBuf.getChannelData(0);
+    for(let i=0;i<n;i++) d[i]=Math.random()*2-1;
+  }
+
+  window.AC=function(){
+    if(!ctx){
+      try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); setup(); }
+      catch(e){ ctx=null; }
+    }
+    if(ctx && ctx.state==='suspended') ctx.resume();
+    return ctx;
+  };
+  const on=()=>state.sound && window.AC();
+
+  /* Nada marimba: sinus + overtone singkat */
+  function bell(f,t,dur,vol,out,send){
+    const c=ctx, g=c.createGain(), o=c.createOscillator(), o2=c.createOscillator(), g2=c.createGain();
+    o.frequency.value=f; o2.frequency.value=f*3.98;
+    g.gain.setValueAtTime(.0001,t);
+    g.gain.exponentialRampToValueAtTime(vol,t+.008);
+    g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    g2.gain.setValueAtTime(.3,t);
+    g2.gain.exponentialRampToValueAtTime(.0001,t+dur*.2);
+    o.connect(g); o2.connect(g2); g2.connect(g);
+    g.connect(out||master);
+    if(send){ const s=c.createGain(); s.gain.value=send; g.connect(s); s.connect(fx); }
+    o.start(t); o2.start(t); o.stop(t+dur+.05); o2.stop(t+dur+.05);
+  }
+
+  /* Nada meluncur (gelembung / "oops" lembut) */
+  function glide(f1,f2,t,dur,vol,type){
+    const c=ctx, o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine';
+    o.frequency.setValueAtTime(f1,t); o.frequency.exponentialRampToValueAtTime(f2,t+dur);
+    g.gain.setValueAtTime(.0001,t);
+    g.gain.exponentialRampToValueAtTime(vol,t+.015);
+    g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t+dur+.05);
+  }
+
+  /* Desir angin */
+  function swoosh(t){
+    const c=ctx, s=c.createBufferSource(), f=c.createBiquadFilter(), g=c.createGain();
+    s.buffer=noiseBuf; f.type='bandpass'; f.Q.value=1.2;
+    f.frequency.setValueAtTime(400,t); f.frequency.exponentialRampToValueAtTime(2600,t+.35);
+    g.gain.setValueAtTime(.0001,t);
+    g.gain.exponentialRampToValueAtTime(.12,t+.12);
+    g.gain.exponentialRampToValueAtTime(.0001,t+.4);
+    s.connect(f); f.connect(g); g.connect(master); s.start(t); s.stop(t+.45);
+  }
+
+  /* Efek suara (nama sama dengan versi lama, jadi kode game tidak perlu diubah) */
+  Object.assign(sfx,{
+    pop(){ const c=on(); if(!c) return; glide(420,880,c.currentTime,.09,.12); },
+    ding(){
+      const c=on(); if(!c) return; const t=c.currentTime;
+      [1047,1319,1568].forEach((f,i)=>bell(f,t+i*.08,.8,.17,null,.35));
+    },
+    boing(){
+      const c=on(); if(!c) return; const t=c.currentTime;
+      glide(392,294,t,.22,.1,'triangle');
+      glide(294,220,t+.14,.3,.09,'triangle');
+    },
+    twinkle(){
+      const c=on(); if(!c) return; const t=c.currentTime;
+      [2093,2637,3136,2637,3520].forEach((f,i)=>bell(f,t+i*.07,.5,.06,null,.5));
+    },
+    whoosh(){ const c=on(); if(!c) return; swoosh(c.currentTime); },
+    win(){
+      const c=on(); if(!c) return; const t=c.currentTime;
+      [[523,0],[659,.16],[784,.32],[1047,.48]].forEach(([f,d])=>bell(f,t+d,.9,.18,null,.4));
+      [523,659,784,1047].forEach(f=>bell(f,t+.8,1.8,.12,null,.5));
+    }
+  });
+
+  /* Kompatibilitas: fungsi tone() lama */
+  window.tone=function(freq,dur,type,vol,delay){
+    const c=on(); if(!c) return;
+    bell(freq,c.currentTime+(delay||0),Math.max(dur||.3,.3),vol||.12);
+  };
+
+  /* Musik latar: progresi C - Am - F - G, bas lembut, pad hangat, melodi pentatonik acak */
+  const BAR=2.8;
+  const CH=[[261.63,329.63,392],[220,261.63,329.63],[174.61,220,261.63],[196,246.94,293.66]];
+  const BASS=[130.81,110,87.31,98];
+  const SCALE=[523.25,587.33,659.25,783.99,880,1046.5,1174.66];
+
+  function pad(f,t,dur){
+    const c=ctx, o=c.createOscillator(), g=c.createGain(), lp=c.createBiquadFilter();
+    o.type='triangle'; o.frequency.value=f; lp.type='lowpass'; lp.frequency.value=900;
+    g.gain.setValueAtTime(.0001,t);
+    g.gain.linearRampToValueAtTime(.035,t+.9);
+    g.gain.linearRampToValueAtTime(.0001,t+dur);
+    o.connect(lp); lp.connect(g); g.connect(musicGain);
+    o.start(t); o.stop(t+dur+.05);
+  }
+
+  function scheduleBar(t){
+    const i=bar%4, step=BAR/8;
+    CH[i].forEach(f=>pad(f,t,BAR+.8));
+    bell(BASS[i],t,1.4,.1,musicGain);
+    bell(BASS[i],t+BAR/2,1.1,.07,musicGain);
+    for(let k=0;k<8;k++){
+      if(Math.random()<.4) continue;
+      last=Math.max(0,Math.min(SCALE.length-1,last+Math.floor(Math.random()*5)-2));
+      bell(SCALE[last],t+k*step,1,.055,musicGain);
+    }
+    bar++;
+  }
+
+  function tick(){
+    const c=ctx; if(!c) return;
+    const playing=state.music && state.sound && !document.hidden;
+    musicGain.gain.setTargetAtTime(playing?.55:0,c.currentTime,.15);
+    if(!playing){ nextT=c.currentTime+.3; return; }
+    if(nextT<c.currentTime) nextT=c.currentTime+.1;
+    while(nextT<c.currentTime+1.5){ scheduleBar(nextT); nextT+=BAR; }
+  }
+
+  window.startMusic=function(){
+    if(timer || !window.AC()) return;
+    timer=setInterval(tick,300);
+    tick();
+  };
+
+  /* Suara narasi dibuat sedikit lebih natural */
+  window.speak=function(text){
+    if(!state.voice || !state.sound) return;
+    try{
+      speechSynthesis.cancel();
+      const u=new SpeechSynthesisUtterance(text);
+      u.lang='id-ID'; u.rate=1; u.pitch=1.15; u.volume=.95;
+      const v=pickIndonesianVoice(); if(v) u.voice=v;
+      speechSynthesis.speak(u);
+    }catch(e){}
+  };
+})();
+
+</script>
+
 </body>
 </html>
