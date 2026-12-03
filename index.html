@@ -56,16 +56,34 @@
   .modal{background:#fff;border-radius:20px;padding:20px;max-width:460px;width:100%;box-shadow:0 8px 0 #D9C8B0,0 14px 22px rgba(0,0,0,.18);}
   @keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
 
-  /* MENU */
-  #screen-menu{justify-content:space-between;align-items:center;text-align:center;}
-  .menu-top{display:flex;gap:10px;width:100%;align-items:center;}
+  /* MENU / HALAMAN NAMA */
+  #screen-menu{justify-content:flex-start;align-items:center;text-align:center;gap:14px;overflow-y:auto;}
+  .menu-top{display:flex;gap:10px;width:100%;align-items:center;flex:0 0 auto;}
   .menu-top .spacer{flex:1;}
-  .menu-hero{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:4px;}
+  .menu-hero{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:2px;width:100%;}
+  .welcome-art{display:flex;align-items:flex-end;justify-content:center;gap:2px;margin:0 0 2px;position:relative;}
+  .welcome-art .molie-wrap{margin-left:-16px;z-index:2;}
+  .earth-mascot{width:118px;height:118px;flex:0 0 118px;animation:earthBob 3.4s ease-in-out infinite;filter:drop-shadow(0 10px 12px rgba(0,0,0,.16));}
+  .earth-mascot svg{display:block;width:100%;height:100%;}
+  @keyframes earthBob{0%,100%{transform:translateY(0) rotate(-2deg);}50%{transform:translateY(-7px) rotate(2deg);}}
   .game-title{font-size:clamp(1.9rem,6vw,2.8rem);line-height:1.05;margin:6px 0 0;font-weight:700;color:#fff;text-shadow:0 3px 0 #5B3A99, 0 8px 18px rgba(0,0,0,.2);}
   .game-title span{font-size:.72em;color:#FFE066;text-shadow:0 3px 0 #A26B00,0 8px 16px rgba(0,0,0,.2);}
   .tagline{margin:10px 0 0;font-size:1.02rem;color:#3C2A12;font-weight:500;max-width:420px;}
-  .menu-actions{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%;}
-  .menu-actions .row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;}
+  .name-card{background:#fff;border-radius:26px;padding:16px 18px 14px;box-shadow:0 7px 0 #E4D5C0,0 12px 20px rgba(0,0,0,.08);width:100%;max-width:440px;text-align:left;}
+  .name-card .label{margin-top:10px;display:flex;align-items:center;gap:6px;}
+  .name-card .label:first-child{margin-top:0;}
+  .name-card .req,.name-card .opt{font-size:.68rem;font-weight:600;padding:2px 8px;border-radius:999px;}
+  .name-card .req{background:#FFD9D6;color:#922018;}
+  .name-card .opt{background:#FFF3B0;color:#7A5A00;}
+  .name-card .input{font-size:1.05rem;padding:13px 15px;border-radius:16px;}
+  .name-hint{font-size:.8rem;font-weight:600;color:#7A5A30;margin:10px 0 0;min-height:1.2em;}
+  .name-hint.ok{color:#2D7B4F;}
+  .name-card .btn{width:100%;margin-top:12px;}
+  .name-card .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px;}
+  .name-card .row .btn{width:auto;flex:1 1 30%;min-width:92px;margin-top:0;font-size:.92rem;padding:11px 10px;}
+  .name-card .date-line{margin-top:8px;text-align:center;}
+  .map-greet{text-align:center;font-weight:600;font-size:1rem;margin:-4px 0 12px;color:#3C2A12;}
+  .map-greet strong{color:var(--purple);}
   .date-line{font-size:.9rem;color:#3C2A12;opacity:.75;font-weight:500;margin-top:6px;}
 
   /* MOLIE */
@@ -92,6 +110,7 @@
   .level-card .lc-name{font-size:1.3rem;font-weight:700;margin:1px 0 2px;text-shadow:0 2px 0 rgba(0,0,0,.18);}
   .level-card .lc-sub{font-size:.9rem;font-weight:500;opacity:.95;}
   .level-card .lc-stars{font-size:1.15rem;letter-spacing:2px;margin-top:6px;filter:drop-shadow(0 2px 0 rgba(0,0,0,.2));}
+  .level-card .lc-go{font-size:.78rem;font-weight:700;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.32);white-space:nowrap;}
   .level-card .lock-ico{font-size:1.6rem;opacity:.9;}
   @keyframes cardIn{from{opacity:0;transform:translateX(-30px);}}
 
@@ -315,8 +334,21 @@
   .challenge-tabs .tab{padding:8px 14px;border-radius:999px;border:none;cursor:pointer;font-family:inherit;font-weight:600;font-size:.85rem;background:#fff;color:var(--ink);box-shadow:0 3px 0 #D9C8B0;}
   .challenge-tabs .tab.active{background:var(--purple);color:#fff;}
   .ch-card{background:#fff;border-radius:20px;padding:16px;box-shadow:0 6px 0 #D9C8B0;margin-bottom:12px;}
-  .ch-title{font-size:1.1rem;font-weight:700;color:var(--purple);margin:0 0 8px;}
-  .ch-desc{font-size:.9rem;opacity:.8;margin:0 0 12px;}
+  .ch-head{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+  .ch-head-ico{flex:0 0 58px;width:58px;height:58px;border-radius:18px;background:linear-gradient(135deg,#FFF3B0,#FFD93D);display:grid;place-items:center;box-shadow:0 4px 0 #E8B21E;}
+  .ch-head-ico svg{width:46px;height:46px;display:block;}
+  .ch-head-text{flex:1;min-width:0;}
+  .ch-title{font-size:1.1rem;font-weight:700;color:var(--purple);margin:0;}
+  .ch-desc{font-size:.9rem;opacity:.8;margin:4px 0 0;line-height:1.4;}
+  .ch-board-desc{font-size:.88rem;opacity:.8;margin:0 0 12px;}
+  .ch-result{display:flex;align-items:center;justify-content:center;gap:10px;}
+  .ch-result .fb-ico{flex:0 0 auto;width:30px;height:30px;}
+  .ch-result .fb-ico svg{width:100%;height:100%;display:block;}
+  .level-card .emoji-badge svg{width:44px;height:44px;display:block;}
+  .pi-emoji svg{width:42px;height:42px;border-radius:10px;display:block;box-shadow:0 3px 8px rgba(0,0,0,.15);}
+  .guide-art{display:flex;justify-content:center;gap:8px;margin:0 0 14px;}
+  .guide-art div{width:62px;height:62px;border-radius:18px;background:#FFF8ED;display:grid;place-items:center;box-shadow:0 4px 0 #E4D5C0;}
+  .guide-art svg{width:46px;height:46px;display:block;}
   .ch-slot{background:#FFF8ED;border:2px dashed #D9C8B0;border-radius:12px;padding:10px;min-height:44px;margin-bottom:8px;display:flex;align-items:center;gap:8px;cursor:pointer;transition:background .2s;}
   .ch-slot.filled{background:#C8F5D8;border-style:solid;border-color:#4CC38A;}
   .ch-slot.selected{background:#FFF3B0;border-color:var(--gold);}
@@ -438,6 +470,17 @@
       padding:3px 8px;
     }
   }
+
+  /* Layar pendek: rapatkan hero agar tombol Mulai terlihat */
+  @media (max-height:700px){
+    #screen-menu{gap:10px;}
+    .welcome-art .molie{width:104px;height:auto;}
+    .earth-mascot{width:94px;height:94px;flex:0 0 94px;}
+    .game-title{font-size:1.7rem;margin-top:2px;}
+    .tagline{font-size:.92rem;margin-top:6px;}
+    .name-card{padding:14px 16px 12px;}
+    .btn-big{font-size:1.25rem;padding:15px 32px;}
+  }
 </style>
 </head>
 <body>
@@ -451,27 +494,58 @@
 
 <div class="app">
 
-  <!-- MENU -->
+  <!-- MENU / FORM NAMA -->
   <section class="screen active" id="screen-menu">
     <div class="menu-top">
       <div class="chip" id="menuStars">⭐ <span>0</span></div>
       <div class="spacer"></div>
-      <button class="icon-btn" id="btnSound">🔊</button>
-      <button class="icon-btn" id="btnMusic">🎵</button>
+      <button class="icon-btn" id="btnSound" aria-label="Suara">🔊</button>
+      <button class="icon-btn" id="btnMusic" aria-label="Musik">🎵</button>
     </div>
     <div class="menu-hero">
-      <div class="molie-wrap" data-molie="190"></div>
+      <div class="welcome-art" aria-hidden="true">
+        <div class="earth-mascot">
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="earthBlue" cx="35%" cy="30%" r="78%">
+                <stop offset="0%" stop-color="#9BE9FF"/>
+                <stop offset="55%" stop-color="#3FA9F5"/>
+                <stop offset="100%" stop-color="#1B6FD0"/>
+              </radialGradient>
+            </defs>
+            <circle cx="60" cy="62" r="44" fill="url(#earthBlue)"/>
+            <path d="M34 44 q10 -10 20 -4 q8 5 3 13 q-6 8 -16 4 q-9 -4 -7 -13Z" fill="#7BC96F"/>
+            <path d="M72 70 q12 -3 18 4 q5 6 -2 11 q-9 6 -16 0 q-6 -6 0 -15Z" fill="#7BC96F"/>
+            <path d="M40 78 q7 -5 13 0 q5 5 -1 10 q-8 5 -13 -1 q-4 -5 1 -9Z" fill="#7BC96F"/>
+            <circle cx="46" cy="58" r="4.5" fill="#2B2B2B"/>
+            <circle cx="74" cy="58" r="4.5" fill="#2B2B2B"/>
+            <circle cx="47.5" cy="56.5" r="1.6" fill="#fff"/>
+            <circle cx="75.5" cy="56.5" r="1.6" fill="#fff"/>
+            <circle cx="33" cy="70" r="5" fill="#FF9EB5" opacity=".85"/>
+            <circle cx="87" cy="70" r="5" fill="#FF9EB5" opacity=".85"/>
+            <path d="M50 70 q10 9 20 0" stroke="#2B2B2B" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="molie-wrap" data-molie="132"></div>
+      </div>
       <h1 class="game-title">Petualangan<br><span>Ke Bawah Tanah Bumi</span></h1>
-      <p class="tagline">Ayo jelajahi 4 lapisan bumi bersama Molie si tikus tanah!</p>
+      <p class="tagline">Tulis namamu dulu, lalu selesaikan tiga aktivitas seru bersama Molie: seret, urut, dan kelompok.</p>
     </div>
     <div class="menu-actions">
-      <button class="btn btn-primary btn-big" id="btnStart">▶ MULAI</button>
-      <div class="row">
-        <button class="btn btn-ghost" id="btnGuide">Petunjuk</button>
-        <button class="btn btn-ghost" id="btnProfile">🏅 Profil</button>
-        <button class="btn btn-ghost" id="btnSettings">⚙️ Atur</button>
+      <div class="name-card">
+        <label class="label" for="playName">Nama siswa <span class="req">wajib</span></label>
+        <input class="input" id="playName" type="text" maxlength="40" placeholder="Tulis namamu di sini" autocomplete="name">
+        <label class="label" for="playClass">Kelas <span class="opt">opsional</span></label>
+        <input class="input" id="playClass" type="text" maxlength="20" placeholder="Contoh: 5A" autocomplete="off">
+        <p class="name-hint" id="nameHint">Isi nama dulu ya, baru tombol Mulai bisa dipakai.</p>
+        <button class="btn btn-primary btn-big" id="btnStart" disabled>Mulai Petualangan</button>
+        <div class="row">
+          <button class="btn btn-ghost" id="btnGuide">Petunjuk</button>
+          <button class="btn btn-ghost" id="btnProfile">Profil</button>
+          <button class="btn btn-ghost" id="btnSettings">Atur</button>
+        </div>
+        <div class="date-line"><span id="todayDate"></span></div>
       </div>
-      <div class="date-line">📅 <span id="todayDate"></span></div>
     </div>
   </section>
 
@@ -613,7 +687,7 @@
       <div class="toggle-row"><span>🗣️ Narasi Suara</span><button class="switch on" id="setVoice"></button></div>
     </div>
     <div class="panel">
-      <div class="toggle-row"><span style="font-size:.9rem;opacity:.7;">Versi 1.6 · 26 November 2026</span></div>
+      <div class="toggle-row"><span style="font-size:.9rem;opacity:.7;">Versi 2.0 · 3 Desember 2026</span></div>
       <button class="btn btn-ghost" id="btnReset" style="width:100%;margin-top:10px;color:#C0392B;">🗑️ Reset Progres</button>
     </div>
   </section>
@@ -700,6 +774,62 @@ document.querySelectorAll('[data-molie]').forEach(el=>{
   el.innerHTML = molieSVG(parseInt(el.dataset.molie,10)||140);
 });
 
+/* Ikon aktivitas dan umpan balik (SVG, tanpa aset luar) */
+function activityIcon(mode, size){
+  const s = size || 44;
+  const open = `<svg viewBox="0 0 64 64" width="${s}" height="${s}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">`;
+  if(mode === 'urut'){
+    return open + `
+      <rect x="9" y="9" width="38" height="11" rx="5.5" fill="#FFD9D6" stroke="#D9564A" stroke-width="2.6"/>
+      <rect x="16" y="26" width="38" height="11" rx="5.5" fill="#FFE7C2" stroke="#D9942F" stroke-width="2.6"/>
+      <rect x="9" y="43" width="38" height="11" rx="5.5" fill="#D9F5E1" stroke="#3E9B63" stroke-width="2.6"/>
+      <text x="13" y="18" font-family="Segoe UI, sans-serif" font-size="9" font-weight="700" fill="#B33A2E">1</text>
+      <text x="20" y="35" font-family="Segoe UI, sans-serif" font-size="9" font-weight="700" fill="#A96B12">2</text>
+      <text x="13" y="52" font-family="Segoe UI, sans-serif" font-size="9" font-weight="700" fill="#2D7B4F">3</text>
+    </svg>`;
+  }
+  if(mode === 'kelompok'){
+    return open + `
+      <rect x="6" y="13" width="23" height="38" rx="7" fill="#E7F0FF" stroke="#4A7DD6" stroke-width="2.6"/>
+      <rect x="35" y="13" width="23" height="38" rx="7" fill="#FFF3B0" stroke="#C98A00" stroke-width="2.6"/>
+      <circle cx="17.5" cy="25" r="3.6" fill="#4A7DD6"/>
+      <circle cx="17.5" cy="35" r="3.6" fill="#4A7DD6"/>
+      <circle cx="46.5" cy="25" r="3.6" fill="#C98A00"/>
+      <circle cx="46.5" cy="35" r="3.6" fill="#C98A00"/>
+      <path d="M25 44h14" stroke="#7A5A30" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="3 4"/>
+    </svg>`;
+  }
+  if(mode === 'lock'){
+    return open + `
+      <rect x="14" y="27" width="36" height="27" rx="8" fill="#FFE066" stroke="#B8860B" stroke-width="3"/>
+      <path d="M22 27v-7a10 10 0 0 1 20 0v7" stroke="#8A6D00" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <circle cx="32" cy="39" r="4" fill="#8A6D00"/>
+      <path d="M32 41v6" stroke="#8A6D00" stroke-width="3" stroke-linecap="round"/>
+    </svg>`;
+  }
+  return open + `
+    <rect x="6" y="14" width="26" height="16" rx="5" fill="#fff" stroke="#7A3FC4" stroke-width="2.8"/>
+    <path d="M14 22h10" stroke="#B388EB" stroke-width="3" stroke-linecap="round"/>
+    <path d="M36 49c-4 0-7-3-7-7 0-2 1-4 3-5v-4h8v4c2 1 3 3 3 5 0 4-3 7-7 7Z" fill="#FFD93D" stroke="#C98A00" stroke-width="2.4"/>
+    <path d="M26 30l9 8" stroke="#7A3FC4" stroke-width="3" stroke-linecap="round"/>
+    <path d="M35 30l-1 9" stroke="#7A3FC4" stroke-width="3" stroke-linecap="round"/>
+  </svg>`;
+}
+
+function feedbackIcon(ok){
+  if(ok){
+    return `<span class="fb-ico"><svg viewBox="0 0 40 40" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="20" cy="20" r="17" fill="#D9F5E1" stroke="#2D7B4F" stroke-width="2.4"/>
+      <path d="M12 20.5l5.5 5.5L28 14" fill="none" stroke="#2D7B4F" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg></span>`;
+  }
+  return `<span class="fb-ico"><svg viewBox="0 0 40 40" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <circle cx="20" cy="20" r="17" fill="#FFE7D6" stroke="#C0562E" stroke-width="2.4"/>
+    <path d="M20 11v11" stroke="#C0562E" stroke-width="3.6" stroke-linecap="round"/>
+    <circle cx="20" cy="28.5" r="2.4" fill="#C0562E"/>
+  </svg></span>`;
+}
+
 /* ============================================================
    2. SUARA
    ============================================================ */
@@ -770,7 +900,7 @@ function cleanField(value, max){
 
 const STORE_KEY='molie-bumi-v1';
 const state = {
-  levelStars:[0,0,0,0],
+  levelStars:[0,0,0],
   visitedPoster:[],
   studentName:'',
   studentClass:'',
@@ -780,11 +910,19 @@ const state = {
     try{
       const s=JSON.parse(localStorage.getItem(STORE_KEY)||'{}');
       Object.assign(this,s);
-      if(!Array.isArray(this.levelStars)||this.levelStars.length!==4) this.levelStars=[0,0,0,0];
+      if(!Array.isArray(this.levelStars)) this.levelStars=[0,0,0];
+      if(this.levelStars.length > 3) this.levelStars = this.levelStars.slice(0,3);
+      while(this.levelStars.length < 3) this.levelStars.push(0);
+      this.levelStars = this.levelStars.map(v=>Math.max(0, Math.min(3, Number(v)||0)));
       if(!Array.isArray(this.visitedPoster)) this.visitedPoster=[];
       this.studentName=cleanField(this.studentName,40);
       this.studentClass=cleanField(this.studentClass,20);
-      this.records=Array.isArray(this.records) ? this.records.filter(r=>r && typeof r==='object').slice(-100) : [];
+      this.records=Array.isArray(this.records) ? this.records.filter(r=>r && typeof r==='object').slice(-100).map(r=>{
+        if(r.bintang === undefined && r.bintangKuis !== undefined) r.bintang = r.bintangKuis;
+        if(r.salah === undefined && r.salahKuis !== undefined) r.salah = r.salahKuis;
+        if(!r.aktivitas && r.tantangan) r.aktivitas = r.tantangan;
+        return r;
+      }) : [];
     }catch(e){}
   },
   save(){
@@ -808,13 +946,13 @@ const EXPORT_COLUMNS = [
   ['kelas','Kelas'],
   ['level','Level'],
   ['levelNama','Nama Level'],
-  ['bintangKuis','Bintang Kuis'],
-  ['salahKuis','Salah Kuis'],
-  ['tantangan','Tantangan'],
+  ['aktivitas','Aktivitas'],
+  ['bintang','Bintang'],
+  ['salah','Jumlah Salah'],
   ['nyawa','Sisa Nyawa'],
   ['kombo','Kombo Terbaik'],
-  ['skor','Skor Tantangan'],
-  ['benar','Jawaban Benar']
+  ['skor','Skor'],
+  ['benar','Langkah Benar']
 ];
 
 function csvCell(value){
@@ -971,9 +1109,28 @@ const LAYERS = [
 ];
 
 /* ============================================================
-   4b. LEVELS (berbasis kesulitan/bobot, mencakup 4 lapisan)
+   4b. LEVELS (3 aktivitas: drag, urut, kelompok)
    ============================================================ */
 const LEVELS = [
+  {
+    id:0, name:'Level 1: Drag and Drop', short:'Seret Lapisan', sub:'Seret nama lapisan ke petunjuk yang tepat',
+    color:'#9B5DE5', color2:'#B388EB', mode:'drag', badge:'Penjelajah Pemula',
+    desc:'Tarik atau ketuk nama lapisan, lalu jatuhkan pada petunjuk yang sesuai.'
+  },
+  {
+    id:1, name:'Level 2: Mengurutkan', short:'Urutkan Lapisan', sub:'Susun lapisan dari luar ke dalam',
+    color:'#FF8C42', color2:'#FFAE73', mode:'urut', badge:'Sahabat Magma',
+    desc:'Letakkan lapisan bumi pada slot 1 sampai 4, mulai dari yang paling luar.'
+  },
+  {
+    id:2, name:'Level 3: Mengelompokkan', short:'Kelompokkan Bahan', sub:'Pisahkan bahan batuan dan logam',
+    color:'#FF4E3A', color2:'#FF7F70', mode:'kelompok', badge:'Ahli Bumi',
+    desc:'Masukkan setiap lapisan ke kelompok batuan atau logam yang tepat.'
+  }
+];
+
+/* Data kuis lama tetap disimpan untuk pengembangan berikutnya. */
+const QUIZ_LEVELS = [
   {
     id:0, name:'Level 1: Mudah', sub:'Pengenalan Lapisan', color:'#9B5DE5', color2:'#B388EB',
     emoji:'🌍', badge:'Penjelajah Pemula',
@@ -1057,7 +1214,7 @@ function go(name){
   screens.forEach(s=>document.getElementById('screen-'+s).classList.remove('active'));
   document.getElementById('screen-'+name).classList.add('active');
   document.querySelectorAll('.screen').forEach(s=>s.scrollTop=0);
-  if(name==='menu') renderMenuStars();
+  if(name==='menu'){ renderMenuStars(); syncMenuForm(); }
   if(name==='map') renderMap();
   if(name==='profile') renderProfile();
   sfx.pop();
@@ -1072,11 +1229,68 @@ document.querySelectorAll('[data-nav]').forEach(b=>{
 function renderMenuStars(){
   document.querySelector('#menuStars span').textContent = state.totalStars;
 }
-document.getElementById('btnStart').addEventListener('click',()=>startPoster('menu'));
+const playName = document.getElementById('playName');
+const playClass = document.getElementById('playClass');
+const nameHint = document.getElementById('nameHint');
+let guideShown = false;
+
+function syncStartState(){
+  if(!playName) return;
+  const ok = cleanField(playName.value,40).length >= 2;
+  document.getElementById('btnStart').disabled = !ok;
+  nameHint.textContent = ok ? 'Siap! Tekan Mulai Petualangan.' : 'Isi nama dulu ya, baru tombol Mulai bisa dipakai.';
+  nameHint.classList.toggle('ok', ok);
+}
+
+function syncMenuForm(){
+  if(!playName) return;
+  playName.value = state.studentName || '';
+  playClass.value = state.studentClass || '';
+  syncStartState();
+}
+
+playName.addEventListener('input', ()=>{
+  const name = cleanField(playName.value,40);
+  if(name.length >= 2){ state.studentName=name; state.save(); }
+  syncStartState();
+});
+playClass.addEventListener('input', ()=>{
+  state.studentClass=cleanField(playClass.value,20);
+  state.save();
+});
+playName.addEventListener('blur', ()=>{
+  playName.value = cleanField(playName.value,40);
+  syncStartState();
+});
+playClass.addEventListener('blur', ()=>{
+  playClass.value = cleanField(playClass.value,20);
+});
+
+document.getElementById('btnStart').addEventListener('click', ()=>{
+  const name = cleanField(playName.value,40);
+  if(name.length < 2){
+    nameHint.textContent = 'Nama minimal 2 huruf ya, supaya Molie tahu namamu.';
+    nameHint.classList.remove('ok');
+    playName.focus();
+    sfx.boing();
+    return;
+  }
+  state.studentName = name;
+  state.studentClass = cleanField(playClass.value,20);
+  state.save();
+  const begin = ()=>startPoster('menu');
+  if(!guideShown){
+    guideShown = true;
+    showGuide(begin);
+  } else {
+    begin();
+  }
+});
 document.getElementById('btnProfile').addEventListener('click',()=>go('profile'));
 document.getElementById('btnSettings').addEventListener('click',()=>go('settings'));
-document.getElementById('btnGuide').addEventListener('click',showGuide);
-document.getElementById('btnChallengeGuide').addEventListener('click',showGuide);
+document.getElementById('btnGuide').addEventListener('click',()=>{ guideShown=true; showGuide(); });
+document.getElementById('btnChallengeGuide').addEventListener('click',()=>{ guideShown=true; showGuide(); });
+syncMenuForm();
 
 (function(){
   const bulan=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
@@ -1098,7 +1312,7 @@ document.getElementById('setMusic').addEventListener('click',()=>{ state.music=!
 document.getElementById('setVoice').addEventListener('click',()=>{ state.voice=!state.voice; state.save(); syncToggleUI(); sfx.pop(); });
 document.getElementById('btnReset').addEventListener('click',()=>{
   showConfirm('Reset semua progres (bintang, lencana, jelajah poster, dan nilai)?', ()=>{
-    state.levelStars=[0,0,0,0];
+    state.levelStars=[0,0,0];
     state.visitedPoster=[];
     state.records=[];
     state.save();
@@ -1158,7 +1372,7 @@ function startPoster(source = 'menu'){
 
   const bar = document.getElementById('posterDepthbar');
   bar.innerHTML = '';
-  LEVELS.forEach((l, idx)=>{
+  LAYERS.forEach((l, idx)=>{
     const p = document.createElement('span');
     p.className = 'depth-pill' + (visitedLayers.has(idx) ? ' done' : '');
     p.dataset.layerIdx = idx;
@@ -1236,7 +1450,7 @@ function renderHotspots(){
     btn.innerHTML = `
       <span class="dot"></span>
       <span class="line"></span>
-      <span class="label">${h.label || LEVELS[h.layer].name}</span>
+      <span class="label">${h.label || LAYERS[h.layer].name}</span>
     `;
     
     btn.addEventListener('click', () => onHotspotClick(h.layer, btn));
@@ -1325,6 +1539,12 @@ function renderMap(){
   const wrap=document.getElementById('mapList');
   wrap.innerHTML='';
   document.querySelector('#mapStars span').textContent = state.totalStars;
+
+  const greet=document.createElement('div');
+  greet.className='map-greet';
+  greet.innerHTML=`Halo, <strong>${state.studentName || 'Penjelajah'}</strong>! Pilih aktivitasmu.`;
+  wrap.appendChild(greet);
+
   LEVELS.forEach((lv,i)=>{
     const unlocked=isUnlocked(i);
     const stars=state.levelStars[i];
@@ -1334,16 +1554,16 @@ function renderMap(){
     btn.style.background=`linear-gradient(135deg, ${lv.color2}, ${lv.color})`;
     btn.style.animationDelay=(i*.08)+'s';
     btn.innerHTML=`
-      <div class="emoji-badge">${unlocked?lv.emoji:'🔒'}</div>
+      <div class="emoji-badge">${unlocked?activityIcon(lv.mode,44):activityIcon('lock',38)}</div>
       <div class="lc-text">
-        <div class="lc-num">LEVEL ${i+1}</div>
-        <div class="lc-name">${lv.name}</div>
+        <div class="lc-num">AKTIVITAS ${i+1}</div>
+        <div class="lc-name">${lv.short}</div>
         <div class="lc-sub">${lv.sub}</div>
-        <div class="lc-stars">${unlocked?starStr:'Terkunci'}</div>
+        <div class="lc-stars">${unlocked?starStr:'Selesaikan aktivitas sebelumnya'}</div>
       </div>
-      ${unlocked?'<div style="font-size:1.4rem;opacity:.85;">▶</div>':'<div class="lock-ico">🔒</div>'}
+      ${unlocked?'<div class="lc-go">Mulai</div>':''}
     `;
-    if(unlocked) btn.addEventListener('click',()=>startQuiz(i));
+    if(unlocked) btn.addEventListener('click',()=>startActivity(i));
     wrap.appendChild(btn);
   });
 }
@@ -1358,15 +1578,24 @@ document.getElementById('btnReviewPoster').addEventListener('click', ()=>{
 let game = null;
 let chRun = null;
 
-function startQuiz(i){
+function startActivity(i){
   const lv = LEVELS[i];
-  game = { level:i, qi:0, mistakes:0, sessionStars:0, locked:false };
-  document.getElementById('gameTitle').textContent = `${lv.name}`;
-  updateGameStars();
+  if(!lv) return;
+  game = { level:i, mode:lv.mode, activityFlow:true, rewardData:null, recordSaved:false };
+  chRun = {
+    lives:3, combo:0, bestCombo:0, score:0, correct:0, wrong:0,
+    step:0, stepTotal:4, mode:lv.mode, finished:false,
+    challengeNames:[lv.mode]
+  };
+  selectedItem = null;
+  document.getElementById('challengeTitle').textContent = lv.name;
+  updateMeta();
   sfx.whoosh();
-  go('game');
-  setTimeout(()=>renderQuestion(), 250);
+  go('challenge');
 }
+
+/* Alias lama supaya pemanggil lama tetap aman. */
+function startQuiz(i){ startActivity(i); }
 
 function updateGameStars(){
   document.querySelector('#gameStars span').textContent = game.sessionStars;
@@ -1537,8 +1766,16 @@ function finishLevel(){
 }
 
 function showReward(){
-  const rd = game.rewardData;
-  const { stars, prev, lv, isLast } = rd;
+  const run = chRun || {};
+  const lv = LEVELS[game.level];
+  const wrong = run.wrong || 0;
+  const stars = wrong===0 ? 3 : (wrong===1 ? 2 : 1);
+  const prev = state.levelStars[game.level] || 0;
+  const isLast = game.level === LEVELS.length-1;
+
+  if(stars > prev) state.levelStars[game.level] = stars;
+  state.save();
+
   document.getElementById('rewardTitle').textContent = stars===3 ? 'LUAR BIASA!' : (stars===2 ? 'HEBAT!' : 'BAGUS!');
   const rs=[document.getElementById('rs1'),document.getElementById('rs2'),document.getElementById('rs3')];
   rs.forEach(r=>{ r.classList.remove('lit'); r.style.animation='none'; });
@@ -1546,29 +1783,29 @@ function showReward(){
   rs.forEach((r,i)=>{ if(i<stars){ setTimeout(()=>{ r.classList.add('lit'); sfx.twinkle(); }, 300+i*380); } });
 
   document.getElementById('rewardMsg').textContent =
-    `Kamu dapat ${stars} bintang · +${stars*10} poin 🎯`;
+    `Kamu menyelesaikan ${lv.short} dengan ${stars} bintang · +${stars*10} poin`;
 
   const badgeEl=document.getElementById('rewardBadge');
   if(prev===0){
     badgeEl.style.display='block';
-    badgeEl.innerHTML=`🏅 Lencana baru: <strong>${lv.badge}</strong>`;
+    badgeEl.innerHTML=`Lencana baru: <strong>${lv.badge}</strong>`;
   } else {
     badgeEl.style.display='none';
   }
 
   const nextBtn=document.getElementById('btnNext');
-  nextBtn.textContent = isLast ? '🏠 Selesai' : '➡️ Lanjut';
+  nextBtn.textContent = isLast ? 'Kembali ke Peta' : 'Aktivitas Berikutnya';
   nextBtn.disabled = true;
   nextBtn.style.opacity = '.5';
   setTimeout(()=>{
     nextBtn.disabled = false;
     nextBtn.style.opacity = '1';
-  }, 3000);
+  }, 1800);
   nextBtn.onclick=()=>{
-    if(isLast){ go('menu'); }
-    else { startQuiz(game.level+1); }
+    if(isLast){ go('map'); }
+    else { startActivity(game.level+1); }
   };
-  document.getElementById('btnRetry').onclick=()=>startQuiz(game.level);
+  document.getElementById('btnRetry').onclick=()=>startActivity(game.level);
 
   go('reward');
   setTimeout(()=>{ sfx.win(); confettiBurst(30); }, 200);
@@ -1704,9 +1941,11 @@ function updateMeta(){
   };
   const queue = game && game.challengeQueue ? game.challengeQueue : null;
   setText('metaLevel', game ? LEVELS[game.level].name : 'Latihan');
-  setText('metaStep', queue
-    ? `Tantangan ${Math.min(game.challengeIndex+1, queue.length)} / ${queue.length}`
-    : 'Tantangan 1 / 1');
+  setText('metaStep', game && game.activityFlow
+    ? 'Aktivitas'
+    : (queue
+      ? `Tantangan ${Math.min(game.challengeIndex+1, queue.length)} / ${queue.length}`
+      : 'Latihan Bebas'));
   setText('metaLives', `Nyawa ${chRun ? chRun.lives : 3}`);
   setText('metaCombo', `Kombo ${chRun ? chRun.combo : 0}`);
   setText('metaScore', `Poin ${chRun ? chRun.score : 0}`);
@@ -1825,7 +2064,7 @@ function chFeedback(el, ok, msg, resultEl){
     void el.offsetWidth;
     el.classList.add(ok ? 'ch-fb-ok' : 'ch-fb-fail');
   }
-  if(resultEl) resultEl.innerHTML = `<div class="ch-result ${ok?'ok':'fail'}">${msg}</div>`;
+  if(resultEl) resultEl.innerHTML = `<div class="ch-result ${ok?'ok':'fail'}">${feedbackIcon(ok)}<span>${msg}</span></div>`;
   if(ok){
     sfx.ding();
     setTimeout(()=>sfx.twinkle(), 110);
@@ -1839,7 +2078,7 @@ function chFeedback(el, ok, msg, resultEl){
 function ensureRun(){
   if(!chRun){
     chRun = {
-      lives:3, combo:0, bestCombo:0, score:0, correct:0,
+      lives:3, combo:0, bestCombo:0, score:0, correct:0, wrong:0,
       step:0, stepTotal:4, mode:null, finished:false,
       challengeNames:[]
     };
@@ -1863,6 +2102,7 @@ function wrongAnswer(el, msg, resultEl){
   if(!ensureRun() || chRun.finished) return;
   chRun.lives = Math.max(0, chRun.lives - 1);
   chRun.combo = 0;
+  chRun.wrong = (chRun.wrong || 0) + 1;
   updateMeta();
   chFeedback(el, false, msg, resultEl);
   if(chRun.lives === 0) setTimeout(failCurrent, 800);
@@ -1889,6 +2129,7 @@ function resetChallengeRun(){
   run.bestCombo = 0;
   run.score = 0;
   run.correct = 0;
+  run.wrong = 0;
   run.step = 0;
   run.finished = false;
   selectedItem = null;
@@ -1909,14 +2150,20 @@ function startMode(mode){
 function cardShell(container, title, desc, boardId){
   const card = document.createElement('div');
   card.className = 'ch-card';
+  const mode = (chRun && chRun.mode) || 'drag';
   card.innerHTML = `
-    <h3 class="ch-title">${title}</h3>
-    <p class="ch-desc">${desc}</p>
+    <div class="ch-head">
+      <div class="ch-head-ico">${activityIcon(mode,46)}</div>
+      <div class="ch-head-text">
+        <h3 class="ch-title">${title}</h3>
+        <p class="ch-desc">${desc}</p>
+      </div>
+    </div>
     <div id="${boardId}"></div>
     <div id="chResult"></div>
     <div id="chFact"></div>
     <div class="ch-actions" style="margin-top:10px;">
-      <button class="btn btn-ghost" id="chReset">Ulang Tantangan</button>
+      <button class="btn btn-ghost" id="chReset">Ulang Aktivitas</button>
     </div>`;
   container.appendChild(card);
   document.getElementById('chReset').onclick = resetChallengeRun;
@@ -1928,11 +2175,16 @@ function renderChallenge(){
   if(!container) return;
   const titleEl = document.getElementById('challengeTitle');
   if(titleEl){
-    titleEl.textContent = game ? 'Tantangan · ' + LEVELS[game.level].name : 'Tantangan';
+    titleEl.textContent = game
+      ? (game.activityFlow ? LEVELS[game.level].name : 'Tantangan · ' + LEVELS[game.level].name)
+      : 'Tantangan';
   }
   const tabs = document.querySelector('.challenge-tabs');
   const inLevelFlow = !!(game && game.challengeQueue);
-  if(inLevelFlow){
+  if(game && game.activityFlow){
+    challengeTab = game.mode;
+    if(tabs) tabs.style.display = 'none';
+  } else if(inLevelFlow){
     challengeTab = game.challengeQueue[game.challengeIndex] || 'drag';
     if(tabs) tabs.style.display = 'none';
   } else if(tabs){
@@ -1961,18 +2213,23 @@ function renderChallenge(){
 }
 
 function saveChallengeRecord(){
-  if(!game || !game.rewardData || game.recordSaved) return;
+  if(!game || game.recordSaved) return;
   game.recordSaved = true;
   const run = chRun || {};
+  const lv = LEVELS[game.level];
+  const wrong = run.wrong || 0;
+  const stars = wrong===0 ? 3 : (wrong===1 ? 2 : 1);
+  const prev = state.levelStars[game.level] || 0;
+  if(stars > prev) state.levelStars[game.level] = stars;
   state.records.push({
     waktu:new Date().toISOString(),
     nama:state.studentName || 'Siswa',
     kelas:state.studentClass || '-',
     level:game.level + 1,
-    levelNama:LEVELS[game.level].name,
-    bintangKuis:game.rewardData.stars,
-    salahKuis:game.mistakes,
-    tantangan:(run.challengeNames || []).join(' + '),
+    levelNama:lv.name,
+    aktivitas:lv.short,
+    bintang:stars,
+    salah:wrong,
     nyawa:run.lives || 0,
     kombo:run.bestCombo || 0,
     skor:run.score || 0,
@@ -1983,7 +2240,10 @@ function saveChallengeRecord(){
 }
 
 function onChallengeComplete(){
-  if(game && game.challengeQueue){
+  if(game && game.activityFlow){
+    saveChallengeRecord();
+    setTimeout(showReward, 800);
+  } else if(game && game.challengeQueue){
     game.challengeIndex++;
     const queue = game.challengeQueue;
     if(game.challengeIndex < queue.length){
@@ -2315,23 +2575,32 @@ function activateCocok(desc, zone, knownLayer){
 /* ============================================================
    PETUNJUK PENGGUNAAN
    ============================================================ */
-function showGuide(){
+function showGuide(after){
   const modal = document.createElement('div');
   modal.className = 'modal-back';
   modal.innerHTML = `
     <div class="modal" role="dialog" aria-modal="true" aria-label="Petunjuk penggunaan" style="max-width:480px;max-height:85dvh;overflow-y:auto;">
-      <h3 style="margin:0 0 12px;font-size:1.15rem;color:var(--purple);">Petunjuk Penggunaan</h3>
+      <h3 style="margin:0 0 10px;font-size:1.15rem;color:var(--purple);">Petunjuk Penggunaan</h3>
+      <div class="guide-art" aria-hidden="true">
+        <div>${activityIcon('drag',46)}</div>
+        <div>${activityIcon('urut',46)}</div>
+        <div>${activityIcon('kelompok',46)}</div>
+      </div>
       <ol class="guide-list">
-        <li><span class="guide-num">1</span><span><strong>Jelajahi poster.</strong> Ketuk empat titik di poster untuk membaca materi lapisan bumi. Tombol lanjut aktif setelah semua titik dikunjungi.</span></li>
-        <li><span class="guide-num">2</span><span><strong>Jawab kuis.</strong> Pilih satu jawaban paling tepat. Molie memberi tahu lewat warna dan suara saat jawaban benar atau salah.</span></li>
-        <li><span class="guide-num">3</span><span><strong>Kerjakan tantangan.</strong> Seret atau ketuk nama lapisan ke tempat, urutan, dan kelompok yang tepat. Level 4 menggabungkan ketiganya.</span></li>
-        <li><span class="guide-num">4</span><span><strong>Pantau progres.</strong> Nyawa, kombo, dan kartu fakta muncul saat kamu menjawab. Isi nama dan kelas di Pengaturan, lalu ekspor nilai sebagai CSV.</span></li>
+        <li><span class="guide-num">1</span><span><strong>Isi nama dulu.</strong> Tulis namamu pada halaman awal. Tombol Mulai baru aktif setelah nama terisi minimal dua huruf. Kelas boleh dikosongkan.</span></li>
+        <li><span class="guide-num">2</span><span><strong>Baca poster.</strong> Ketuk empat titik berwarna pada poster untuk mengenal kerak, mantel, inti luar, dan inti dalam. Tombol lanjut aktif setelah semuanya dikunjungi.</span></li>
+        <li><span class="guide-num">3</span><span><strong>Kerjakan tiga aktivitas.</strong> Level 1 seret nama lapisan ke petunjuk yang tepat. Level 2 urutkan lapisan dari luar ke dalam. Level 3 kelompokkan bahan menjadi batuan atau logam.</span></li>
+        <li><span class="guide-num">4</span><span><strong>Perhatikan umpan balik.</strong> Setiap jawaban diberi tanda visual dan suara. Nyawa, kombo, poin, dan kartu fakta muncul selama bermain. Nilai dapat diekspor sebagai CSV di halaman Pengaturan.</span></li>
       </ol>
       <div class="guide-note">Suara, musik, dan narasi bisa diatur di halaman Pengaturan.</div>
       <button class="btn btn-primary" id="guideClose" style="width:100%;">Mengerti</button>
     </div>`;
   document.body.appendChild(modal);
-  const close = ()=>{ document.removeEventListener('keydown', onKey); modal.remove(); };
+  const close = ()=>{
+    document.removeEventListener('keydown', onKey);
+    modal.remove();
+    if(typeof after === 'function') after();
+  };
   const onKey = e=>{ if(e.key==='Escape') close(); };
   modal.addEventListener('click', e=>{ if(e.target===modal) close(); });
   document.addEventListener('keydown', onKey);
