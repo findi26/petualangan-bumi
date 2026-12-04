@@ -26,8 +26,6 @@ Game edukatif interaktif untuk anak usia 6-10 tahun tentang 4 lapisan bumi (Kera
 ## Cara Menjalankan
 Buka `index.html` di browser modern (Chrome/Safari/Firefox). Tidak perlu build.
 
-Mode Guru (kelola materi, soal, gambar poster): buka `guru.html` (PIN default 1234). Data tersimpan di localStorage dan dibagikan dengan game (origin yang sama).
-
 ## Koneksi Nilai ke Spreadsheet
 
 Nilai aktivitas dikirim otomatis ke Google Spreadsheet melalui Google Apps Script setiap kali siswa menyelesaikan aktivitas. Data yang dikirim: `id`, `waktu`, `nama`, `kelas`, `level`, `levelNama`, `aktivitas`, `bintang`, `salah`, `nyawa`, `kombo`, `skor`, dan `benar`.
