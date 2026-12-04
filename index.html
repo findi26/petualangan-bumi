@@ -1092,10 +1092,14 @@ async function sendScore(rec, silent){
     if(!silent){
       setSyncStatus('Nilai terkirim ke Spreadsheet.','ok');
       toast('Nilai terkirim ke Spreadsheet.','ok');
+    }else{
+      setSyncStatus('Nilai '+(payload.nama||'siswa')+' terkirim otomatis ke Spreadsheet.','ok');
     }
   }else if(!silent){
     setSyncStatus('Gagal mengirim: '+result.error,'fail');
     toast('Nilai belum terkirim. Akan dicoba lagi.','fail');
+  }else{
+    setSyncStatus('Nilai tersimpan dan akan dikirim ulang saat online.','fail');
   }
   return result;
 }
