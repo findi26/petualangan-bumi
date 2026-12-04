@@ -24,7 +24,17 @@ Game edukatif interaktif untuk anak usia 6-10 tahun tentang 4 lapisan bumi (Kera
 5. Lihat reward, lalu kembali ke peta atau lanjut ke aktivitas berikutnya.
 
 ## Cara Menjalankan
-Buka `index.html` di browser modern (Chrome/Safari/Firefox). Tidak perlu build.
+Game: buka `index.html` di browser modern (Chrome/Safari/Firefox). Tidak perlu build.
+
+Kelas digital (LMS): buka `lms/index.html`, atau kunjungi `https://findi26.github.io/petualangan-bumi/lms/`.
+
+## Kelas Digital (LMS)
+
+LMS berisi login siswa dan guru, beranda dengan tujuan pembelajaran dan petunjuk belajar, materi (ebook, video, game), aktivitas dan connect (video animasi, game, scrapbook), diskusi, serta evaluasi pilihan ganda dan uraian.
+
+Nilai Diskusi, Kuis, Project, dan Evaluasi dikirim ke Apps Script yang sama dengan kode aktivitas `lms-diskusi`, `lms-kuis`, `lms-project`, dan `lms-evaluasi`. Guru dapat membuka rekap nilai, mengisi nilai diskusi dan project, mengekspor CSV, serta memuat CSV dari Spreadsheet.
+
+Konfigurasi akun, kode kelas, tautan materi, dan bobot nilai ada di `lms/config.js`. Dokumentasi lengkap ada di `lms/README.md`.
 
 ## Koneksi Nilai ke Spreadsheet
 
