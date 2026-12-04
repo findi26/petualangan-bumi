@@ -705,7 +705,9 @@
       <input class="input" id="studentClass" type="text" maxlength="20" placeholder="Contoh: 5A">
       <div class="ch-actions" style="margin-top:12px;">
         <button class="btn btn-ghost" id="btnExport">Ekspor Nilai CSV</button>
+        <button class="btn btn-green" id="btnKirim">Kirim ke Spreadsheet</button>
       </div>
+      <p id="syncStatus" style="margin:10px 0 0;font-size:.85rem;font-weight:500;color:#8A6A3A;">Nilai dikirim otomatis ke Spreadsheet saat aktivitas selesai.</p>
     </div>
     <div class="panel">
       <div class="toggle-row"><span>🔊 Suara</span><button class="switch on" id="setSound"></button></div>
@@ -920,6 +922,8 @@ function cleanField(value, max){
 }
 
 const STORE_KEY='molie-bumi-v1';
+const SCORE_ENDPOINT='https://script.google.com/macros/s/AKfycbxCqm6Yl_5enBE5AZdyG7acGEhQTJCuqlxPm7d8D5yYJCcvh5OLvwEeTIb2_sTIR--2/exec';
+const PENDING_KEY='molie-bumi-pending-v1';
 const state = {
   levelStars:[0,0,0],
   visitedPoster:[],
@@ -999,6 +1003,131 @@ function exportRecords(){
   setTimeout(()=>URL.revokeObjectURL(url),1000);
   toast('Nilai berhasil diekspor.','ok');
   sfx.ding();
+}
+
+/* ============================================================
+   KONEKSI NILAI KE SPREADSHEET (GOOGLE APPS SCRIPT)
+   ============================================================ */
+function newRecordId(){
+  if(window.crypto && typeof crypto.randomUUID === 'function') return crypto.randomUUID();
+  return 'r-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);
+}
+
+function recordPayload(rec){
+  if(!rec.id) rec.id = newRecordId();
+  return {
+    id: rec.id,
+    waktu: rec.waktu || new Date().toISOString(),
+    nama: rec.nama || state.studentName || 'Tanpa Nama',
+    kelas: rec.kelas || state.studentClass || '-',
+    level: Number(rec.level) || 0,
+    levelNama: rec.levelNama || '',
+    aktivitas: rec.aktivitas || '',
+    bintang: Number(rec.bintang) || 0,
+    salah: Number(rec.salah) || 0,
+    nyawa: Number(rec.nyawa) || 0,
+    kombo: Number(rec.kombo) || 0,
+    skor: Number(rec.skor) || 0,
+    benar: Number(rec.benar) || 0
+  };
+}
+
+function pendingScores(){
+  try{
+    const list = JSON.parse(localStorage.getItem(PENDING_KEY)||'[]');
+    return Array.isArray(list) ? list.filter(p=>p && p.id) : [];
+  }catch(e){ return []; }
+}
+function savePendingScores(list){
+  try{ localStorage.setItem(PENDING_KEY, JSON.stringify(list.slice(-200))); }catch(e){}
+}
+function queueScore(rec){
+  const payload = recordPayload(rec);
+  const list = pendingScores();
+  if(!list.some(p=>p.id===payload.id)){ list.push(payload); savePendingScores(list); }
+  return payload;
+}
+function dequeueScore(id){
+  savePendingScores(pendingScores().filter(p=>p.id!==id));
+}
+
+function setSyncStatus(msg, tone){
+  const el = document.getElementById('syncStatus');
+  if(!el) return;
+  el.textContent = msg;
+  el.style.color = tone === 'ok' ? '#2E8B57' : tone === 'fail' ? '#C0392B' : '#8A6A3A';
+}
+
+async function postScore(payload){
+  const options = {
+    method:'POST',
+    headers:{'Content-Type':'text/plain;charset=UTF-8'},
+    body: JSON.stringify(payload),
+    redirect:'follow',
+    cache:'no-store'
+  };
+  try{
+    const res = await fetch(SCORE_ENDPOINT, options);
+    let data = null;
+    try{ data = await res.json(); }catch(e){}
+    if(data && data.ok) return {ok:true};
+    return {ok:false, error:(data && data.error) || ('HTTP '+res.status)};
+  }catch(e){
+    // Cadangan: kirim tanpa mode CORS. Id unik di server mencegah baris ganda.
+    try{
+      await fetch(SCORE_ENDPOINT, Object.assign({}, options, {mode:'no-cors'}));
+      return {ok:true, opaque:true};
+    }catch(e2){
+      return {ok:false, error:'Tidak dapat terhubung ke server nilai.'};
+    }
+  }
+}
+
+async function sendScore(rec, silent){
+  const payload = queueScore(rec);
+  if(!silent) setSyncStatus('Mengirim nilai...','info');
+  const result = await postScore(payload);
+  if(result.ok){
+    dequeueScore(payload.id);
+    if(!silent){
+      setSyncStatus('Nilai terkirim ke Spreadsheet.','ok');
+      toast('Nilai terkirim ke Spreadsheet.','ok');
+    }
+  }else if(!silent){
+    setSyncStatus('Gagal mengirim: '+result.error,'fail');
+    toast('Nilai belum terkirim. Akan dicoba lagi.','fail');
+  }
+  return result;
+}
+
+async function flushPendingScores(){
+  const list = pendingScores();
+  if(!list.length){ setSyncStatus('Semua nilai sudah terkirim.','ok'); return 0; }
+  setSyncStatus('Mengirim '+list.length+' nilai tertunda...','info');
+  let sent = 0;
+  for(const payload of list){
+    const result = await postScore(payload);
+    if(result.ok){ dequeueScore(payload.id); sent++; }
+  }
+  const left = pendingScores().length;
+  setSyncStatus(sent ? ('Terkirim '+sent+'. Sisa '+left+'.') : 'Belum bisa terhubung. Coba lagi nanti.', sent ? 'ok' : 'fail');
+  return sent;
+}
+
+async function sendAllRecords(){
+  if(!state.records.length){ toast('Belum ada nilai untuk dikirim.','fail'); return; }
+  setSyncStatus('Mengirim '+state.records.length+' nilai...','info');
+  let sent = 0;
+  for(const rec of state.records){
+    const payload = queueScore(rec);
+    const result = await postScore(payload);
+    if(result.ok){ dequeueScore(payload.id); sent++; }
+  }
+  state.save();
+  const left = pendingScores().length;
+  setSyncStatus('Terkirim '+sent+' dari '+state.records.length+'. Sisa '+left+'.', sent ? 'ok' : 'fail');
+  if(sent) toast(sent+' nilai terkirim ke Spreadsheet.','ok');
+  else toast('Nilai belum terkirim. Periksa koneksi.','fail');
 }
 
 /* ============================================================
@@ -1292,7 +1421,13 @@ syncToggleUI();
   nameEl.addEventListener('blur',()=>{ nameEl.value=state.studentName; });
   classEl.addEventListener('blur',()=>{ classEl.value=state.studentClass; });
   document.getElementById('btnExport').addEventListener('click',exportRecords);
+  document.getElementById('btnKirim').addEventListener('click',sendAllRecords);
 })();
+
+window.addEventListener('online', ()=>{
+  if(pendingScores().length) flushPendingScores();
+});
+setTimeout(()=>{ if(pendingScores().length) flushPendingScores(); }, 1500);
 
 /* ============================================================
    7. POSTER TEORI
@@ -1991,12 +2126,15 @@ function finishChallenge(container, stars, correct, total, mode){
     confettiBurst(15 + stars*5);
     setTimeout(()=>sfx.twinkle(), 200);
     if(idx >= 0){
-      state.records.push({
+      const rec = {
+        id:newRecordId(),
         waktu:new Date().toISOString(), nama:state.studentName, kelas:state.studentClass,
         level:idx+1, levelNama:LEVELS[idx].short, aktivitas:mode,
         bintang:stars, salah:total-correct, nyawa:0, kombo:0, skor:stars*100, benar:correct
-      });
+      };
+      state.records.push(rec);
       state.save();
+      sendScore(rec, true);
     }
 
     setTimeout(()=>{

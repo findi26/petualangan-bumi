@@ -28,5 +28,16 @@ Buka `index.html` di browser modern (Chrome/Safari/Firefox). Tidak perlu build.
 
 Mode Guru (kelola materi, soal, gambar poster): buka `guru.html` (PIN default 1234). Data tersimpan di localStorage dan dibagikan dengan game (origin yang sama).
 
+## Koneksi Nilai ke Spreadsheet
+
+Nilai aktivitas dikirim otomatis ke Google Spreadsheet melalui Google Apps Script setiap kali siswa menyelesaikan aktivitas. Data yang dikirim: `id`, `waktu`, `nama`, `kelas`, `level`, `levelNama`, `aktivitas`, `bintang`, `salah`, `nyawa`, `kombo`, `skor`, dan `benar`.
+
+- Endpoint penerima: `https://script.google.com/macros/s/AKfycbxCqm6Yl_5enBE5AZdyG7acGEhQTJCuqlxPm7d8D5yYJCcvh5OLvwEeTIb2_sTIR--2/exec`
+- Setiap nilai memiliki `id` unik sehingga pengiriman ulang tidak membuat baris ganda.
+- Jika koneksi terputus, nilai disimpan di antrean `localStorage` dan dikirim ulang saat halaman dibuka kembali atau saat tombol **Kirim ke Spreadsheet** ditekan di halaman Pengaturan.
+- Tombol **Ekspor Nilai CSV** tetap tersedia sebagai cadangan.
+
+Untuk mengganti tujuan spreadsheet, ubah konstanta `SCORE_ENDPOINT` di `index.html`.
+
 ## Lisensi
 Hak cipta pemilik proyek.
